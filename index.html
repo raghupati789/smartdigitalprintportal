@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Multi-Utility &amp; Card Studio</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -27,17 +28,17 @@
     }
     header h1 { margin: 0; font-size: 1.25rem; color: #38bdf8; }
     header p { margin: 2px 0 0; font-size: 0.85rem; color: #94a3b8; }
-    .container { max-width: 1180px; margin: 18px auto; padding: 0 14px; }
+    .container { max-width: 1220px; margin: 18px auto; padding: 0 14px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       background: #1e293b;
       color: #e2e8f0;
       border: 1px solid #475569;
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: 7px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .tab-btn.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
     .panel { display: none; }
@@ -70,8 +71,10 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 0.88rem;
+      margin-right: 6px;
     }
     button.action.alt { background: #0284c7; }
+    button.action.warn { background: #d97706; }
     .id-card-box {
       background: #ffffff;
       color: #0f172a;
@@ -97,6 +100,25 @@
       flex-shrink: 0;
     }
     .id-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .pass-sheet {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .pass-item {
+      border: 1px solid #cbd5e1;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .pass-item img { width: 100%; height: 100%; object-fit: cover; }
     .sheet-4in1 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -124,6 +146,15 @@
       border-radius: 8px;
       padding: 20px;
       min-height: 240px;
+    }
+    .info-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
     }
     footer {
       margin-top: 36px;
@@ -153,7 +184,7 @@
   <header>
     <div>
       <h1>Multi-Utility &amp; Card Studio</h1>
-      <p>कार्ड लेआउट, PDF/Image OCR, साईज कॉम्प्रेसर, 4-in-1 शीट आणि मराठी अर्ज/प्रतिज्ञापत्र</p>
+      <p>कार्ड लेआउट, PAN/ID कार्ड, पासपोर्ट फोटो, PDF स्टुडिओ, OCR, साईज कॉम्प्रेसर आणि मराठी अर्ज/प्रतिज्ञापत्र</p>
     </div>
     <div style="font-size:0.85rem; color:#cbd5e1;">
       संपर्क: 9421096548 / 9404451722
@@ -167,6 +198,9 @@
       <button type="button" class="tab-btn" onclick="showTab('tab3', this)">3. साईज कॉम्प्रेसर (KB)</button>
       <button type="button" class="tab-btn" onclick="showTab('tab4', this)">4. 4-in-1 A4 प्रिंट शीट</button>
       <button type="button" class="tab-btn" onclick="showTab('tab5', this)">5. मराठी अर्ज / प्रतिज्ञापत्र</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab6', this)">6. PAN / ID कार्ड जनरेटर</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab7', this)">7. पासपोर्ट फोटो (Clean + Size + Sheet)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab8', this)">8. PDF स्टुडिओ (Merge + Edit + Size)</button>
     </div>
 
     <!-- 1. Farmer / Maha ID कार्ड -->
@@ -318,6 +352,113 @@
         </div>
       </div>
     </div>
+
+    <!-- 6. PAN / ID कार्ड जनरेटर -->
+    <div id="tab6" class="panel card">
+      <h2>6. PAN / ID कार्ड जनरेटर लेआउट</h2>
+      <div class="grid">
+        <div>
+          <label>कार्ड लेबल</label>
+          <select id="panCardLabel" onchange="updatePanCard()">
+            <option value="PAN / ID CARD LAYOUT">PAN / ID CARD LAYOUT</option>
+            <option value="IDENTITY CARD LAYOUT">IDENTITY CARD LAYOUT</option>
+          </select>
+          <label>पूर्ण नाव</label>
+          <input type="text" id="panName" placeholder="पूर्ण नाव लिहा" oninput="updatePanCard()">
+          <label>वडिलांचे नाव</label>
+          <input type="text" id="panFather" placeholder="वडिलांचे नाव लिहा" oninput="updatePanCard()">
+          <label>जन्मदिनांक</label>
+          <input type="text" id="panDob" placeholder="DD/MM/YYYY" oninput="updatePanCard()">
+          <label>कार्ड क्रमांक</label>
+          <input type="text" id="panNo" placeholder="क्रमांक लिहा" oninput="updatePanCard()">
+          <label>फोटो निवडा</label>
+          <input type="file" accept="image/*" onchange="setPanPhoto(event)">
+        </div>
+        <div>
+          <div id="printPanCard" class="id-card-box" style="border-color:#0f766e;">
+            <div style="font-weight:700; color:#0f766e; border-bottom:1px solid #cbd5e1; padding-bottom:6px; margin-bottom:10px;" id="panOutLabel">
+              PAN / ID CARD LAYOUT
+            </div>
+            <div class="id-card-top">
+              <div class="id-photo" id="panOutPhoto">फोटो</div>
+              <div style="font-size:0.88rem;">
+                <div><strong>नाव:</strong> <span id="panOutName">---</span></div>
+                <div><strong>वडिलांचे नाव:</strong> <span id="panOutFather">---</span></div>
+                <div><strong>जन्मदिनांक:</strong> <span id="panOutDob">---</span></div>
+                <div><strong>क्रमांक:</strong> <span id="panOutNo">---</span></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="action" onclick="printArea('printPanCard')">कार्ड प्रिंट करा</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. पासपोर्ट फोटो (Clean + Size + Sheet) -->
+    <div id="tab7" class="panel card">
+      <h2>7. पासपोर्ट फोटो (Clean + Size + Sheet)</h2>
+      <div class="grid">
+        <div>
+          <label>पासपोर्ट फोटो निवडा</label>
+          <input type="file" id="passPhotoFile" accept="image/*" onchange="preparePassportStudio(event)">
+          <label>ब्राइटनेस / क्लीन पातळी (%)</label>
+          <input type="range" id="passBright" min="85" max="135" value="108" oninput="preparePassportStudio()">
+          <label>कंट्रास्ट पातळी (%)</label>
+          <input type="range" id="passContrast" min="85" max="130" value="106" oninput="preparePassportStudio()">
+          <label>शीटवरील फोटो संख्या</label>
+          <select id="passCount" onchange="preparePassportStudio()">
+            <option value="4">4 फोटो शीट</option>
+            <option value="8" selected>8 फोटो शीट</option>
+            <option value="12">12 फोटो शीट</option>
+          </select>
+          <button type="button" class="action" onclick="printArea('printPassSheet')">शीट प्रिंट करा</button>
+          <button type="button" class="action alt" onclick="downloadSinglePass()">सिंगल फोटो डाउनलोड करा</button>
+        </div>
+        <div>
+          <div id="printPassSheet">
+            <div id="passGrid" class="pass-sheet">
+              <div class="pass-item">फोटो निवडा</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. PDF स्टुडिओ (Merge + Edit + Size) -->
+    <div id="tab8" class="panel card">
+      <h2>8. PDF स्टुडिओ (Merge + Page Edit + Size Reduce)</h2>
+      <div class="grid">
+        <div>
+          <label>PDF Merge (दोन किंवा अधिक PDF निवडा)</label>
+          <input type="file" id="mergePdfFiles" accept="application/pdf" multiple onchange="showPdfInfo()">
+          <button type="button" class="action" onclick="mergePdfs()">PDF Merge करून डाउनलोड करा</button>
+
+          <label style="margin-top:14px;">Page Edit — पान क्रमांक निवडा (उदा. 1,2,4)</label>
+          <input type="text" id="pageSelectInput" placeholder="उदा. 1,2,3 किंवा सर्व पानांसाठी रिकामे ठेवा">
+          <label>पानांचा रोटेशन कोन</label>
+          <select id="pageRotateSelect">
+            <option value="0">0° (सामान्य)</option>
+            <option value="90">90° उजवीकडे</option>
+            <option value="180">180° उलटे</option>
+            <option value="270">270° डावीकडे</option>
+          </select>
+          <button type="button" class="action alt" onclick="editPdfPages()">Page Edit करून डाउनलोड करा</button>
+
+          <label style="margin-top:14px;">Size Reduce (PDF पानांचे रिझोल्यूशन कमी करून आकार घटवा)</label>
+          <select id="pdfScaleSelect">
+            <option value="1.0">मध्यम आकार (Scale 1.0)</option>
+            <option value="0.75">कमी आकार (Scale 0.75)</option>
+          </select>
+          <button type="button" class="action warn" onclick="reducePdfSize()">Size Reduce करून डाउनलोड करा</button>
+        </div>
+        <div>
+          <div class="info-box">
+            <strong>PDF माहिती:</strong>
+            <div id="pdfStatusBox" style="margin-top:6px;">PDF फाईल्स निवडल्यावर पृष्ठ संख्या व आकार येथे दिसेल.</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="printHolder" style="display:none;"></div>
@@ -332,7 +473,7 @@
         <a href="javascript:void(0)" onclick="togglePol('terms')" style="color:#38bdf8;">Terms &amp; Conditions</a>
         <a href="javascript:void(0)" onclick="togglePol('refund')" style="color:#38bdf8;">Refund Policy</a>
       </div>
-      <div id="pol-about" class="policy-box"><strong>About Us:</strong> कार्ड लेआउट, 4-in-1 शीट, इमेज साईज कॉम्प्रेसर, PDF/Image OCR आणि मराठी अर्ज/प्रतिज्ञापत्र टूल्स.</div>
+      <div id="pol-about" class="policy-box"><strong>About Us:</strong> कार्ड लेआउट, PAN/ID कार्ड लेआउट, पासपोर्ट फोटो शीट, PDF स्टुडिओ, OCR, साईज कॉम्प्रेसर आणि मराठी अर्ज/प्रतिज्ञापत्र टूल्स.</div>
       <div id="pol-pricing" class="policy-box"><strong>Pricing:</strong> डिजिटल युटिलिटी प्लॅन चेकआउट वेळी दर्शविल्याप्रमाणे उपलब्ध.</div>
       <div id="pol-privacy" class="policy-box"><strong>Privacy Policy:</strong> निवडलेल्या फाईल्स आणि ड्राफ्ट्स तुमच्या ब्राउझरमध्येच हाताळले जातात.</div>
       <div id="pol-terms" class="policy-box"><strong>Terms &amp; Conditions:</strong> अपलोड केलेल्या फाईल्स व मजकुराची जबाबदारी वापरकर्त्याची राहील.</div>
@@ -341,6 +482,8 @@
   </footer>
 
   <script>
+    let latestPassDataUrl = '';
+
     function showTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -367,6 +510,149 @@
         document.getElementById('idOutPhoto').innerHTML = `<img src="${ev.target.result}">`;
       };
       r.readAsDataURL(f);
+    }
+
+    function updatePanCard() {
+      document.getElementById('panOutLabel').innerText = document.getElementById('panCardLabel').value;
+      document.getElementById('panOutName').innerText = document.getElementById('panName').value || '---';
+      document.getElementById('panOutFather').innerText = document.getElementById('panFather').value || '---';
+      document.getElementById('panOutDob').innerText = document.getElementById('panDob').value || '---';
+      document.getElementById('panOutNo').innerText = document.getElementById('panNo').value || '---';
+    }
+
+    function setPanPhoto(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        document.getElementById('panOutPhoto').innerHTML = `<img src="${ev.target.result}">`;
+      };
+      r.readAsDataURL(f);
+    }
+
+    function preparePassportStudio(e) {
+      const input = document.getElementById('passPhotoFile');
+      const file = (e && e.target && e.target.files[0]) || (input && input.files[0]);
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 300;
+          canvas.height = 375;
+          const ctx = canvas.getContext('2d');
+          const b = document.getElementById('passBright').value;
+          const c = document.getElementById('passContrast').value;
+          ctx.filter = `brightness(${b}%) contrast(${c}%)`;
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          latestPassDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+
+          const count = parseInt(document.getElementById('passCount').value, 10);
+          const grid = document.getElementById('passGrid');
+          grid.innerHTML = '';
+          for (let i = 0; i < count; i++) {
+            grid.innerHTML += `<div class="pass-item"><img src="${latestPassDataUrl}"></div>`;
+          }
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+
+    function downloadSinglePass() {
+      if (!latestPassDataUrl) return alert('कृपया प्रथम पासपोर्ट फोटो निवडा.');
+      const a = document.createElement('a');
+      a.href = latestPassDataUrl;
+      a.download = 'passport_photo_clean.jpg';
+      a.click();
+    }
+
+    async function showPdfInfo() {
+      const files = document.getElementById('mergePdfFiles').files;
+      if (!files.length) return;
+      let totalPages = 0;
+      let totalKb = 0;
+      for (const f of files) {
+        totalKb += Math.round(f.size / 1024);
+        const bytes = await f.arrayBuffer();
+        const doc = await PDFLib.PDFDocument.load(bytes);
+        totalPages += doc.getPageCount();
+      }
+      document.getElementById('pdfStatusBox').innerHTML =
+        `निवडलेल्या PDF: <strong>${files.length}</strong> | एकूण पाने: <strong>${totalPages}</strong> | एकूण साईज: <strong>~${totalKb} KB</strong>`;
+    }
+
+    function downloadBytes(bytes, filename) {
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+    }
+
+    async function mergePdfs() {
+      const files = document.getElementById('mergePdfFiles').files;
+      if (files.length < 2) return alert('Merge करण्यासाठी किमान २ PDF फाईल्स निवडा.');
+      const mergedPdf = await PDFLib.PDFDocument.create();
+      for (const f of files) {
+        const srcPdf = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+        const copied = await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices());
+        copied.forEach(p => mergedPdf.addPage(p));
+      }
+      const out = await mergedPdf.save();
+      downloadBytes(out, 'merged_document.pdf');
+    }
+
+    async function editPdfPages() {
+      const files = document.getElementById('mergePdfFiles').files;
+      if (!files.length) return alert('कृपया प्रथम PDF फाईल निवडा.');
+      const srcPdf = await PDFLib.PDFDocument.load(await files[0].arrayBuffer());
+      const count = srcPdf.getPageCount();
+      const rawPages = document.getElementById('pageSelectInput').value.trim();
+      let indices = srcPdf.getPageIndices();
+      if (rawPages) {
+        indices = rawPages.split(',')
+          .map(s => parseInt(s.trim(), 10) - 1)
+          .filter(i => i >= 0 && i < count);
+      }
+      if (!indices.length) return alert('वैध पान क्रमांक टाका.');
+
+      const outPdf = await PDFLib.PDFDocument.create();
+      const pages = await outPdf.copyPages(srcPdf, indices);
+      const deg = parseInt(document.getElementById('pageRotateSelect').value, 10);
+      pages.forEach(p => {
+        if (deg) p.setRotation(PDFLib.degrees(deg));
+        outPdf.addPage(p);
+      });
+      const out = await outPdf.save();
+      downloadBytes(out, 'edited_pages.pdf');
+    }
+
+    async function reducePdfSize() {
+      const files = document.getElementById('mergePdfFiles').files;
+      if (!files.length) return alert('कृपया प्रथम PDF फाईल निवडा.');
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: await files[0].arrayBuffer() }).promise;
+      const outPdf = await PDFLib.PDFDocument.create();
+      const scale = parseFloat(document.getElementById('pdfScaleSelect').value || '0.75');
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const vp = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        const ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        const jpgBytes = await fetch(canvas.toDataURL('image/jpeg', 0.65)).then(r => r.arrayBuffer());
+        const embImg = await outPdf.embedJpg(jpgBytes);
+        const newPage = outPdf.addPage([vp.width, vp.height]);
+        newPage.drawImage(embImg, { x: 0, y: 0, width: vp.width, height: vp.height });
+      }
+      const out = await outPdf.save();
+      downloadBytes(out, 'reduced_size.pdf');
     }
 
     async function convertPdfToText() {
