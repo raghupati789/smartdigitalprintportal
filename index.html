@@ -173,7 +173,7 @@
       height: 51mm;
       max-width: 100%;
       border-radius: 3mm;
-      padding: 3.5mm 4mm;
+      padding: 3.2mm 4mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -194,6 +194,14 @@
       background: #fffbeb;
       color: #1e293b;
       border-left: 3mm solid #b45309;
+    }
+    .vc-services-tag {
+      font-size: 2.35mm;
+      line-height: 1.3;
+      padding: 1.2mm 1.8mm;
+      border-radius: 1.5mm;
+      background: rgba(59, 130, 246, 0.12);
+      margin: 1mm 0;
     }
 
     .info-box {
@@ -234,7 +242,7 @@
   <header>
     <div>
       <h1>Multi-Utility &amp; Card Studio</h1>
-      <p>PVC A4 शीट कार्ड, पासपोर्ट फोटो (Clean + BG), PDF व साईज स्टुडिओ, स्कॅन डॉक्युमेंट साईज, व्हिजिटिंग कार्ड आणि OCR</p>
+      <p>PVC A4 शीट कार्ड (ऑटो-क्रॉप), पासपोर्ट फोटो (Clean + BG), PDF व साईज स्टुडिओ, स्कॅन डॉक्युमेंट साईज, व्हिजिटिंग कार्ड आणि OCR</p>
     </div>
     <div style="font-size:0.85rem; color:#cbd5e1;">
       संपर्क: 9421096548 / 9404451722
@@ -251,18 +259,47 @@
       <button type="button" class="tab-btn" onclick="showTab('tab6', this)">6. PDF &amp; Image to Text</button>
     </div>
 
-    <!-- 1. PVC ID कार्ड (फक्त PDF/JPG निवडल्यावर थेट PVC साईज जनरेट + A4 मध्ये कार्ड्स जोडणे) -->
+    <!-- 1. PVC ID कार्ड (ऑटो-क्रॉप + अचूक 85.6mm × 54mm फिक्स साईज) -->
     <div id="tab1" class="panel active card">
       <h2>1. PVC ID कार्ड जनरेटर (85.6mm × 54mm) व A4 प्रिंट शीट</h2>
       <div class="grid">
         <div>
-          <label>PDF किंवा JPG/PNG फाईल निवडा (निवडताच थेट फिक्स PVC साईज तयार होईल)</label>
+          <label>PDF किंवा JPG/PNG फाईल निवडा (रिकामी पांढरी जागा आपोआप कापून फिक्स PVC साईज तयार होईल)</label>
           <input type="file" id="pvcSourceFile" accept="application/pdf,image/*" onchange="onPvcFileChosen(event)">
 
-          <label>PDF पान क्रमांक (PDF असल्यास)</label>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <input type="number" id="pvcPageNo" value="1" min="1" style="max-width:110px;">
-            <button type="button" class="action alt" style="margin-top:0;" onclick="reloadPvcPdfPage()">पान बदला</button>
+          <div class="grid" style="gap:10px;">
+            <div>
+              <label>PDF पान क्रमांक</label>
+              <input type="number" id="pvcPageNo" value="1" min="1" onchange="reloadPvcPdfPage()">
+            </div>
+            <div>
+              <label>क्रॉप मोड</label>
+              <select id="pvcCropMode" onchange="reprocessPvcCurrent()">
+                <option value="auto" selected>Auto-Crop (पांढरी जागा कापून कार्ड मोठे करा)</option>
+                <option value="top_card">A4 मधील वरचे कार्ड (Top Card क्रॉप)</option>
+                <option value="bottom_card">A4 मधील खालचे कार्ड (Bottom Card क्रॉप)</option>
+                <option value="full">पूर्ण पान / फुल इमेज</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid" style="gap:10px;">
+            <div>
+              <label>वरून कापा (Top %: 0–80)</label>
+              <input type="range" id="cropTopPct" min="0" max="80" value="0" oninput="applyManualCropPvc()">
+            </div>
+            <div>
+              <label>खालून कापा (Bottom %: 0–80)</label>
+              <input type="range" id="cropBotPct" min="0" max="80" value="0" oninput="applyManualCropPvc()">
+            </div>
+            <div>
+              <label>डावीकडून कापा (Left %: 0–80)</label>
+              <input type="range" id="cropLeftPct" min="0" max="80" value="0" oninput="applyManualCropPvc()">
+            </div>
+            <div>
+              <label>उजवीकडून कापा (Right %: 0–80)</label>
+              <input type="range" id="cropRightPct" min="0" max="80" value="0" oninput="applyManualCropPvc()">
+            </div>
           </div>
 
           <label>A4 शीटवर किती PVC कार्ड्स बसवायचे (1 ते 10)</label>
@@ -469,7 +506,7 @@
       </div>
     </div>
 
-    <!-- 5. व्हिजिटिंग कार्ड (स्टँडर्ड डिझाइन) -->
+    <!-- 5. व्हिजिटिंग कार्ड (स्टँडर्ड डिझाइन + दुकानात मिळणाऱ्या वस्तू/सेवा) -->
     <div id="tab5" class="panel card">
       <h2>5. व्हिजिटिंग कार्ड (स्टँडर्ड डिझाइन: 89mm × 51mm)</h2>
       <div class="grid">
@@ -481,11 +518,14 @@
             <option value="vc-theme-gold">Executive Gold (क्रीम + गोल्ड)</option>
           </select>
 
-          <label>व्यवसाय / कंपनीचे नाव</label>
+          <label>दुकान / व्यवसायाचे नाव</label>
           <input type="text" id="vcCompany" value="नितीन कृषी केंद्र व डिजिटल स्टुडिओ" oninput="renderVisitingCard()">
 
           <label>तुमचे नाव व पद</label>
           <input type="text" id="vcPerson" value="रघुपती निलम — प्रोप्रायटर" oninput="renderVisitingCard()">
+
+          <label>दुकानात मिळणाऱ्या वस्तू / सेवा (Products &amp; Services)</label>
+          <textarea id="vcServices" rows="2" oninput="renderVisitingCard()">आमच्याकडे सर्व प्रकारचे बियाणे, खते, कीटकनाशके तसेच फोटो प्रिंट, कार्ड लेआउट व झेरॉक्स उपलब्ध.</textarea>
 
           <label>मोबाईल क्रमांक</label>
           <input type="text" id="vcPhone" value="9421096548 / 9404451722" oninput="renderVisitingCard()">
@@ -507,14 +547,19 @@
             <div id="vcCardBox" class="vc-card vc-theme-classic">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                 <div>
-                  <div id="vcOutCompany" style="font-weight:700; font-size:3.6mm;">नितीन कृषी केंद्र व डिजिटल स्टुडिओ</div>
-                  <div id="vcOutPerson" style="font-size:2.7mm; opacity:0.88; margin-top:1mm;">रघुपती निलम — प्रोप्रायटर</div>
+                  <div id="vcOutCompany" style="font-weight:700; font-size:3.4mm;">नितीन कृषी केंद्र व डिजिटल स्टुडिओ</div>
+                  <div id="vcOutPerson" style="font-size:2.5mm; opacity:0.88; margin-top:0.6mm;">रघुपती निलम — प्रोप्रायटर</div>
                 </div>
-                <div id="vcOutLogo" style="width:12mm; height:12mm; display:none; overflow:hidden; border-radius:2mm;">
+                <div id="vcOutLogo" style="width:11mm; height:11mm; display:none; overflow:hidden; border-radius:2mm;">
                   <img id="vcLogoImg" style="width:100%; height:100%; object-fit:contain;">
                 </div>
               </div>
-              <div style="font-size:2.55mm; line-height:1.35; border-top:0.35mm solid rgba(100,116,139,0.35); padding-top:1.5mm;">
+
+              <div id="vcOutServices" class="vc-services-tag">
+                आमच्याकडे सर्व प्रकारचे बियाणे, खते, कीटकनाशके तसेच फोटो प्रिंट, कार्ड लेआउट व झेरॉक्स उपलब्ध.
+              </div>
+
+              <div style="font-size:2.4mm; line-height:1.3; border-top:0.35mm solid rgba(100,116,139,0.35); padding-top:1.2mm;">
                 <div><strong>मो.:</strong> <span id="vcOutPhone">9421096548 / 9404451722</span></div>
                 <div><strong>पत्ता:</strong> <span id="vcOutAddr">मु. बामणपल्ली, ता. भामरागड, जि. गडचिरोली</span></div>
               </div>
@@ -578,6 +623,7 @@
 
     let latestPassDataUrl = '';
     let pvcPdfBytes = null;
+    let pvcRawSourceImg = null;
     let fixedPvcDataUrl = '';
     let scanDocBlobUrl = '';
 
@@ -599,33 +645,32 @@
       document.getElementById('pol-' + k).classList.toggle('open');
     }
 
-    // --- 1. PVC ID कार्ड (फक्त फाईल निवडल्यावर थेट फिक्स PVC साईज 1011x638 px जनरेट + A4 शीट) ---
+    // --- 1. PVC ID कार्ड (Auto-Crop पांढरी जागा कापून अचूक 85.6mm x 54mm साईज) ---
     async function onPvcFileChosen(e) {
       const file = e.target.files[0];
       if (!file) return;
+      document.getElementById('cropTopPct').value = 0;
+      document.getElementById('cropBotPct').value = 0;
+      document.getElementById('cropLeftPct').value = 0;
+      document.getElementById('cropRightPct').value = 0;
+
       if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
         pvcPdfBytes = await file.arrayBuffer();
-        await renderPvcPdfToFixedSize();
+        await renderPvcPdfToRawImage();
       } else {
         pvcPdfBytes = null;
-        const r = new FileReader();
-        r.onload = ev => {
-          const img = new Image();
-          img.onload = () => {
-            generateFixedPvcFromImage(img, 'JPG/PNG मधून फिक्स PVC साईज (85.6mm × 54mm) तयार झाले.');
-          };
-          img.src = ev.target.result;
-        };
-        r.readAsDataURL(file);
+        const dataUrl = await readFileAsDataUrl(file);
+        pvcRawSourceImg = await loadImgFromUrl(dataUrl);
+        reprocessPvcCurrent();
       }
     }
 
     async function reloadPvcPdfPage() {
-      if (!pvcPdfBytes) return alert('कृपया प्रथम PDF फाईल निवडा.');
-      await renderPvcPdfToFixedSize();
+      if (!pvcPdfBytes) return;
+      await renderPvcPdfToRawImage();
     }
 
-    async function renderPvcPdfToFixedSize() {
+    async function renderPvcPdfToRawImage() {
       const pageNum = Math.max(1, parseInt(document.getElementById('pvcPageNo').value || '1', 10));
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       const pdf = await pdfjsLib.getDocument({ data: pvcPdfBytes.slice(0) }).promise;
@@ -639,25 +684,95 @@
       tempCanvas.height = vp.height;
       await page.render({ canvasContext: tempCanvas.getContext('2d'), viewport: vp }).promise;
 
-      const img = new Image();
-      img.onload = () => {
-        generateFixedPvcFromImage(img, `PDF पान ${pageNum} मधून फिक्स PVC साईज (85.6mm × 54mm) तयार झाले.`);
-      };
-      img.src = tempCanvas.toDataURL('image/png');
+      pvcRawSourceImg = await loadImgFromUrl(tempCanvas.toDataURL('image/png'));
+      reprocessPvcCurrent();
     }
 
-    function generateFixedPvcFromImage(img, msg) {
-      const w = 1011;
-      const h = 638;
+    function findNonWhiteBounds(img) {
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      const data = ctx.getImageData(0, 0, c.width, c.height).data;
+
+      let minX = c.width, minY = c.height, maxX = 0, maxY = 0;
+      let found = false;
+
+      // वेगवान स्कॅनसाठी दर २ पिक्सेलने तपासणी
+      for (let y = 0; y < c.height; y += 2) {
+        for (let x = 0; x < c.width; x += 2) {
+          const idx = (y * c.width + x) * 4;
+          const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+          if (a > 20 && (r < 245 || g < 245 || b < 245)) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+            found = true;
+          }
+        }
+      }
+
+      if (!found || maxX <= minX || maxY <= minY) {
+        return { sx: 0, sy: 0, sw: img.width, sh: img.height };
+      }
+
+      const pad = 6;
+      const sx = Math.max(0, minX - pad);
+      const sy = Math.max(0, minY - pad);
+      const sw = Math.min(img.width - sx, (maxX - minX) + pad * 2);
+      const sh = Math.min(img.height - sy, (maxY - minY) + pad * 2);
+      return { sx, sy, sw, sh };
+    }
+
+    function reprocessPvcCurrent() {
+      if (!pvcRawSourceImg) return;
+      const mode = document.getElementById('pvcCropMode').value;
+      const img = pvcRawSourceImg;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+
+      if (mode === 'auto') {
+        const b = findNonWhiteBounds(img);
+        sx = b.sx; sy = b.sy; sw = b.sw; sh = b.sh;
+      } else if (mode === 'top_card') {
+        const b = findNonWhiteBounds(img);
+        sx = b.sx; sy = b.sy; sw = b.sw; sh = Math.round(b.sh * 0.5);
+      } else if (mode === 'bottom_card') {
+        const b = findNonWhiteBounds(img);
+        sx = b.sx; sy = b.sy + Math.round(b.sh * 0.5); sw = b.sw; sh = Math.round(b.sh * 0.5);
+      }
+
+      renderFixedPvcCrop(sx, sy, sw, sh, 'फिक्स PVC साईज (85.6mm × 54mm) अचूक तयार झाले.');
+    }
+
+    function applyManualCropPvc() {
+      if (!pvcRawSourceImg) return;
+      const img = pvcRawSourceImg;
+      const topP = parseInt(document.getElementById('cropTopPct').value, 10) / 100;
+      const botP = parseInt(document.getElementById('cropBotPct').value, 10) / 100;
+      const leftP = parseInt(document.getElementById('cropLeftPct').value, 10) / 100;
+      const rightP = parseInt(document.getElementById('cropRightPct').value, 10) / 100;
+
+      const sx = Math.round(img.width * leftP);
+      const sy = Math.round(img.height * topP);
+      const sw = Math.max(20, Math.round(img.width * (1 - leftP - rightP)));
+      const sh = Math.max(20, Math.round(img.height * (1 - topP - botP)));
+
+      renderFixedPvcCrop(sx, sy, sw, sh, 'कस्टम क्रॉपसह फिक्स PVC साईज (85.6mm × 54mm) अपडेट झाले.');
+    }
+
+    function renderFixedPvcCrop(sx, sy, sw, sh, msg) {
+      const targetW = 1011; // 85.6mm @ 300 DPI
+      const targetH = 638;  // 54mm @ 300 DPI
       const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
+      canvas.width = targetW;
+      canvas.height = targetH;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(0, 0, targetW, targetH);
 
-      // निवडलेली फाईल थेट फिक्स PVC कार्ड आकारात (1011 x 638 px) जनरेट करणे
-      ctx.drawImage(img, 0, 0, w, h);
+      ctx.drawImage(pvcRawSourceImg, sx, sy, sw, sh, 0, 0, targetW, targetH);
       fixedPvcDataUrl = canvas.toDataURL('image/jpeg', 0.95);
       document.getElementById('pvcInfoText').innerText = msg;
       rebuildPvcSheet();
@@ -1110,8 +1225,6 @@
       ctx.drawImage(sourceImg, dx, dy, dw, dh);
       ctx.filter = 'none';
 
-      const maxKb = Math.max(20, parseInt(document.getElementById('scanMaxKb').value || '250', 10));
-      let q = 0.88;
       canvas.toBlob(blob => {
         if (!blob) return;
         const kb = Math.round(blob.size / 1024);
@@ -1123,7 +1236,7 @@
         document.getElementById('scanPlaceholder').style.display = 'none';
         document.getElementById('scanDocStatus').innerText =
           `तयार साईज: ${paper.toUpperCase()} (${canvas.width}×${canvas.height} px) | ~${kb} KB`;
-      }, 'image/jpeg', q);
+      }, 'image/jpeg', 0.88);
     }
 
     function downloadScanDoc() {
@@ -1134,13 +1247,14 @@
       a.click();
     }
 
-    // --- 5. व्हिजिटिंग कार्ड (स्टँडर्ड डिझाइन) ---
+    // --- 5. व्हिजिटिंग कार्ड (स्टँडर्ड डिझाइन + दुकानात मिळणाऱ्या वस्तू/सेवा) ---
     function renderVisitingCard() {
       const theme = document.getElementById('vcDesign').value;
       const box = document.getElementById('vcCardBox');
       box.className = `vc-card ${theme}`;
       document.getElementById('vcOutCompany').innerText = document.getElementById('vcCompany').value || '---';
       document.getElementById('vcOutPerson').innerText = document.getElementById('vcPerson').value || '---';
+      document.getElementById('vcOutServices').innerText = document.getElementById('vcServices').value || '---';
       document.getElementById('vcOutPhone').innerText = document.getElementById('vcPhone').value || '---';
       document.getElementById('vcOutAddr').innerText = document.getElementById('vcAddr').value || '---';
     }
@@ -1154,6 +1268,23 @@
         document.getElementById('vcOutLogo').style.display = 'block';
       };
       r.readAsDataURL(f);
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = '';
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
     }
 
     function downloadVcImage() {
@@ -1184,21 +1315,34 @@
         ctx.fillStyle = '#0f172a';
       }
 
-      ctx.font = 'bold 42px sans-serif';
-      ctx.fillText(document.getElementById('vcCompany').value || '', 72, 110);
-      ctx.font = '32px sans-serif';
-      ctx.fillText(document.getElementById('vcPerson').value || '', 72, 170);
+      ctx.font = 'bold 40px sans-serif';
+      ctx.fillText(document.getElementById('vcCompany').value || '', 68, 95);
+      ctx.font = '29px sans-serif';
+      ctx.fillText(document.getElementById('vcPerson').value || '', 68, 148);
+
+      // दुकानात मिळणाऱ्या वस्तू / सेवा बॉक्स
+      ctx.fillStyle = 'rgba(59, 130, 246, 0.14)';
+      ctx.fillRect(68, 176, w - 120, 175);
+
+      ctx.fillStyle = theme === 'vc-theme-dark' ? '#e2e8f0' : '#1e293b';
+      ctx.font = '26px sans-serif';
+      const srvText = document.getElementById('vcServices').value || '';
+      const srvLines = wrapCanvasLines(ctx, srvText, w - 156);
+      srvLines.slice(0, 4).forEach((ln, idx) => {
+        ctx.fillText(ln, 86, 218 + idx * 36);
+      });
 
       ctx.strokeStyle = '#94a3b8';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(72, 340);
-      ctx.lineTo(w - 60, 340);
+      ctx.moveTo(68, 385);
+      ctx.lineTo(w - 56, 385);
       ctx.stroke();
 
-      ctx.font = '30px sans-serif';
-      ctx.fillText('Phone: ' + (document.getElementById('vcPhone').value || ''), 72, 410);
-      ctx.fillText('Address: ' + (document.getElementById('vcAddr').value || ''), 72, 475);
+      ctx.fillStyle = theme === 'vc-theme-dark' ? '#f8fafc' : '#0f172a';
+      ctx.font = '28px sans-serif';
+      ctx.fillText('मो.: ' + (document.getElementById('vcPhone').value || ''), 68, 445);
+      ctx.fillText('पत्ता: ' + (document.getElementById('vcAddr').value || ''), 68, 505);
 
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/jpeg', 0.95);
