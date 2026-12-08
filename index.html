@@ -280,7 +280,7 @@
   <header>
     <div>
       <h1>Multi-Utility &amp; Card Studio</h1>
-      <p>PVC स्वतंत्र Front/Back अ‍ॅडजस्टमेंट, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR व कॅश/QR</p>
+      <p>PVC स्वतंत्र Front/Back, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR, कॅश/QR व प्रचार कार्ड</p>
     </div>
     <div style="font-size:0.85rem; color:#cbd5e1;">
       संपर्क: 9421096548 / 9404451722
@@ -297,6 +297,7 @@
       <button type="button" class="tab-btn" onclick="showTab('tab6', this)">6. PDF &amp; Image to Text</button>
       <button type="button" class="tab-btn" onclick="showTab('tab7', this)">7. फोटो जॉइंट (Joint)</button>
       <button type="button" class="tab-btn" onclick="showTab('tab8', this)">8. कॅश काऊंटर व QR</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab9', this)">9. नवीन वस्तू प्रचार (WhatsApp/Ads)</button>
     </div>
 
     <!-- 1. PVC ID कार्ड (Front आणि Back साठी पूर्णपणे स्वतंत्र अ‍ॅडजस्टमेंट) -->
@@ -314,10 +315,10 @@
             </button>
           </div>
           <p id="activeSideHint" style="font-size:0.82rem; color:#4ade80; margin:6px 0 0;">
-            सध्या <strong>Front बाजू</strong> निवडली आहे. खालील फाईल, पान, रोटेशन व क्रॉप फक्त Front साठी लागू होईल.
+            सध्या <strong>Front बाजू</strong> निवडली आहे. बदल फक्त Front वर होतील; Back सुरक्षित राहील.
           </p>
 
-          <label id="sideFileLabel">निवडलेल्या बाजूसाठी फाईल (PDF किंवा JPG/PNG)</label>
+          <label id="sideFileLabel">Front बाजूसाठी फाईल (PDF किंवा JPG/PNG)</label>
           <input type="file" id="pvcSideFileInput" accept="application/pdf,image/*" onchange="onActiveSideFileChosen(event)">
 
           <div class="grid" style="gap:10px;">
@@ -722,6 +723,67 @@
         </div>
       </div>
     </div>
+
+    <!-- 9. नवीन वस्तू प्रचार व फायदे कार्ड + मराठी स्क्रिप्ट -->
+    <div id="tab9" class="panel card">
+      <h2>9. नवीन वस्तू प्रचार व फायदे कार्ड (WhatsApp / Social Media Ads)</h2>
+      <div class="grid">
+        <div>
+          <div class="grid" style="gap:10px;">
+            <div>
+              <label>पोस्ट साईज (WhatsApp / Reel)</label>
+              <select id="promoRatio" onchange="renderPromoPoster()">
+                <option value="status" selected>WhatsApp Status / Reel (उभे 9:16)</option>
+                <option value="square">Facebook / Post (चौकोनी 1:1)</option>
+              </select>
+            </div>
+            <div>
+              <label>पोस्टर रंग थीम</label>
+              <select id="promoTheme" onchange="renderPromoPoster()">
+                <option value="agri_green" selected>कृषी हिरवा व गोल्ड (Agri Green)</option>
+                <option value="royal_blue">रॉयल निळा व पिवळा (Royal Blue)</option>
+                <option value="festive_orange">भगवा व क्रीम (Festive Offer)</option>
+              </select>
+            </div>
+          </div>
+
+          <label>शीर्षक बॅज (उदा. नवीन उत्पादन उपलब्ध!)</label>
+          <input type="text" id="promoBadge" value="नवीन उत्पादन उपलब्ध!" oninput="renderPromoPoster()">
+
+          <label>नवीन वस्तू / उत्पादनाचे नाव</label>
+          <input type="text" id="promoProduct" value="उच्च दर्जाचे संकरित बियाणे व पीक टॉनिक" oninput="renderPromoPoster()">
+
+          <label>मुख्य फायदे (प्रत्येक ओळ वेगळी लिहा)</label>
+          <textarea id="promoBenefits" rows="3" oninput="renderPromoPoster()">• पिकाची मुळे मजबूत होऊन जोमदार वाढ होते.
+• कीड व रोगांपासून पिकाचे संरक्षण मिळते.
+• एकरी उत्पादनात भरघोस वाढ होते.</textarea>
+
+          <label>वापर / उपयोग कसा करायचा</label>
+          <input type="text" id="promoUsage" value="पेरणीच्या वेळी किंवा फवारणीद्वारे शिफारस केलेल्या प्रमाणात वापरावे." oninput="renderPromoPoster()">
+
+          <label>वस्तूचा फोटो (पर्यायी)</label>
+          <input type="file" id="promoImgFile" accept="image/*" onchange="onPromoImgChosen(event)">
+
+          <label>दुकान नाव व संपर्क</label>
+          <input type="text" id="promoShop" value="नितीन कृषी केंद्र व डिजिटल स्टुडिओ — बामणपल्ली | मो. 9421096548 / 9404451722" oninput="renderPromoPoster()">
+
+          <div style="margin-top:10px;">
+            <button type="button" class="action" onclick="downloadPromoPoster()">प्रचार पोस्टर JPG डाउनलोड करा</button>
+            <button type="button" class="action alt" onclick="speakPromoScript()">मराठी आवाज ऐका (Voice Preview)</button>
+            <button type="button" class="action warn" onclick="copyPromoScript()">WhatsApp मजकूर कॉपी करा</button>
+          </div>
+
+          <label style="margin-top:12px;">सोशल मीडिया व व्हिडिओसाठी तयार मराठी स्क्रिप्ट:</label>
+          <textarea id="promoScriptOut" rows="4"></textarea>
+        </div>
+
+        <div>
+          <div class="scan-preview-box">
+            <canvas id="promoCanvas" width="720" height="1280" style="max-width:100%; max-height:540px; border-radius:8px; border:1px solid #cbd5e1;"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="printHolder" style="display:none;"></div>
@@ -736,7 +798,7 @@
         <a href="javascript:void(0)" onclick="togglePol('terms')" style="color:#38bdf8;">Terms &amp; Conditions</a>
         <a href="javascript:void(0)" onclick="togglePol('refund')" style="color:#38bdf8;">Refund Policy</a>
       </div>
-      <div id="pol-about" class="policy-box"><strong>About Us:</strong> PVC स्वतंत्र Front/Back कार्ड, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR व कॅश/QR टूल्स.</div>
+      <div id="pol-about" class="policy-box"><strong>About Us:</strong> PVC स्वतंत्र Front/Back कार्ड, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR, कॅश/QR व प्रचार कार्ड.</div>
       <div id="pol-pricing" class="policy-box"><strong>Pricing:</strong> डिजिटल युटिलिटी प्लॅन चेकआउट वेळी दर्शविल्याप्रमाणे उपलब्ध.</div>
       <div id="pol-privacy" class="policy-box"><strong>Privacy Policy:</strong> निवडलेल्या फाईल्स आणि ड्राफ्ट्स तुमच्या ब्राउझरमध्येच हाताळले जातात.</div>
       <div id="pol-terms" class="policy-box"><strong>Terms &amp; Conditions:</strong> अपलोड केलेल्या फाईल्स व मजकुराची जबाबदारी वापरकर्त्याची राहील.</div>
@@ -753,8 +815,8 @@
     let scanDocBlobUrl = '';
     let jointImg1 = null;
     let jointImg2 = null;
+    let promoProductImg = null;
 
-    // Front आणि Back साठी पूर्णपणे वेगवेगळे स्वतंत्र स्टेट्स
     let activePvcSide = 'front';
     const pvcSides = {
       front: {
@@ -796,13 +858,14 @@
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
       if (id === 'tab8') generateQrCode();
+      if (id === 'tab9') renderPromoPoster();
     }
 
     function togglePol(k) {
       document.getElementById('pol-' + k).classList.toggle('open');
     }
 
-    // --- 1. PVC ID कार्ड (स्वतंत्र Front व Back अ‍ॅडजस्टमेंट) ---
+    // --- 1. PVC ID कार्ड ---
     function switchActiveSide(side) {
       activePvcSide = side;
       const st = pvcSides[side];
@@ -1791,6 +1854,164 @@
       document.getElementById('qrLabelOut').innerText = val;
     }
 
+    // --- 9. नवीन वस्तू प्रचार व फायदे कार्ड ---
+    async function onPromoImgChosen(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      promoProductImg = await loadImgFromUrl(await readFileAsDataUrl(f));
+      renderPromoPoster();
+    }
+
+    function renderPromoPoster() {
+      const ratio = document.getElementById('promoRatio').value;
+      const theme = document.getElementById('promoTheme').value;
+      const badge = document.getElementById('promoBadge').value.trim() || 'नवीन उत्पादन उपलब्ध!';
+      const prod = document.getElementById('promoProduct').value.trim() || 'नवीन वस्तू';
+      const benefitsRaw = document.getElementById('promoBenefits').value.trim();
+      const usage = document.getElementById('promoUsage').value.trim();
+      const shop = document.getElementById('promoShop').value.trim();
+
+      const canvas = document.getElementById('promoCanvas');
+      const w = 720;
+      const h = ratio === 'status' ? 1280 : 720;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      let bgStart = '#064e3b', bgEnd = '#14532d', accent = '#facc15', cardBg = 'rgba(255,255,255,0.12)';
+      if (theme === 'royal_blue') {
+        bgStart = '#0f172a'; bgEnd = '#1e3a8a'; accent = '#38bdf8'; cardBg = 'rgba(255,255,255,0.10)';
+      } else if (theme === 'festive_orange') {
+        bgStart = '#7c2d12'; bgEnd = '#b45309'; accent = '#fef08a'; cardBg = 'rgba(255,255,255,0.13)';
+      }
+
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, bgStart);
+      grad.addColorStop(1, bgEnd);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(18, 18, w - 36, h - 36);
+
+      // टॉप बॅज
+      ctx.fillStyle = accent;
+      ctx.fillRect(110, 42, w - 220, 52);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(badge, w / 2, 77);
+
+      // वस्तूचे नाव
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 36px sans-serif';
+      const prodLines = wrapCanvasLines(ctx, prod, w - 90);
+      let yCur = 148;
+      prodLines.slice(0, 2).forEach(ln => {
+        ctx.fillText(ln, w / 2, yCur);
+        yCur += 46;
+      });
+      ctx.textAlign = 'left';
+
+      // वस्तूचा फोटो (निवडला असल्यास)
+      if (promoProductImg && ratio === 'status') {
+        const imgBoxH = 260;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(160, yCur + 8, w - 320, imgBoxH);
+        const sc = Math.min((w - 340) / promoProductImg.width, (imgBoxH - 20) / promoProductImg.height);
+        const dw = promoProductImg.width * sc;
+        const dh = promoProductImg.height * sc;
+        ctx.drawImage(promoProductImg, (w - dw) / 2, yCur + 8 + (imgBoxH - dh) / 2, dw, dh);
+        yCur += imgBoxH + 34;
+      } else {
+        yCur += 14;
+      }
+
+      // फायदे बॉक्स
+      const benBoxH = ratio === 'status' ? 320 : 210;
+      ctx.fillStyle = cardBg;
+      ctx.fillRect(46, yCur, w - 92, benBoxH);
+
+      ctx.fillStyle = accent;
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('मुख्य फायदे:', 70, yCur + 44);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '25px sans-serif';
+      const benLines = benefitsRaw.split('\n').filter(Boolean);
+      let by = yCur + 88;
+      benLines.slice(0, 4).forEach(rawLn => {
+        const wrapped = wrapCanvasLines(ctx, rawLn, w - 140);
+        wrapped.slice(0, 2).forEach(wln => {
+          ctx.fillText(wln, 70, by);
+          by += 36;
+        });
+      });
+
+      yCur += benBoxH + 26;
+
+      // वापर / उपयोग
+      ctx.fillStyle = accent;
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('वापर / उपयोग:', 52, yCur + 24);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '24px sans-serif';
+      const useLines = wrapCanvasLines(ctx, usage, w - 104);
+      useLines.slice(0, 2).forEach((uln, idx) => {
+        ctx.fillText(uln, 52, yCur + 60 + idx * 34);
+      });
+
+      // बॉटम दुकान पट्टी
+      ctx.fillStyle = accent;
+      ctx.fillRect(36, h - 122, w - 72, 82);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 23px sans-serif';
+      ctx.textAlign = 'center';
+      const shopLines = wrapCanvasLines(ctx, shop, w - 100);
+      shopLines.slice(0, 2).forEach((sln, idx) => {
+        ctx.fillText(sln, w / 2, h - 85 + idx * 30);
+      });
+      ctx.textAlign = 'left';
+
+      // स्क्रिप्ट अपडेट
+      const script =
+        `नमस्कार शेतकरी व ग्राहक मित्रांनो! ${badge} आमच्या दुकानात "${prod}" उपलब्ध झाले आहे.\n` +
+        `याचे फायदे:\n${benefitsRaw}\n` +
+        `वापर: ${usage}\n` +
+        `अधिक माहिती व खरेदीसाठी आजच भेट द्या किंवा संपर्क करा: ${shop}`;
+      document.getElementById('promoScriptOut').value = script;
+    }
+
+    function downloadPromoPoster() {
+      renderPromoPoster();
+      const canvas = document.getElementById('promoCanvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/jpeg', 0.95);
+      a.download = 'Shop_Product_Promo.jpg';
+      a.click();
+    }
+
+    function speakPromoScript() {
+      const txt = document.getElementById('promoScriptOut').value.trim();
+      if (!txt) return;
+      if (!('speechSynthesis' in window)) {
+        return alert('तुमच्या ब्राउझरमध्ये व्हॉइस प्रिव्ह्यू उपलब्ध नाही.');
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(txt);
+      utter.lang = 'mr-IN';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function copyPromoScript() {
+      const txt = document.getElementById('promoScriptOut').value;
+      if (!txt) return;
+      navigator.clipboard.writeText(txt);
+      alert('WhatsApp व सोशल मीडियासाठी मजकूर कॉपी झाला!');
+    }
+
     function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
         const r = new FileReader();
@@ -1821,6 +2042,7 @@
     renderSideCard('back');
     rebuildPvcSheet();
     generateQrCode();
+    renderPromoPoster();
   </script>
 </body>
 </html>
