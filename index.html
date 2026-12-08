@@ -82,6 +82,28 @@
     button.action.alt { background: #0284c7; }
     button.action.warn { background: #d97706; }
 
+    .side-switch-bar {
+      display: flex;
+      gap: 8px;
+      background: #0f172a;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      margin-top: 8px;
+    }
+    .side-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .side-btn.active-front { background: #16a34a; color: #fff; border-color: #22c55e; }
+    .side-btn.active-back { background: #0284c7; color: #fff; border-color: #38bdf8; }
+
     /* A4 शीट व फिक्स PVC कार्ड (85.6mm x 54mm) */
     .a4-pvc-sheet {
       width: 210mm;
@@ -164,7 +186,7 @@
       border: 1px solid #cbd5e1;
     }
 
-    /* स्टँडर्ड व्हिजिटिंग कार्ड डिझाइन्स (89mm x 51mm) */
+    /* व्हिजिटिंग कार्ड (89mm x 51mm) */
     .vc-card {
       width: 89mm;
       height: 51mm;
@@ -258,7 +280,7 @@
   <header>
     <div>
       <h1>Multi-Utility &amp; Card Studio</h1>
-      <p>PVC Front+Back, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR व कॅश/QR टूल</p>
+      <p>PVC स्वतंत्र Front/Back अ‍ॅडजस्टमेंट, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR व कॅश/QR</p>
     </div>
     <div style="font-size:0.85rem; color:#cbd5e1;">
       संपर्क: 9421096548 / 9404451722
@@ -267,7 +289,7 @@
 
   <div class="container">
     <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="showTab('tab1', this)">1. PVC कार्ड (Front+Back)</button>
+      <button type="button" class="tab-btn active" onclick="showTab('tab1', this)">1. PVC कार्ड (Front + Back)</button>
       <button type="button" class="tab-btn" onclick="showTab('tab2', this)">2. पासपोर्ट फोटो (Clean+BG)</button>
       <button type="button" class="tab-btn" onclick="showTab('tab3', this)">3. PDF व KB साईज स्टुडिओ</button>
       <button type="button" class="tab-btn" onclick="showTab('tab4', this)">4. स्कॅन डॉक्युमेंट साईज</button>
@@ -277,23 +299,36 @@
       <button type="button" class="tab-btn" onclick="showTab('tab8', this)">8. कॅश काऊंटर व QR</button>
     </div>
 
-    <!-- 1. PVC ID कार्ड (Front + Back) -->
+    <!-- 1. PVC ID कार्ड (Front आणि Back साठी पूर्णपणे स्वतंत्र अ‍ॅडजस्टमेंट) -->
     <div id="tab1" class="panel active card">
-      <h2>1. PVC ID कार्ड जनरेटर (85.6mm × 54mm — Front + Back)</h2>
+      <h2>1. PVC ID कार्ड जनरेटर (85.6mm × 54mm — स्वतंत्र Front व Back)</h2>
       <div class="grid">
         <div>
-          <label>फ्रंट साईड फाईल निवडा (PDF किंवा JPG/PNG)</label>
-          <input type="file" id="pvcSourceFile" accept="application/pdf,image/*" onchange="onPvcFileChosen(event)">
+          <label>सध्या कोणती बाजू अ‍ॅडजस्ट करायची ते निवडा:</label>
+          <div class="side-switch-bar">
+            <button type="button" id="btnEditFront" class="side-btn active-front" onclick="switchActiveSide('front')">
+              Front बाजू अ‍ॅडजस्ट करा
+            </button>
+            <button type="button" id="btnEditBack" class="side-btn" onclick="switchActiveSide('back')">
+              Back बाजू अ‍ॅडजस्ट करा
+            </button>
+          </div>
+          <p id="activeSideHint" style="font-size:0.82rem; color:#4ade80; margin:6px 0 0;">
+            सध्या <strong>Front बाजू</strong> निवडली आहे. खालील फाईल, पान, रोटेशन व क्रॉप फक्त Front साठी लागू होईल.
+          </p>
+
+          <label id="sideFileLabel">निवडलेल्या बाजूसाठी फाईल (PDF किंवा JPG/PNG)</label>
+          <input type="file" id="pvcSideFileInput" accept="application/pdf,image/*" onchange="onActiveSideFileChosen(event)">
 
           <div class="grid" style="gap:10px;">
             <div>
-              <label>फ्रंट PDF पान क्रमांक</label>
-              <input type="number" id="pvcPageNo" value="1" min="1" onchange="reloadPvcPdfPage()">
+              <label>PDF पान क्रमांक</label>
+              <input type="number" id="sidePageNo" value="1" min="1" onchange="onActiveSideControlChanged(true)">
             </div>
             <div>
-              <label>फ्रंट रोटेशन</label>
-              <select id="pvcRotateDeg" onchange="reprocessPvcCurrent()">
-                <option value="0" selected>0° (मूळ)</option>
+              <label>रोटेशन (Rotate)</label>
+              <select id="sideRotateDeg" onchange="onActiveSideControlChanged(false)">
+                <option value="0">0° (मूळ)</option>
                 <option value="90">90° उजवीकडे</option>
                 <option value="180">180° उलटे</option>
                 <option value="270">270° डावीकडे</option>
@@ -304,56 +339,47 @@
           <div class="grid" style="gap:10px;">
             <div>
               <label>क्रॉप मोड</label>
-              <select id="pvcCropMode" onchange="reprocessPvcCurrent()">
-                <option value="auto" selected>Auto-Crop (पांढरी जागा कापून मोठे करा)</option>
+              <select id="sideCropMode" onchange="onActiveSideControlChanged(false)">
+                <option value="auto">Auto-Crop (पांढरी जागा कापून मोठे करा)</option>
                 <option value="top_card">A4 मधील वरचे कार्ड</option>
                 <option value="bottom_card">A4 मधील खालचे कार्ड</option>
                 <option value="full">पूर्ण पान / फुल इमेज</option>
+                <option value="std_back">स्टँडर्ड बॅक टेम्पलेट (फोटो/PDF नसेल तर)</option>
               </select>
             </div>
             <div>
-              <label>बॅक साईड प्रकार</label>
-              <select id="pvcBackMode" onchange="rebuildPvcSheet()">
-                <option value="auto_back" selected>ऑटो स्टँडर्ड बॅक साईड तयार करा</option>
-                <option value="custom_back">खालील बॅक फाईल/पान वापरा</option>
-                <option value="none">बॅक साईड नको (फक्त फ्रंट)</option>
+              <label>A4 शीटवरील जोड्या</label>
+              <select id="pvcPairCount" onchange="rebuildPvcSheet()">
+                <option value="1">1 जोडी (Front + Back)</option>
+                <option value="2" selected>2 जोड्या (4 कार्ड्स)</option>
+                <option value="3">3 जोड्या (6 कार्ड्स)</option>
+                <option value="4">4 जोड्या (8 कार्ड्स)</option>
               </select>
             </div>
           </div>
-
-          <label>पर्यायी: स्वतंत्र बॅक साईड फाईल (PDF किंवा JPG/PNG)</label>
-          <input type="file" id="pvcBackFile" accept="application/pdf,image/*" onchange="onPvcBackChosen(event)">
 
           <div class="grid" style="gap:10px;">
             <div>
               <label>वरून कापा (Top %: 0–80)</label>
-              <input type="range" id="cropTopPct" min="0" max="80" value="0" oninput="applyManualCropPvc()">
+              <input type="range" id="sideCropTop" min="0" max="80" value="0" oninput="onActiveSideControlChanged(false)">
             </div>
             <div>
               <label>खालून कापा (Bottom %: 0–80)</label>
-              <input type="range" id="cropBotPct" min="0" max="80" value="0" oninput="applyManualCropPvc()">
+              <input type="range" id="sideCropBot" min="0" max="80" value="0" oninput="onActiveSideControlChanged(false)">
             </div>
             <div>
               <label>डावीकडून कापा (Left %: 0–80)</label>
-              <input type="range" id="cropLeftPct" min="0" max="80" value="0" oninput="applyManualCropPvc()">
+              <input type="range" id="sideCropLeft" min="0" max="80" value="0" oninput="onActiveSideControlChanged(false)">
             </div>
             <div>
               <label>उजवीकडून कापा (Right %: 0–80)</label>
-              <input type="range" id="cropRightPct" min="0" max="80" value="0" oninput="applyManualCropPvc()">
+              <input type="range" id="sideCropRight" min="0" max="80" value="0" oninput="onActiveSideControlChanged(false)">
             </div>
           </div>
 
-          <label>A4 शीटवर किती कार्ड जोड्या बसवायचे</label>
-          <select id="pvcPairCount" onchange="rebuildPvcSheet()">
-            <option value="1">1 जोडी (Front + Back)</option>
-            <option value="2" selected>2 जोड्या (4 कार्ड्स)</option>
-            <option value="3">3 जोड्या (6 कार्ड्स)</option>
-            <option value="4">4 जोड्या (8 कार्ड्स)</option>
-          </select>
-
           <div style="margin-top:10px;">
             <button type="button" class="action" onclick="addOnePvcPair()">+ अजून 1 Front+Back जोडा</button>
-            <button type="button" class="action alt" onclick="downloadFrontAndBack()">Front व Back JPG डाउनलोड करा</button>
+            <button type="button" class="action alt" onclick="downloadFrontAndBack()">Front व Back JPG डाउनलोड</button>
             <button type="button" class="action warn" onclick="printArea('pvcA4PrintArea')">A4 शीट प्रिंट करा</button>
           </div>
           <p id="pvcInfoText" style="color:#4ade80; font-size:0.85rem; margin-top:8px;"></p>
@@ -361,9 +387,7 @@
 
         <div>
           <div id="pvcA4PrintArea">
-            <div id="pvcSheetContainer" class="a4-pvc-sheet">
-              <div class="pvc-fixed-item">फ्रंट साईड PDF किंवा JPG निवडा</div>
-            </div>
+            <div id="pvcSheetContainer" class="a4-pvc-sheet"></div>
           </div>
         </div>
       </div>
@@ -639,7 +663,7 @@
       </div>
     </div>
 
-    <!-- 7. फोटो जॉइंट (दोन फोटो एकाच पानावर जोडा) -->
+    <!-- 7. फोटो जॉइंट -->
     <div id="tab7" class="panel card">
       <h2>7. फोटो जॉइंट (दोन फोटो एकत्र जोडा)</h2>
       <div class="grid">
@@ -712,7 +736,7 @@
         <a href="javascript:void(0)" onclick="togglePol('terms')" style="color:#38bdf8;">Terms &amp; Conditions</a>
         <a href="javascript:void(0)" onclick="togglePol('refund')" style="color:#38bdf8;">Refund Policy</a>
       </div>
-      <div id="pol-about" class="policy-box"><strong>About Us:</strong> PVC Front+Back कार्ड, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR व कॅश/QR टूल्स.</div>
+      <div id="pol-about" class="policy-box"><strong>About Us:</strong> PVC स्वतंत्र Front/Back कार्ड, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR व कॅश/QR टूल्स.</div>
       <div id="pol-pricing" class="policy-box"><strong>Pricing:</strong> डिजिटल युटिलिटी प्लॅन चेकआउट वेळी दर्शविल्याप्रमाणे उपलब्ध.</div>
       <div id="pol-privacy" class="policy-box"><strong>Privacy Policy:</strong> निवडलेल्या फाईल्स आणि ड्राफ्ट्स तुमच्या ब्राउझरमध्येच हाताळले जातात.</div>
       <div id="pol-terms" class="policy-box"><strong>Terms &amp; Conditions:</strong> अपलोड केलेल्या फाईल्स व मजकुराची जबाबदारी वापरकर्त्याची राहील.</div>
@@ -725,16 +749,39 @@
     const PASS_H = 375;
 
     let latestPassDataUrl = '';
-    let pvcPdfBytes = null;
-    let pvcRawSourceImg = null;
-    let customBackImg = null;
-    let fixedFrontDataUrl = '';
-    let fixedBackDataUrl = '';
     let extraPairsCount = 0;
     let scanDocBlobUrl = '';
-
     let jointImg1 = null;
     let jointImg2 = null;
+
+    // Front आणि Back साठी पूर्णपणे वेगवेगळे स्वतंत्र स्टेट्स
+    let activePvcSide = 'front';
+    const pvcSides = {
+      front: {
+        pdfBytes: null,
+        rawImg: null,
+        pageNo: 1,
+        rotateDeg: 0,
+        cropMode: 'auto',
+        cropTop: 0,
+        cropBot: 0,
+        cropLeft: 0,
+        cropRight: 0,
+        renderedUrl: ''
+      },
+      back: {
+        pdfBytes: null,
+        rawImg: null,
+        pageNo: 1,
+        rotateDeg: 0,
+        cropMode: 'std_back',
+        cropTop: 0,
+        cropBot: 0,
+        cropLeft: 0,
+        cropRight: 0,
+        renderedUrl: ''
+      }
+    };
 
     let passSourceImg = null;
     let passMaskCanvas = document.createElement('canvas');
@@ -755,73 +802,90 @@
       document.getElementById('pol-' + k).classList.toggle('open');
     }
 
-    // --- 1. PVC ID कार्ड (Front + Back) ---
-    async function onPvcFileChosen(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      document.getElementById('cropTopPct').value = 0;
-      document.getElementById('cropBotPct').value = 0;
-      document.getElementById('cropLeftPct').value = 0;
-      document.getElementById('cropRightPct').value = 0;
-      extraPairsCount = 0;
+    // --- 1. PVC ID कार्ड (स्वतंत्र Front व Back अ‍ॅडजस्टमेंट) ---
+    function switchActiveSide(side) {
+      activePvcSide = side;
+      const st = pvcSides[side];
 
-      if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-        pvcPdfBytes = await file.arrayBuffer();
-        await renderPvcPdfToRawImage();
-      } else {
-        pvcPdfBytes = null;
-        const dataUrl = await readFileAsDataUrl(file);
-        pvcRawSourceImg = await loadImgFromUrl(dataUrl);
-        reprocessPvcCurrent();
-      }
+      document.getElementById('btnEditFront').className = 'side-btn' + (side === 'front' ? ' active-front' : '');
+      document.getElementById('btnEditBack').className = 'side-btn' + (side === 'back' ? ' active-back' : '');
+      document.getElementById('sideFileLabel').innerText =
+        side === 'front' ? 'Front बाजूसाठी फाईल (PDF किंवा JPG/PNG)' : 'Back बाजूसाठी फाईल (PDF किंवा JPG/PNG)';
+      document.getElementById('activeSideHint').innerHTML =
+        side === 'front'
+          ? 'सध्या <strong>Front बाजू</strong> निवडली आहे. बदल फक्त Front वर होतील; Back सुरक्षित राहील.'
+          : 'सध्या <strong>Back बाजू</strong> निवडली आहे. बदल फक्त Back वर होतील; Front सुरक्षित राहील.';
+
+      document.getElementById('pvcSideFileInput').value = '';
+      document.getElementById('sidePageNo').value = st.pageNo;
+      document.getElementById('sideRotateDeg').value = st.rotateDeg;
+      document.getElementById('sideCropMode').value = st.cropMode;
+      document.getElementById('sideCropTop').value = st.cropTop;
+      document.getElementById('sideCropBot').value = st.cropBot;
+      document.getElementById('sideCropLeft').value = st.cropLeft;
+      document.getElementById('sideCropRight').value = st.cropRight;
     }
 
-    async function onPvcBackChosen(e) {
+    async function onActiveSideFileChosen(e) {
       const file = e.target.files[0];
       if (!file) return;
+      const st = pvcSides[activePvcSide];
+      st.cropTop = 0; st.cropBot = 0; st.cropLeft = 0; st.cropRight = 0;
+      document.getElementById('sideCropTop').value = 0;
+      document.getElementById('sideCropBot').value = 0;
+      document.getElementById('sideCropLeft').value = 0;
+      document.getElementById('sideCropRight').value = 0;
+
       if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-        const page = await pdf.getPage(1);
-        const vp = page.getViewport({ scale: 2.5 });
-        const tc = document.createElement('canvas');
-        tc.width = vp.width;
-        tc.height = vp.height;
-        await page.render({ canvasContext: tc.getContext('2d'), viewport: vp }).promise;
-        customBackImg = await loadImgFromUrl(tc.toDataURL('image/png'));
+        st.pdfBytes = await file.arrayBuffer();
+        st.pageNo = Math.max(1, parseInt(document.getElementById('sidePageNo').value || '1', 10));
+        st.rawImg = await pdfPageToImage(st.pdfBytes, st.pageNo);
       } else {
-        const dataUrl = await readFileAsDataUrl(file);
-        customBackImg = await loadImgFromUrl(dataUrl);
+        st.pdfBytes = null;
+        st.rawImg = await loadImgFromUrl(await readFileAsDataUrl(file));
       }
-      document.getElementById('pvcBackMode').value = 'custom_back';
-      await buildBackCardCanvas();
+
+      if (st.cropMode === 'std_back' && activePvcSide === 'back') {
+        st.cropMode = 'auto';
+        document.getElementById('sideCropMode').value = 'auto';
+      }
+
+      await renderSideCard(activePvcSide);
       rebuildPvcSheet();
     }
 
-    async function reloadPvcPdfPage() {
-      if (!pvcPdfBytes) return;
-      await renderPvcPdfToRawImage();
-    }
+    async function onActiveSideControlChanged(reloadPdfPage) {
+      const st = pvcSides[activePvcSide];
+      st.pageNo = Math.max(1, parseInt(document.getElementById('sidePageNo').value || '1', 10));
+      st.rotateDeg = parseInt(document.getElementById('sideRotateDeg').value || '0', 10);
+      st.cropMode = document.getElementById('sideCropMode').value;
+      st.cropTop = parseInt(document.getElementById('sideCropTop').value || '0', 10);
+      st.cropBot = parseInt(document.getElementById('sideCropBot').value || '0', 10);
+      st.cropLeft = parseInt(document.getElementById('sideCropLeft').value || '0', 10);
+      st.cropRight = parseInt(document.getElementById('sideCropRight').value || '0', 10);
 
-    async function renderPvcPdfToRawImage() {
-      const pageNum = Math.max(1, parseInt(document.getElementById('pvcPageNo').value || '1', 10));
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf = await pdfjsLib.getDocument({ data: pvcPdfBytes.slice(0) }).promise;
-      if (pageNum > pdf.numPages) {
-        return alert(`या PDF मध्ये फक्त ${pdf.numPages} पाने आहेत.`);
+      if (reloadPdfPage && st.pdfBytes) {
+        st.rawImg = await pdfPageToImage(st.pdfBytes, st.pageNo);
       }
-      const page = await pdf.getPage(pageNum);
-      const vp = page.getViewport({ scale: 3.0 });
-      const tempCanvas = document.createElement('canvas');
-      tempCanvas.width = vp.width;
-      tempCanvas.height = vp.height;
-      await page.render({ canvasContext: tempCanvas.getContext('2d'), viewport: vp }).promise;
 
-      pvcRawSourceImg = await loadImgFromUrl(tempCanvas.toDataURL('image/png'));
-      reprocessPvcCurrent();
+      await renderSideCard(activePvcSide);
+      rebuildPvcSheet();
     }
 
-    function getRotatedImageCanvas(img, deg) {
+    async function pdfPageToImage(arrayBuf, pageNum) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuf.slice(0) }).promise;
+      const safePage = Math.min(Math.max(1, pageNum), pdf.numPages);
+      const page = await pdf.getPage(safePage);
+      const vp = page.getViewport({ scale: 3.0 });
+      const tc = document.createElement('canvas');
+      tc.width = vp.width;
+      tc.height = vp.height;
+      await page.render({ canvasContext: tc.getContext('2d'), viewport: vp }).promise;
+      return loadImgFromUrl(tc.toDataURL('image/png'));
+    }
+
+    function getRotatedCanvas(img, deg) {
       const rad = (deg * Math.PI) / 180;
       const swap = deg === 90 || deg === 270;
       const cw = swap ? img.height : img.width;
@@ -838,7 +902,7 @@
       return c;
     }
 
-    function findNonWhiteBoundsFromCanvas(srcCanvas) {
+    function findNonWhiteBounds(srcCanvas) {
       const ctx = srcCanvas.getContext('2d');
       const data = ctx.getImageData(0, 0, srcCanvas.width, srcCanvas.height).data;
       let minX = srcCanvas.width, minY = srcCanvas.height, maxX = 0, maxY = 0;
@@ -857,11 +921,9 @@
           }
         }
       }
-
       if (!found || maxX <= minX || maxY <= minY) {
         return { sx: 0, sy: 0, sw: srcCanvas.width, sh: srcCanvas.height };
       }
-
       const pad = 6;
       const sx = Math.max(0, minX - pad);
       const sy = Math.max(0, minY - pad);
@@ -870,164 +932,146 @@
       return { sx, sy, sw, sh };
     }
 
-    async function reprocessPvcCurrent() {
-      if (!pvcRawSourceImg) return;
-      const deg = parseInt(document.getElementById('pvcRotateDeg').value || '0', 10);
-      const rotCanvas = getRotatedImageCanvas(pvcRawSourceImg, deg);
+    function buildDefaultBackUrl() {
+      const targetW = 1011, targetH = 638;
+      const c = document.createElement('canvas');
+      c.width = targetW;
+      c.height = targetH;
+      const bctx = c.getContext('2d');
+
+      bctx.fillStyle = '#f8fafc';
+      bctx.fillRect(0, 0, targetW, targetH);
+      bctx.fillStyle = '#15803d';
+      bctx.fillRect(0, 0, targetW, 82);
+      bctx.fillStyle = '#ffffff';
+      bctx.font = 'bold 32px sans-serif';
+      bctx.fillText('CARD BACK SIDE — INFORMATION & VERIFICATION', 40, 52);
+
+      bctx.strokeStyle = '#cbd5e1';
+      bctx.lineWidth = 4;
+      bctx.strokeRect(24, 24, targetW - 48, targetH - 48);
+
+      const qx = targetW - 235, qy = 130, qSize = 180;
+      bctx.strokeStyle = '#0f172a';
+      bctx.lineWidth = 4;
+      bctx.strokeRect(qx, qy, qSize, qSize);
+      bctx.fillStyle = '#0f172a';
+      for (let r = 0; r < 6; r++) {
+        for (let col = 0; col < 6; col++) {
+          if ((r + col) % 2 === 0 || (r === 1 && col === 1)) {
+            bctx.fillRect(qx + 18 + col * 26, qy + 18 + r * 26, 18, 18);
+          }
+        }
+      }
+
+      bctx.fillStyle = '#0f172a';
+      bctx.font = 'bold 28px sans-serif';
+      bctx.fillText('महत्त्वाच्या सूचना:', 48, 150);
+      bctx.font = '25px sans-serif';
+      bctx.fillText('1. हे कार्ड ओळख व पडताळणी सुविधेसाठी आहे.', 48, 205);
+      bctx.fillText('2. कार्ड आढळल्यास जवळच्या सेवा केंद्राशी संपर्क साधा.', 48, 255);
+      bctx.fillText('3. Front व Back स्वतंत्र लेआउटमधून तयार PVC प्रत.', 48, 305);
+
+      bctx.fillStyle = '#e2e8f0';
+      bctx.fillRect(48, 430, targetW - 96, 120);
+      bctx.fillStyle = '#1e293b';
+      bctx.font = 'bold 26px sans-serif';
+      bctx.fillText('सहाय्यता संपर्क: 9421096548 / 9404451722', 72, 500);
+
+      return c.toDataURL('image/jpeg', 0.95);
+    }
+
+    async function renderSideCard(side) {
+      const st = pvcSides[side];
+      const targetW = 1011, targetH = 638;
+
+      if (!st.rawImg) {
+        if (side === 'back') {
+          st.renderedUrl = buildDefaultBackUrl();
+        } else {
+          st.renderedUrl = '';
+        }
+        return;
+      }
+
+      const rotCanvas = getRotatedCanvas(st.rawImg, st.rotateDeg);
       const rotImg = await loadImgFromUrl(rotCanvas.toDataURL('image/png'));
 
-      const mode = document.getElementById('pvcCropMode').value;
       let sx = 0, sy = 0, sw = rotImg.width, sh = rotImg.height;
-
-      if (mode === 'auto') {
-        const b = findNonWhiteBoundsFromCanvas(rotCanvas);
+      if (st.cropMode === 'auto') {
+        const b = findNonWhiteBounds(rotCanvas);
         sx = b.sx; sy = b.sy; sw = b.sw; sh = b.sh;
-      } else if (mode === 'top_card') {
-        const b = findNonWhiteBoundsFromCanvas(rotCanvas);
+      } else if (st.cropMode === 'top_card') {
+        const b = findNonWhiteBounds(rotCanvas);
         sx = b.sx; sy = b.sy; sw = b.sw; sh = Math.round(b.sh * 0.5);
-      } else if (mode === 'bottom_card') {
-        const b = findNonWhiteBoundsFromCanvas(rotCanvas);
+      } else if (st.cropMode === 'bottom_card') {
+        const b = findNonWhiteBounds(rotCanvas);
         sx = b.sx; sy = b.sy + Math.round(b.sh * 0.5); sw = b.sw; sh = Math.round(b.sh * 0.5);
       }
 
-      await renderFrontAndBackCards(rotImg, sx, sy, sw, sh);
-    }
+      const topP = st.cropTop / 100;
+      const botP = st.cropBot / 100;
+      const leftP = st.cropLeft / 100;
+      const rightP = st.cropRight / 100;
 
-    async function applyManualCropPvc() {
-      if (!pvcRawSourceImg) return;
-      const deg = parseInt(document.getElementById('pvcRotateDeg').value || '0', 10);
-      const rotCanvas = getRotatedImageCanvas(pvcRawSourceImg, deg);
-      const rotImg = await loadImgFromUrl(rotCanvas.toDataURL('image/png'));
+      const fx = sx + Math.round(sw * leftP);
+      const fy = sy + Math.round(sh * topP);
+      const fw = Math.max(20, Math.round(sw * (1 - leftP - rightP)));
+      const fh = Math.max(20, Math.round(sh * (1 - topP - botP)));
 
-      const topP = parseInt(document.getElementById('cropTopPct').value, 10) / 100;
-      const botP = parseInt(document.getElementById('cropBotPct').value, 10) / 100;
-      const leftP = parseInt(document.getElementById('cropLeftPct').value, 10) / 100;
-      const rightP = parseInt(document.getElementById('cropRightPct').value, 10) / 100;
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = targetW;
+      outCanvas.height = targetH;
+      const ctx = outCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, targetW, targetH);
+      ctx.drawImage(rotImg, fx, fy, fw, fh, 0, 0, targetW, targetH);
 
-      const sx = Math.round(rotImg.width * leftP);
-      const sy = Math.round(rotImg.height * topP);
-      const sw = Math.max(20, Math.round(rotImg.width * (1 - leftP - rightP)));
-      const sh = Math.max(20, Math.round(rotImg.height * (1 - topP - botP)));
-
-      await renderFrontAndBackCards(rotImg, sx, sy, sw, sh);
-    }
-
-    async function renderFrontAndBackCards(rotImg, sx, sy, sw, sh) {
-      const targetW = 1011;
-      const targetH = 638;
-
-      const frontCanvas = document.createElement('canvas');
-      frontCanvas.width = targetW;
-      frontCanvas.height = targetH;
-      const fctx = frontCanvas.getContext('2d');
-      fctx.fillStyle = '#ffffff';
-      fctx.fillRect(0, 0, targetW, targetH);
-      fctx.drawImage(rotImg, sx, sy, sw, sh, 0, 0, targetW, targetH);
-      fixedFrontDataUrl = frontCanvas.toDataURL('image/jpeg', 0.95);
-
-      await buildBackCardCanvas();
-      document.getElementById('pvcInfoText').innerText = 'फ्रंट व बॅक PVC कार्ड्स (85.6mm × 54mm) तयार झाले आहेत.';
-      rebuildPvcSheet();
-    }
-
-    async function buildBackCardCanvas() {
-      const targetW = 1011;
-      const targetH = 638;
-      const backCanvas = document.createElement('canvas');
-      backCanvas.width = targetW;
-      backCanvas.height = targetH;
-      const bctx = backCanvas.getContext('2d');
-
-      if (customBackImg) {
-        bctx.fillStyle = '#ffffff';
-        bctx.fillRect(0, 0, targetW, targetH);
-        bctx.drawImage(customBackImg, 0, 0, targetW, targetH);
-      } else {
-        bctx.fillStyle = '#f8fafc';
-        bctx.fillRect(0, 0, targetW, targetH);
-
-        bctx.fillStyle = '#15803d';
-        bctx.fillRect(0, 0, targetW, 82);
-
-        bctx.fillStyle = '#ffffff';
-        bctx.font = 'bold 32px sans-serif';
-        bctx.fillText('CARD BACK SIDE — INFORMATION & VERIFICATION', 40, 52);
-
-        bctx.strokeStyle = '#cbd5e1';
-        bctx.lineWidth = 4;
-        bctx.strokeRect(24, 24, targetW - 48, targetH - 48);
-
-        const qx = targetW - 235, qy = 130, qSize = 180;
-        bctx.strokeStyle = '#0f172a';
-        bctx.lineWidth = 4;
-        bctx.strokeRect(qx, qy, qSize, qSize);
-        bctx.fillStyle = '#0f172a';
-        for (let r = 0; r < 6; r++) {
-          for (let c = 0; c < 6; c++) {
-            if ((r + c) % 2 === 0 || (r === 1 && c === 1)) {
-              bctx.fillRect(qx + 18 + c * 26, qy + 18 + r * 26, 18, 18);
-            }
-          }
-        }
-
-        bctx.fillStyle = '#0f172a';
-        bctx.font = 'bold 28px sans-serif';
-        bctx.fillText('महत्त्वाच्या सूचना:', 48, 150);
-        bctx.font = '25px sans-serif';
-        bctx.fillText('1. हे कार्ड ओळख व पडताळणी सुविधेसाठी आहे.', 48, 205);
-        bctx.fillText('2. कार्ड आढळल्यास जवळच्या सेवा केंद्राशी संपर्क साधा.', 48, 255);
-        bctx.fillText('3. PDF / Print लेआउटमधून तयार केलेली PVC प्रत.', 48, 305);
-
-        bctx.fillStyle = '#e2e8f0';
-        bctx.fillRect(48, 430, targetW - 96, 120);
-        bctx.fillStyle = '#1e293b';
-        bctx.font = 'bold 26px sans-serif';
-        bctx.fillText('सहाय्यता संपर्क: 9421096548 / 9404451722', 72, 500);
-      }
-
-      fixedBackDataUrl = backCanvas.toDataURL('image/jpeg', 0.95);
+      st.renderedUrl = outCanvas.toDataURL('image/jpeg', 0.95);
+      document.getElementById('pvcInfoText').innerText =
+        `${side.toUpperCase()} बाजू (85.6mm × 54mm) स्वतंत्रपणे अपडेट झाली.`;
     }
 
     function rebuildPvcSheet() {
       const container = document.getElementById('pvcSheetContainer');
-      if (!fixedFrontDataUrl) {
-        container.innerHTML = '<div class="pvc-fixed-item">फ्रंट साईड PDF किंवा JPG निवडा</div>';
+      const frontUrl = pvcSides.front.renderedUrl;
+      const backUrl = pvcSides.back.renderedUrl || buildDefaultBackUrl();
+
+      if (!frontUrl) {
+        container.innerHTML = '<div class="pvc-fixed-item">प्रथम Front बाजूसाठी फाईल निवडा</div>';
         return;
       }
-      const pairs = parseInt(document.getElementById('pvcPairCount').value || '2', 10) + extraPairsCount;
-      const backMode = document.getElementById('pvcBackMode').value;
 
+      const pairs = parseInt(document.getElementById('pvcPairCount').value || '2', 10) + extraPairsCount;
       let html = '';
       for (let i = 0; i < pairs; i++) {
-        html += `<div class="pvc-fixed-item"><img src="${fixedFrontDataUrl}" alt="Card Front ${i + 1}"></div>`;
-        if (backMode !== 'none' && fixedBackDataUrl) {
-          html += `<div class="pvc-fixed-item"><img src="${fixedBackDataUrl}" alt="Card Back ${i + 1}"></div>`;
-        }
+        html += `<div class="pvc-fixed-item"><img src="${frontUrl}" alt="Card Front ${i + 1}"></div>`;
+        html += `<div class="pvc-fixed-item"><img src="${backUrl}" alt="Card Back ${i + 1}"></div>`;
       }
       container.innerHTML = html;
     }
 
     function addOnePvcPair() {
-      if (!fixedFrontDataUrl) return alert('कृपया प्रथम फ्रंट साईड PDF किंवा JPG निवडा.');
+      if (!pvcSides.front.renderedUrl) return alert('कृपया प्रथम Front बाजूसाठी फाईल निवडा.');
       extraPairsCount++;
       rebuildPvcSheet();
     }
 
     function downloadFrontAndBack() {
-      if (!fixedFrontDataUrl) return alert('कृपया प्रथम फ्रंट साईड PDF किंवा JPG निवडा.');
+      if (!pvcSides.front.renderedUrl) return alert('कृपया प्रथम Front बाजूसाठी फाईल निवडा.');
+      const backUrl = pvcSides.back.renderedUrl || buildDefaultBackUrl();
+
       const a1 = document.createElement('a');
-      a1.href = fixedFrontDataUrl;
+      a1.href = pvcSides.front.renderedUrl;
       a1.download = 'PVC_Card_Front_85.6x54mm.jpg';
       a1.click();
 
-      if (document.getElementById('pvcBackMode').value !== 'none' && fixedBackDataUrl) {
-        setTimeout(() => {
-          const a2 = document.createElement('a');
-          a2.href = fixedBackDataUrl;
-          a2.download = 'PVC_Card_Back_85.6x54mm.jpg';
-          a2.click();
-        }, 250);
-      }
+      setTimeout(() => {
+        const a2 = document.createElement('a');
+        a2.href = backUrl;
+        a2.download = 'PVC_Card_Back_85.6x54mm.jpg';
+        a2.click();
+      }, 250);
     }
 
     // --- 2. पासपोर्ट फोटो स्टुडिओ ---
@@ -1773,6 +1817,9 @@
       holder.style.display = 'none';
     }
 
+    renderSideCard('front');
+    renderSideCard('back');
+    rebuildPvcSheet();
     generateQrCode();
   </script>
 </body>
