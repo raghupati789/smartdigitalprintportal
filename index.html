@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nitin Digital Print &amp; Photo Studio</title>
+  <title>Multi-Utility &amp; Card Studio</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -28,30 +27,30 @@
     }
     header h1 { margin: 0; font-size: 1.25rem; color: #38bdf8; }
     header p { margin: 2px 0 0; font-size: 0.85rem; color: #94a3b8; }
-    .container { max-width: 1220px; margin: 18px auto; padding: 0 14px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .container { max-width: 1180px; margin: 18px auto; padding: 0 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       background: #1e293b;
       color: #e2e8f0;
       border: 1px solid #475569;
-      padding: 8px 12px;
+      padding: 9px 14px;
       border-radius: 7px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
     }
     .tab-btn.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .card {
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 10px;
       padding: 16px;
     }
-    .card h2, .card h3 { margin-top: 0; color: #38bdf8; font-size: 1.05rem; }
-    label { display: block; font-size: 0.84rem; color: #cbd5e1; margin: 9px 0 4px; }
+    .card h2 { margin-top: 0; color: #38bdf8; font-size: 1.08rem; }
+    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin: 10px 0 4px; }
     input, select, textarea {
       width: 100%;
       padding: 8px 10px;
@@ -59,7 +58,7 @@
       border: 1px solid #475569;
       background: #0f172a;
       color: #f8fafc;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
     button.action {
       margin-top: 10px;
@@ -73,18 +72,43 @@
       font-size: 0.88rem;
     }
     button.action.alt { background: #0284c7; }
+    .id-card-box {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 14px;
+      max-width: 440px;
+    }
+    .id-card-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .id-photo {
+      width: 82px;
+      height: 102px;
+      border: 1px solid #94a3b8;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .id-photo img { width: 100%; height: 100%; object-fit: cover; }
     .sheet-4in1 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      background: #fff;
+      background: #ffffff;
       padding: 12px;
       border-radius: 8px;
       margin-top: 10px;
     }
     .slot {
       border: 1px dashed #64748b;
-      height: 155px;
+      height: 165px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -93,37 +117,13 @@
       overflow: hidden;
     }
     .slot img { width: 100%; height: 100%; object-fit: contain; }
-    .passport-sheet {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      background: #fff;
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 10px;
-    }
-    .passport-cell {
-      border: 1px solid #cbd5e1;
-      height: 110px;
-      overflow: hidden;
-      background: #f1f5f9;
-    }
-    .passport-cell img { width: 100%; height: 100%; object-fit: cover; }
-    .design-preview {
+    .doc-sheet {
       background: #ffffff;
       color: #0f172a;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 18px;
-      min-height: 220px;
-      border: 2px solid #cbd5e1;
-    }
-    canvas.vid-canvas {
-      width: 100%;
-      max-width: 420px;
-      border-radius: 10px;
-      border: 2px solid #f59e0b;
-      background: #000;
-      display: block;
+      padding: 20px;
+      min-height: 240px;
     }
     footer {
       margin-top: 36px;
@@ -152,261 +152,169 @@
 <body>
   <header>
     <div>
-      <h1>Nitin Digital Print &amp; Photo Studio</h1>
-      <p>Photo Studio, Card Layout, PDF &amp; OCR Tools, Shop Ads &amp; Mini Invitation Video</p>
+      <h1>Multi-Utility &amp; Card Studio</h1>
+      <p>कार्ड लेआउट, PDF/Image OCR, साईज कॉम्प्रेसर, 4-in-1 शीट आणि मराठी अर्ज/प्रतिज्ञापत्र</p>
     </div>
     <div style="font-size:0.85rem; color:#cbd5e1;">
-      Contact: 9421096548 / 9404451722
+      संपर्क: 9421096548 / 9404451722
     </div>
   </header>
 
   <div class="container">
     <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="showPanel('t-photo', this)">1. Photo &amp; BG Studio</button>
-      <button type="button" class="tab-btn" onclick="showPanel('t-merge-photo', this)">2. Full Photo Merge</button>
-      <button type="button" class="tab-btn" onclick="showPanel('t-pdf', this)">3. PDF &amp; Text Tools</button>
-      <button type="button" class="tab-btn" onclick="showPanel('t-card', this)">4. Card &amp; 4-in-1 Sheet</button>
-      <button type="button" class="tab-btn" onclick="showPanel('t-visiting', this)">5. Visiting Card</button>
-      <button type="button" class="tab-btn" onclick="showPanel('t-marriage', this)">6. Marriage Card</button>
-      <button type="button" class="tab-btn" onclick="showPanel('t-ads', this)">7. Shop Ads Maker</button>
-      <button type="button" class="tab-btn" onclick="showPanel('t-video', this)">8. Mini Marriage Video</button>
-      <button type="button" class="tab-btn" onclick="showPanel('t-doc', this)">9. Application &amp; Slip</button>
+      <button type="button" class="tab-btn active" onclick="showTab('tab1', this)">1. Farmer / Maha ID कार्ड</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab2', this)">2. PDF &amp; Image to Text</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab3', this)">3. साईज कॉम्प्रेसर (KB)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab4', this)">4. 4-in-1 A4 प्रिंट शीट</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab5', this)">5. मराठी अर्ज / प्रतिज्ञापत्र</button>
     </div>
 
-    <!-- 1. Photo Resize, Clean & BG Color -->
-    <div id="t-photo" class="panel active card">
-      <h2>Passport / Photo Resize, Clean &amp; Background Studio</h2>
+    <!-- 1. Farmer / Maha ID कार्ड -->
+    <div id="tab1" class="panel active card">
+      <h2>1. Farmer / Maha ID कार्ड लेआउट</h2>
       <div class="grid">
         <div>
-          <label>Select Photo</label>
-          <input type="file" id="pFile" accept="image/*" onchange="renderPhotoStudio()">
-          <label>Background Color (BG Replace / Tint)</label>
-          <select id="pBg" onchange="renderPhotoStudio()">
-            <option value="#ffffff">White (#FFFFFF)</option>
-            <option value="#2563eb">Blue (#2563EB)</option>
-            <option value="#dc2626">Red (#DC2626)</option>
-            <option value="#e2e8f0">Light Grey (#E2E8F0)</option>
+          <label>कार्ड प्रकार</label>
+          <select id="idType" onchange="updateIdCard()">
+            <option value="Farmer ID Card">Farmer ID Card</option>
+            <option value="Maha ID Card">Maha ID Card</option>
           </select>
-          <label>Brightness / Clean Level (%)</label>
-          <input type="range" id="pBright" min="80" max="130" value="105" oninput="renderPhotoStudio()">
-          <label>Target File Size (Approx KB)</label>
-          <input type="number" id="pTargetKb" value="50" min="10" max="500">
-          <button type="button" class="action" onclick="downloadPhotoStudio()">Download Photo</button>
-          <button type="button" class="action alt" onclick="fillPassportFromStudio()">Make 8-Photo Sheet</button>
-          <p id="pInfo" style="color:#4ade80; font-size:0.85rem;"></p>
+          <label>पूर्ण नाव</label>
+          <input type="text" id="idName" placeholder="पूर्ण नाव लिहा" oninput="updateIdCard()">
+          <label>नोंदणी / आयडी क्रमांक</label>
+          <input type="text" id="idNum" placeholder="क्रमांक लिहा" oninput="updateIdCard()">
+          <label>पत्ता / गाव-तालुका-जिल्हा</label>
+          <input type="text" id="idAddr" value="मु. बामणपल्ली, ता. भामरागड, जि. गडचिरोली" oninput="updateIdCard()">
+          <label>फोटो निवडा</label>
+          <input type="file" id="idPhotoFile" accept="image/*" onchange="setIdPhoto(event)">
         </div>
         <div>
-          <div id="printPassport">
-            <div class="passport-sheet" id="passportGrid">
-              <div class="passport-cell"></div><div class="passport-cell"></div>
-              <div class="passport-cell"></div><div class="passport-cell"></div>
-              <div class="passport-cell"></div><div class="passport-cell"></div>
-              <div class="passport-cell"></div><div class="passport-cell"></div>
+          <div id="printIdCard" class="id-card-box">
+            <div style="font-weight:700; color:#1d4ed8; border-bottom:1px solid #cbd5e1; padding-bottom:6px; margin-bottom:10px;" id="idOutType">
+              Farmer ID Card
+            </div>
+            <div class="id-card-top">
+              <div class="id-photo" id="idOutPhoto">फोटो</div>
+              <div style="font-size:0.9rem;">
+                <div><strong>नाव:</strong> <span id="idOutName">---</span></div>
+                <div><strong>आयडी क्र.:</strong> <span id="idOutNum">---</span></div>
+                <div><strong>पत्ता:</strong> <span id="idOutAddr">मु. बामणपल्ली, ता. भामरागड, जि. गडचिरोली</span></div>
+              </div>
             </div>
           </div>
-          <button type="button" class="action" onclick="printNode('printPassport')">Print Photo Sheet</button>
+          <button type="button" class="action" onclick="printArea('printIdCard')">कार्ड प्रिंट करा</button>
         </div>
       </div>
     </div>
 
-    <!-- 2. Full Photo Merge & Clean -->
-    <div id="t-merge-photo" class="panel card">
-      <h2>Full Photo Merge, Clean &amp; Layout</h2>
-      <label>Select 2 Photos to Merge Side-by-Side</label>
-      <input type="file" id="mFile1" accept="image/*">
-      <input type="file" id="mFile2" accept="image/*" style="margin-top:6px;">
-      <label>Clean / Contrast Filter</label>
-      <select id="mFilter">
-        <option value="contrast(1.08) brightness(1.04)">Clean &amp; Bright</option>
-        <option value="contrast(1.18) brightness(1.02)">High Clarity</option>
-        <option value="none">Original</option>
-      </select>
-      <button type="button" class="action" onclick="mergeTwoPhotos()">Merge &amp; Download</button>
-      <div id="mergedPreview" style="margin-top:12px;"></div>
-    </div>
-
-    <!-- 3. PDF Size Reduce, Merge & OCR -->
-    <div id="t-pdf" class="panel card">
-      <h2>PDF Size Reduce, Merge &amp; PDF/Image to Text</h2>
+    <!-- 2. PDF & Image to Text -->
+    <div id="tab2" class="panel card">
+      <h2>2. PDF &amp; Image to Text (OCR)</h2>
       <div class="grid">
         <div>
-          <label>Select PDF(s) to Merge or Compress</label>
-          <input type="file" id="pdfFiles" accept="application/pdf" multiple>
-          <button type="button" class="action" onclick="mergePdfs()">Merge PDFs &amp; Download</button>
-          <button type="button" class="action alt" onclick="compressPdfPages()">Compress PDF (Image Pages)</button>
-          <button type="button" class="action" onclick="extractPdfText()">PDF to Text</button>
-          <p id="pdfStatus" style="color:#facc15; font-size:0.85rem;"></p>
-        </div>
-        <div>
-          <label>Image to Text (OCR)</label>
+          <label>PDF फाईल निवडा (PDF to Text)</label>
+          <input type="file" id="pdfInput" accept="application/pdf">
+          <button type="button" class="action" onclick="convertPdfToText()">PDF मधून मजकूर काढा</button>
+
+          <label style="margin-top:16px;">इमेज/फोटो निवडा (Image to Text)</label>
           <select id="ocrLang">
-            <option value="eng+mar">English + Marathi</option>
-            <option value="mar">Marathi Only</option>
-            <option value="eng">English Only</option>
+            <option value="mar+eng">मराठी + इंग्रजी</option>
+            <option value="mar">फक्त मराठी</option>
+            <option value="eng">फक्त इंग्रजी</option>
           </select>
-          <input type="file" id="ocrImgFile" accept="image/*" style="margin-top:6px;">
-          <button type="button" class="action alt" onclick="extractImgText()">Image to Text</button>
-          <label>Extracted Text</label>
-          <textarea id="ocrResult" rows="8"></textarea>
+          <input type="file" id="imgOcrInput" accept="image/*" style="margin-top:6px;">
+          <button type="button" class="action alt" onclick="convertImgToText()">फोटोमधून मजकूर काढा</button>
+          <p id="ocrStatus" style="color:#facc15; font-size:0.85rem;"></p>
+        </div>
+        <div>
+          <label>काढलेला मजकूर (कॉपी / एडिट करा)</label>
+          <textarea id="ocrTextBox" rows="12" placeholder="येथे मजकूर दिसेल..."></textarea>
+          <button type="button" class="action" onclick="copyOcrText()">मजकूर कॉपी करा</button>
         </div>
       </div>
     </div>
 
-    <!-- 4. Card Size / 4-in-1 Print Layout -->
-    <div id="t-card" class="panel card">
-      <h2>Card Layout (4-in-1 Print Sheet)</h2>
+    <!-- 3. साईज कॉम्प्रेसर (KB) -->
+    <div id="tab3" class="panel card">
+      <h2>3. साईज कॉम्प्रेसर (KB मध्ये फोटो/इमेज साईज कमी करा)</h2>
       <div class="grid">
         <div>
-          <label>Slot 1</label><input type="file" accept="image/*" onchange="setCardSlot(1, event)">
-          <label>Slot 2</label><input type="file" accept="image/*" onchange="setCardSlot(2, event)">
+          <label>फोटो / इमेज निवडा</label>
+          <input type="file" id="compFile" accept="image/*">
+          <label>हवी असलेली साईज (KB मध्ये)</label>
+          <input type="number" id="compKb" value="50" min="10" max="1000">
+          <button type="button" class="action" onclick="compressImageToKb()">साईज कमी करून डाउनलोड करा</button>
+          <p id="compResult" style="color:#4ade80; font-size:0.88rem;"></p>
         </div>
         <div>
-          <label>Slot 3</label><input type="file" accept="image/*" onchange="setCardSlot(3, event)">
-          <label>Slot 4</label><input type="file" accept="image/*" onchange="setCardSlot(4, event)">
+          <div id="compPreview"></div>
         </div>
       </div>
-      <div id="printCardSheet">
+    </div>
+
+    <!-- 4. 4-in-1 A4 प्रिंट शीट -->
+    <div id="tab4" class="panel card">
+      <h2>4. 4-in-1 A4 प्रिंट शीट</h2>
+      <div class="grid">
+        <div>
+          <label>स्लॉट 1</label><input type="file" accept="image/*" onchange="load4Slot(1, event)">
+          <label>स्लॉट 2</label><input type="file" accept="image/*" onchange="load4Slot(2, event)">
+        </div>
+        <div>
+          <label>स्लॉट 3</label><input type="file" accept="image/*" onchange="load4Slot(3, event)">
+          <label>स्लॉट 4</label><input type="file" accept="image/*" onchange="load4Slot(4, event)">
+        </div>
+      </div>
+      <div id="print4Sheet">
         <div class="sheet-4in1">
-          <div class="slot" id="cSlot1">Card 1</div>
-          <div class="slot" id="cSlot2">Card 2</div>
-          <div class="slot" id="cSlot3">Card 3</div>
-          <div class="slot" id="cSlot4">Card 4</div>
+          <div class="slot" id="slotBox1">कार्ड / फोटो 1</div>
+          <div class="slot" id="slotBox2">कार्ड / फोटो 2</div>
+          <div class="slot" id="slotBox3">कार्ड / फोटो 3</div>
+          <div class="slot" id="slotBox4">कार्ड / फोटो 4</div>
         </div>
       </div>
-      <button type="button" class="action" onclick="printNode('printCardSheet')">Print 4-in-1 Sheet</button>
+      <button type="button" class="action" onclick="printArea('print4Sheet')">4-in-1 शीट प्रिंट करा</button>
     </div>
 
-    <!-- 5. Visiting Card -->
-    <div id="t-visiting" class="panel card">
-      <h2>Visiting Card Maker</h2>
+    <!-- 5. मराठी अर्ज / प्रतिज्ञापत्र -->
+    <div id="tab5" class="panel card">
+      <h2>5. मराठी अर्ज / प्रतिज्ञापत्र ड्राफ्ट व प्रिंट</h2>
       <div class="grid">
         <div>
-          <label>Business / Shop Name</label>
-          <input type="text" id="vcShop" value="Nitin Print &amp; Photo Studio" oninput="updateVc()">
-          <label>Tagline / Services</label>
-          <input type="text" id="vcTag" value="Photo Print, Card Layout, Poster &amp; Document Print" oninput="updateVc()">
-          <label>Phone Numbers</label>
-          <input type="text" id="vcPhone" value="9421096548 / 9404451722" oninput="updateVc()">
-          <label>Address</label>
-          <input type="text" id="vcAddr" value="Bammanpalli, Tal. Bhamragad, Dist. Gadchiroli" oninput="updateVc()">
-        </div>
-        <div>
-          <div id="printVc" class="design-preview">
-            <h3 id="vcOutShop" style="margin:0 0 6px; color:#1d4ed8;">Nitin Print &amp; Photo Studio</h3>
-            <p id="vcOutTag" style="margin:0 0 12px; color:#334155;">Photo Print, Card Layout, Poster &amp; Document Print</p>
-            <p id="vcOutPhone" style="margin:4px 0; font-weight:600;">Phone: 9421096548 / 9404451722</p>
-            <p id="vcOutAddr" style="margin:4px 0; font-size:0.9rem; color:#475569;">Bammanpalli, Tal. Bhamragad, Dist. Gadchiroli</p>
-          </div>
-          <button type="button" class="action" onclick="printNode('printVc')">Print Visiting Card</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. Marriage Invitation Card -->
-    <div id="t-marriage" class="panel card">
-      <h2>Marriage Invitation Card Draft</h2>
-      <div class="grid">
-        <div>
-          <label>Heading</label>
-          <input type="text" id="mHead" value="|| शुभ विवाह निमंत्रण ||" oninput="updateMarriage()">
-          <label>Couple Names</label>
-          <input type="text" id="mNames" value="चि. वर नाव  ✦  चि. सौ. का. वधू नाव" oninput="updateMarriage()">
-          <label>Date, Time &amp; Venue</label>
-          <textarea id="mVenue" rows="4" oninput="updateMarriage()">दिनांक: ___________ | वेळ: ___________
-स्थळ: ___________</textarea>
-        </div>
-        <div>
-          <div id="printMarriage" class="design-preview" style="text-align:center; border-color:#d97706;">
-            <h3 id="mOutHead" style="color:#b45309; margin-top:0;">|| शुभ विवाह निमंत्रण ||</h3>
-            <p id="mOutNames" style="font-size:1.1rem; font-weight:700;">चि. वर नाव  ✦  चि. सौ. का. वधू नाव</p>
-            <p id="mOutVenue" style="white-space:pre-line; color:#1e293b;">दिनांक: ___________ | वेळ: ___________
-स्थळ: ___________</p>
-          </div>
-          <button type="button" class="action" onclick="printNode('printMarriage')">Print Invitation Card</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. Shop Ads Maker -->
-    <div id="t-ads" class="panel card">
-      <h2>Shop Promotion Ads &amp; Offer Card Maker</h2>
-      <div class="grid">
-        <div>
-          <label>Ad / Offer Badge</label>
-          <input type="text" id="adBadge" value="SPECIAL OFFER / जाहिरात" oninput="updateAd()">
-          <label>Shop Name &amp; Main Highlight</label>
-          <input type="text" id="adHead" value="फोटो प्रिंट, पोस्टर व कार्ड डिझाइन सेवा" oninput="updateAd()">
-          <label>Offer / Product Details</label>
-          <textarea id="adBody" rows="4" oninput="updateAd()">✓ जलद प्रिंटिंग व दर्जेदार फिनिशिंग
-✓ वाजवी दर व अचूक लेआउट
-संपर्क: 9421096548 / 9404451722</textarea>
-          <label>Ad Theme Color</label>
-          <select id="adTheme" onchange="updateAd()">
-            <option value="#1e3a8a|#fde047">Royal Blue &amp; Yellow</option>
-            <option value="#7f1d1d|#fef08a">Maroon &amp; Gold</option>
-            <option value="#14532d|#bbf7d0">Green &amp; Mint</option>
+          <label>नमुना प्रकार</label>
+          <select id="docTemplateType" onchange="applyDocTemplate()">
+            <option value="arj">सामान्य अर्ज नमुना</option>
+            <option value="pratignapatra">स्वयंघोषणापत्र / प्रतिज्ञापत्र नमुना</option>
           </select>
-        </div>
-        <div>
-          <div id="printAd" class="design-preview" style="background:#1e3a8a; color:#ffffff; border-color:#facc15;">
-            <span id="adOutBadge" style="display:inline-block; background:#fde047; color:#0f172a; padding:3px 10px; border-radius:999px; font-size:0.78rem; font-weight:700;">SPECIAL OFFER / जाहिरात</span>
-            <h3 id="adOutHead" style="color:#fde047; margin:10px 0 8px;">फोटो प्रिंट, पोस्टर व कार्ड डिझाइन सेवा</h3>
-            <p id="adOutBody" style="white-space:pre-line; margin:0;">✓ जलद प्रिंटिंग व दर्जेदार फिनिशिंग
-✓ वाजवी दर व अचूक लेआउट
-संपर्क: 9421096548 / 9404451722</p>
-          </div>
-          <button type="button" class="action" onclick="printNode('printAd')">Print / Save Ad</button>
-        </div>
-      </div>
-    </div>
+          <label>शीर्षक</label>
+          <input type="text" id="docHeadInput" value="अर्ज" oninput="renderDocPreview()">
+          <label>मजकूर</label>
+          <textarea id="docBodyInput" rows="9" oninput="renderDocPreview()">प्रति,
+माननीय अधिकारी,
 
-    <!-- 8. Mini Marriage Invitation Video Maker -->
-    <div id="t-video" class="panel card">
-      <h2>Mini Marriage Invitation Video (Animated Slide Video)</h2>
-      <div class="grid">
-        <div>
-          <label>Invitation Title</label>
-          <input type="text" id="vTitle" value="शुभ विवाह निमंत्रण" oninput="drawVideoFrame(0)">
-          <label>Couple Names</label>
-          <input type="text" id="vCouple" value="चि. वर  ♥  चि. सौ. का. वधू" oninput="drawVideoFrame(0)">
-          <label>Date &amp; Venue</label>
-          <textarea id="vPlace" rows="3" oninput="drawVideoFrame(0)">दिनांक: ___________
-स्थळ: ___________</textarea>
-          <button type="button" class="action" onclick="previewVideoSlides()">Preview Animation</button>
-          <button type="button" class="action alt" onclick="recordInvitationVideo()">Record &amp; Download Video (.webm)</button>
-          <p id="vidStatus" style="color:#facc15; font-size:0.85rem;"></p>
-        </div>
-        <div>
-          <canvas id="vidCanvas" class="vid-canvas" width="480" height="320"></canvas>
-        </div>
-      </div>
-    </div>
-
-    <!-- 9. Application Sample & Page Setup -->
-    <div id="t-doc" class="panel card">
-      <h2>Application Sample, Notice &amp; Page Setup</h2>
-      <div class="grid">
-        <div>
-          <label>Document Title</label>
-          <input type="text" id="docTitle" value="अर्ज / सूचना नमुना" oninput="updateDoc()">
-          <label>Recipient / Subject</label>
-          <input type="text" id="docSub" value="प्रति, माननीय अधिकारी / संबंधित विभाग" oninput="updateDoc()">
-          <label>Body Content</label>
-          <textarea id="docBody" rows="7" oninput="updateDoc()">विषय: __________________________
+विषय: __________________________
 
 महोदय/महोदया,
-येथे तुमचा अर्ज किंवा सूचना मजकूर लिहा.</textarea>
+मी खाली सही करणारा/करणारी अर्जदार, वरील विषयानुसार विनंती अर्ज सादर करत आहे.
+
+दिनांक: ___________
+अर्जदाराची सही: ___________</textarea>
         </div>
         <div>
-          <div id="printDoc" class="design-preview">
-            <h3 id="docOutTitle" style="text-align:center; margin-top:0;">अर्ज / सूचना नमुना</h3>
-            <p id="docOutSub" style="font-weight:600;">प्रति, माननीय अधिकारी / संबंधित विभाग</p>
-            <p id="docOutBody" style="white-space:pre-line;">विषय: __________________________
+          <div id="printDocSheet" class="doc-sheet">
+            <h3 id="docOutHead" style="text-align:center; margin-top:0;">अर्ज</h3>
+            <div id="docOutBody" style="white-space:pre-line; font-size:0.95rem;">प्रति,
+माननीय अधिकारी,
+
+विषय: __________________________
 
 महोदय/महोदया,
-येथे तुमचा अर्ज किंवा सूचना मजकूर लिहा.</p>
+मी खाली सही करणारा/करणारी अर्जदार, वरील विषयानुसार विनंती अर्ज सादर करत आहे.
+
+दिनांक: ___________
+अर्जदाराची सही: ___________</div>
           </div>
-          <button type="button" class="action" onclick="printNode('printDoc')">Print Document</button>
+          <button type="button" class="action" onclick="printArea('printDocSheet')">अर्ज / प्रतिज्ञापत्र प्रिंट करा</button>
         </div>
       </div>
     </div>
@@ -416,7 +324,7 @@
 
   <footer>
     <div class="container" style="margin:0 auto; padding:0;">
-      <strong>Nitin Digital Print &amp; Photo Studio</strong> — Bammanpalli, Tal. Bhamragad, Dist. Gadchiroli, Maharashtra | Phone: 9421096548, 9404451722
+      <strong>Multi-Utility &amp; Card Studio</strong> — मु. बामणपल्ली, ता. भामरागड, जि. गडचिरोली | संपर्क: 9421096548 / 9404451722
       <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:12px;">
         <a href="javascript:void(0)" onclick="togglePol('about')" style="color:#38bdf8;">About Us</a>
         <a href="javascript:void(0)" onclick="togglePol('pricing')" style="color:#38bdf8;">Pricing</a>
@@ -424,310 +332,166 @@
         <a href="javascript:void(0)" onclick="togglePol('terms')" style="color:#38bdf8;">Terms &amp; Conditions</a>
         <a href="javascript:void(0)" onclick="togglePol('refund')" style="color:#38bdf8;">Refund Policy</a>
       </div>
-      <div id="pol-about" class="policy-box"><strong>About Us:</strong> Printing layout, photo sheet, image/PDF utility, shop ads, invitation cards, and document formatting tools.</div>
-      <div id="pol-pricing" class="policy-box"><strong>Pricing:</strong> Digital utility access plans starting from ₹149/month as shown during checkout.</div>
-      <div id="pol-privacy" class="policy-box"><strong>Privacy Policy:</strong> Selected files and drafts are processed locally in your browser session.</div>
-      <div id="pol-terms" class="policy-box"><strong>Terms &amp; Conditions:</strong> Users must ensure lawful rights over uploaded media and printed text.</div>
-      <div id="pol-refund" class="policy-box"><strong>Refund Policy:</strong> Digital passes once activated are non-refundable except for duplicate billing; contact 9421096548 within 48 hours.</div>
+      <div id="pol-about" class="policy-box"><strong>About Us:</strong> कार्ड लेआउट, 4-in-1 शीट, इमेज साईज कॉम्प्रेसर, PDF/Image OCR आणि मराठी अर्ज/प्रतिज्ञापत्र टूल्स.</div>
+      <div id="pol-pricing" class="policy-box"><strong>Pricing:</strong> डिजिटल युटिलिटी प्लॅन चेकआउट वेळी दर्शविल्याप्रमाणे उपलब्ध.</div>
+      <div id="pol-privacy" class="policy-box"><strong>Privacy Policy:</strong> निवडलेल्या फाईल्स आणि ड्राफ्ट्स तुमच्या ब्राउझरमध्येच हाताळले जातात.</div>
+      <div id="pol-terms" class="policy-box"><strong>Terms &amp; Conditions:</strong> अपलोड केलेल्या फाईल्स व मजकुराची जबाबदारी वापरकर्त्याची राहील.</div>
+      <div id="pol-refund" class="policy-box"><strong>Refund Policy:</strong> अ‍ॅक्टिव्हेट झालेल्या डिजिटल सेवांसाठी डुप्लिकेट पेमेंट वगळता परतावा नाही; 48 तासांत 9421096548 वर संपर्क साधा.</div>
     </div>
   </footer>
 
   <script>
-    let currentPhotoUrl = '';
-    let vidTimer = null;
-
-    function showPanel(id, btn) {
+    function showTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
-      if (id === 't-video') drawVideoFrame(0);
     }
 
     function togglePol(k) {
       document.getElementById('pol-' + k).classList.toggle('open');
     }
 
-    function renderPhotoStudio() {
-      const f = document.getElementById('pFile').files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        currentPhotoUrl = ev.target.result;
-        fillPassportFromStudio();
-      };
-      r.readAsDataURL(f);
+    function updateIdCard() {
+      document.getElementById('idOutType').innerText = document.getElementById('idType').value;
+      document.getElementById('idOutName').innerText = document.getElementById('idName').value || '---';
+      document.getElementById('idOutNum').innerText = document.getElementById('idNum').value || '---';
+      document.getElementById('idOutAddr').innerText = document.getElementById('idAddr').value || '---';
     }
 
-    function fillPassportFromStudio() {
-      if (!currentPhotoUrl) return;
-      const bg = document.getElementById('pBg').value;
-      const br = document.getElementById('pBright').value;
-      document.querySelectorAll('#passportGrid .passport-cell').forEach(cell => {
-        cell.style.background = bg;
-        cell.innerHTML = `<img src="${currentPhotoUrl}" style="filter:brightness(${br}%);">`;
-      });
-    }
-
-    function downloadPhotoStudio() {
-      if (!currentPhotoUrl) return alert('Select a photo first.');
-      const targetKb = parseInt(document.getElementById('pTargetKb').value || '50', 10);
-      const bg = document.getElementById('pBg').value;
-      const br = document.getElementById('pBright').value;
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement('canvas');
-        c.width = 413;
-        c.height = 531;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, c.width, c.height);
-        ctx.filter = `brightness(${br}%)`;
-        ctx.drawImage(img, 0, 0, c.width, c.height);
-        const q = Math.max(0.25, Math.min(0.92, targetKb / 120));
-        c.toBlob(b => {
-          const kb = Math.round(b.size / 1024);
-          document.getElementById('pInfo').innerText = `Saved photo (~${kb} KB)`;
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(b);
-          a.download = `photo_${kb}KB.jpg`;
-          a.click();
-        }, 'image/jpeg', q);
-      };
-      img.src = currentPhotoUrl;
-    }
-
-    function mergeTwoPhotos() {
-      const f1 = document.getElementById('mFile1').files[0];
-      const f2 = document.getElementById('mFile2').files[0];
-      if (!f1 || !f2) return alert('Select two images.');
-      const filter = document.getElementById('mFilter').value;
-      const load = file => new Promise(res => {
-        const fr = new FileReader();
-        fr.onload = e => {
-          const im = new Image();
-          im.onload = () => res(im);
-          im.src = e.target.result;
-        };
-        fr.readAsDataURL(file);
-      });
-      Promise.all([load(f1), load(f2)]).then(([i1, i2]) => {
-        const h = 600;
-        const w1 = (i1.width / i1.height) * h;
-        const w2 = (i2.width / i2.height) * h;
-        const c = document.createElement('canvas');
-        c.width = w1 + w2 + 20;
-        c.height = h + 20;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, c.width, c.height);
-        ctx.filter = filter;
-        ctx.drawImage(i1, 10, 10, w1, h);
-        ctx.drawImage(i2, w1 + 15, 10, w2, h);
-        const url = c.toDataURL('image/jpeg', 0.88);
-        document.getElementById('mergedPreview').innerHTML = `<img src="${url}" style="max-width:100%; border-radius:8px;">`;
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'merged_photo.jpg';
-        a.click();
-      });
-    }
-
-    async function mergePdfs() {
-      const files = document.getElementById('pdfFiles').files;
-      if (!files || files.length < 2) return alert('Select 2 or more PDF files.');
-      document.getElementById('pdfStatus').innerText = 'Merging PDFs...';
-      const merged = await PDFLib.PDFDocument.create();
-      for (const f of files) {
-        const bytes = await f.arrayBuffer();
-        const doc = await PDFLib.PDFDocument.load(bytes);
-        const copied = await merged.copyPages(doc, doc.getPageIndices());
-        copied.forEach(p => merged.addPage(p));
-      }
-      const outBytes = await merged.save();
-      const blob = new Blob([outBytes], { type: 'application/pdf' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'merged.pdf';
-      a.click();
-      document.getElementById('pdfStatus').innerText = `Merged PDF ready (${Math.round(blob.size / 1024)} KB)`;
-    }
-
-    async function compressPdfPages() {
-      const files = document.getElementById('pdfFiles').files;
-      if (!files || !files[0]) return alert('Select a PDF file.');
-      document.getElementById('pdfStatus').innerText = 'Compressing PDF pages...';
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf = await pdfjsLib.getDocument({ data: await files[0].arrayBuffer() }).promise;
-      const outPdf = await PDFLib.PDFDocument.create();
-      for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        const vp = page.getViewport({ scale: 1.1 });
-        const canvas = document.createElement('canvas');
-        canvas.width = vp.width;
-        canvas.height = vp.height;
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-        const jpgDataUrl = canvas.toDataURL('image/jpeg', 0.55);
-        const jpgBytes = await fetch(jpgDataUrl).then(r => r.arrayBuffer());
-        const emb = await outPdf.embedJpg(jpgBytes);
-        const p = outPdf.addPage([vp.width, vp.height]);
-        p.drawImage(emb, { x: 0, y: 0, width: vp.width, height: vp.height });
-      }
-      const saved = await outPdf.save();
-      const blob = new Blob([saved], { type: 'application/pdf' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'compressed.pdf';
-      a.click();
-      document.getElementById('pdfStatus').innerText = `Compressed PDF (${Math.round(blob.size / 1024)} KB)`;
-    }
-
-    async function extractPdfText() {
-      const files = document.getElementById('pdfFiles').files;
-      if (!files || !files[0]) return alert('Select a PDF file.');
-      document.getElementById('pdfStatus').innerText = 'Extracting text from PDF...';
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const pdf = await pdfjsLib.getDocument({ data: await files[0].arrayBuffer() }).promise;
-      let txt = '';
-      for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        const c = await page.getTextContent();
-        txt += c.items.map(it => it.str).join(' ') + '\n\n';
-      }
-      document.getElementById('ocrResult').value = txt.trim();
-      document.getElementById('pdfStatus').innerText = 'PDF text extracted.';
-    }
-
-    async function extractImgText() {
-      const f = document.getElementById('ocrImgFile').files[0];
-      if (!f) return alert('Select an image.');
-      const lang = document.getElementById('ocrLang').value;
-      document.getElementById('pdfStatus').innerText = 'Running OCR...';
-      const res = await Tesseract.recognize(f, lang);
-      document.getElementById('ocrResult').value = res.data.text;
-      document.getElementById('pdfStatus').innerText = 'OCR complete.';
-    }
-
-    function setCardSlot(n, e) {
+    function setIdPhoto(e) {
       const f = e.target.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = ev => { document.getElementById('cSlot' + n).innerHTML = `<img src="${ev.target.result}">`; };
+      r.onload = ev => {
+        document.getElementById('idOutPhoto').innerHTML = `<img src="${ev.target.result}">`;
+      };
       r.readAsDataURL(f);
     }
 
-    function updateVc() {
-      document.getElementById('vcOutShop').innerText = document.getElementById('vcShop').value;
-      document.getElementById('vcOutTag').innerText = document.getElementById('vcTag').value;
-      document.getElementById('vcOutPhone').innerText = 'Phone: ' + document.getElementById('vcPhone').value;
-      document.getElementById('vcOutAddr').innerText = document.getElementById('vcAddr').value;
-    }
-
-    function updateMarriage() {
-      document.getElementById('mOutHead').innerText = document.getElementById('mHead').value;
-      document.getElementById('mOutNames').innerText = document.getElementById('mNames').value;
-      document.getElementById('mOutVenue').innerText = document.getElementById('mVenue').value;
-    }
-
-    function updateAd() {
-      const [bg, accent] = document.getElementById('adTheme').value.split('|');
-      const box = document.getElementById('printAd');
-      box.style.background = bg;
-      box.style.borderColor = accent;
-      const badge = document.getElementById('adOutBadge');
-      badge.style.background = accent;
-      badge.innerText = document.getElementById('adBadge').value;
-      const head = document.getElementById('adOutHead');
-      head.style.color = accent;
-      head.innerText = document.getElementById('adHead').value;
-      document.getElementById('adOutBody').innerText = document.getElementById('adBody').value;
-    }
-
-    function drawVideoFrame(step) {
-      const canvas = document.getElementById('vidCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const title = document.getElementById('vTitle').value;
-      const couple = document.getElementById('vCouple').value;
-      const place = document.getElementById('vPlace').value;
-
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, step % 2 === 0 ? '#450a0a' : '#1e1b4b');
-      grad.addColorStop(1, '#0f172a');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
-
-      ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 24px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(title, canvas.width / 2, 75);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 21px sans-serif';
-      ctx.fillText(couple, canvas.width / 2, 140);
-
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '16px sans-serif';
-      place.split('\n').forEach((line, idx) => {
-        ctx.fillText(line, canvas.width / 2, 200 + idx * 28);
-      });
-    }
-
-    function previewVideoSlides() {
-      clearInterval(vidTimer);
-      let s = 0;
-      drawVideoFrame(s);
-      vidTimer = setInterval(() => {
-        s++;
-        drawVideoFrame(s);
-        if (s >= 8) {
-          clearInterval(vidTimer);
-          drawVideoFrame(0);
-        }
-      }, 450);
-    }
-
-    function recordInvitationVideo() {
-      if (!window.MediaRecorder) {
-        return alert('हा ब्राउझर थेट व्हिडिओ रेकॉर्डिंग सपोर्ट करत नाही; Preview Animation वापरून स्क्रीन रेकॉर्डर वापरा.');
+    async function convertPdfToText() {
+      const f = document.getElementById('pdfInput').files[0];
+      if (!f) return alert('कृपया PDF फाईल निवडा.');
+      document.getElementById('ocrStatus').innerText = 'PDF मधून मजकूर काढत आहे...';
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+      let out = '';
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        out += content.items.map(item => item.str).join(' ') + '\n\n';
       }
-      const canvas = document.getElementById('vidCanvas');
-      const stream = canvas.captureStream(20);
-      const chunks = [];
-      const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
-      rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-      rec.onstop = () => {
-        const blob = new Blob(chunks, { type: 'video/webm' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'marriage_invitation.webm';
-        a.click();
-        document.getElementById('vidStatus').innerText = 'व्हिडिओ तयार झाला आणि डाउनलोड सुरू झाला!';
+      document.getElementById('ocrTextBox').value = out.trim();
+      document.getElementById('ocrStatus').innerText = 'PDF मजकूर तयार झाला.';
+    }
+
+    async function convertImgToText() {
+      const f = document.getElementById('imgOcrInput').files[0];
+      if (!f) return alert('कृपया फोटो/इमेज निवडा.');
+      const lang = document.getElementById('ocrLang').value;
+      document.getElementById('ocrStatus').innerText = 'OCR सुरू आहे (थोडा वेळ लागू शकतो)...';
+      const res = await Tesseract.recognize(f, lang);
+      document.getElementById('ocrTextBox').value = res.data.text;
+      document.getElementById('ocrStatus').innerText = 'फोटोमधून मजकूर काढला.';
+    }
+
+    function copyOcrText() {
+      const txt = document.getElementById('ocrTextBox').value;
+      if (!txt) return;
+      navigator.clipboard.writeText(txt);
+      alert('मजकूर कॉपी झाला.');
+    }
+
+    function compressImageToKb() {
+      const f = document.getElementById('compFile').files[0];
+      if (!f) return alert('कृपया फोटो/इमेज निवडा.');
+      const targetKb = Math.max(10, parseInt(document.getElementById('compKb').value || '50', 10));
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          const maxDim = 1200;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          let quality = 0.85;
+          function tryEncode() {
+            canvas.toBlob(blob => {
+              if (!blob) return;
+              const sizeKb = Math.round(blob.size / 1024);
+              if (sizeKb > targetKb && quality > 0.15) {
+                quality -= 0.1;
+                tryEncode();
+              } else {
+                const url = URL.createObjectURL(blob);
+                document.getElementById('compResult').innerText = `तयार साईज: ~${sizeKb} KB`;
+                document.getElementById('compPreview').innerHTML = `<img src="${url}" style="max-width:100%; border-radius:8px;">`;
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `compressed_${sizeKb}KB.jpg`;
+                a.click();
+              }
+            }, 'image/jpeg', quality);
+          }
+          tryEncode();
+        };
+        img.src = ev.target.result;
       };
-      document.getElementById('vidStatus').innerText = 'व्हिडिओ रेकॉर्ड होत आहे (4 सेकंद)...';
-      rec.start();
-      let tick = 0;
-      const anim = setInterval(() => {
-        tick++;
-        drawVideoFrame(tick);
-      }, 350);
-      setTimeout(() => {
-        clearInterval(anim);
-        rec.stop();
-      }, 4000);
+      r.readAsDataURL(f);
     }
 
-    function updateDoc() {
-      document.getElementById('docOutTitle').innerText = document.getElementById('docTitle').value;
-      document.getElementById('docOutSub').innerText = document.getElementById('docSub').value;
-      document.getElementById('docOutBody').innerText = document.getElementById('docBody').value;
+    function load4Slot(num, e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        document.getElementById('slotBox' + num).innerHTML = `<img src="${ev.target.result}">`;
+      };
+      r.readAsDataURL(f);
     }
 
-    function printNode(id) {
+    function applyDocTemplate() {
+      const mode = document.getElementById('docTemplateType').value;
+      if (mode === 'pratignapatra') {
+        document.getElementById('docHeadInput').value = 'प्रतिज्ञापत्र / स्वयंघोषणापत्र';
+        document.getElementById('docBodyInput').value = `मी खाली सही करणारा/करणारी, नाव: _________________________,
+वय: _____ वर्षे, रा. _________________________,
+सत्य प्रतिज्ञेवर असे जाहीर करतो/करते की वरील सर्व माहिती खरी व अचूक आहे.
+
+दिनांक: ___________
+स्वाक्षरी: ___________`;
+      } else {
+        document.getElementById('docHeadInput').value = 'अर्ज';
+        document.getElementById('docBodyInput').value = `प्रति,
+माननीय अधिकारी,
+
+विषय: __________________________
+
+महोदय/महोदया,
+मी खाली सही करणारा/करणारी अर्जदार, वरील विषयानुसार विनंती अर्ज सादर करत आहे.
+
+दिनांक: ___________
+अर्जदाराची सही: ___________`;
+      }
+      renderDocPreview();
+    }
+
+    function renderDocPreview() {
+      document.getElementById('docOutHead').innerText = document.getElementById('docHeadInput').value;
+      document.getElementById('docOutBody').innerText = document.getElementById('docBodyInput').value;
+    }
+
+    function printArea(id) {
       const holder = document.getElementById('printHolder');
       holder.innerHTML = document.getElementById(id).innerHTML;
       holder.style.display = 'block';
