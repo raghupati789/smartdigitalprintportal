@@ -75,31 +75,75 @@
     }
     button.action.alt { background: #0284c7; }
     button.action.warn { background: #d97706; }
-    .id-card-box {
+
+    /* अचूक फिक्स PVC कार्ड साईज: 85.6mm x 54mm */
+    .pvc-card {
+      width: 85.6mm;
+      height: 54mm;
       background: #ffffff;
       color: #0f172a;
-      border: 2px solid #1d4ed8;
-      border-radius: 10px;
-      padding: 14px;
-      max-width: 440px;
-    }
-    .id-card-top {
+      border: 1.5px solid #1d4ed8;
+      border-radius: 3.2mm;
+      padding: 2.6mm 3mm;
       display: flex;
-      gap: 12px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+    .pvc-header {
+      font-size: 2.8mm;
+      font-weight: 700;
+      color: #1e3a8a;
+      border-bottom: 0.4mm solid #cbd5e1;
+      padding-bottom: 1mm;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
     }
-    .id-photo {
-      width: 82px;
-      height: 102px;
-      border: 1px solid #94a3b8;
+    .pvc-body {
+      display: flex;
+      gap: 2.5mm;
+      align-items: center;
+      flex: 1;
+      padding-top: 1.5mm;
+    }
+    .pvc-photo-box {
+      width: 17mm;
+      height: 21mm;
+      border: 0.35mm solid #94a3b8;
       background: #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
+      font-size: 2.2mm;
+      color: #475569;
     }
-    .id-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .pvc-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .pvc-details {
+      font-size: 2.45mm;
+      line-height: 1.32;
+      flex: 1;
+      word-break: break-word;
+    }
+    .pvc-imported-layer {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .pvc-imported-layer.active { display: flex; }
+    .pvc-imported-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
     .pass-sheet {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -174,6 +218,7 @@
     }
     .policy-box.open { display: block; }
     @media print {
+      @page { size: auto; margin: 5mm; }
       body * { visibility: hidden; }
       #printHolder, #printHolder * { visibility: visible; }
       #printHolder { position: fixed; left: 0; top: 0; width: 100%; }
@@ -184,7 +229,7 @@
   <header>
     <div>
       <h1>Multi-Utility &amp; Card Studio</h1>
-      <p>कार्ड लेआउट, PAN/ID कार्ड, पासपोर्ट फोटो, PDF स्टुडिओ, OCR, साईज कॉम्प्रेसर आणि मराठी अर्ज/प्रतिज्ञापत्र</p>
+      <p>PVC फिक्स साईज ID कार्ड (PDF/JPG), पासपोर्ट फोटो, PDF स्टुडिओ, OCR, साईज कॉम्प्रेसर आणि मराठी अर्ज/प्रतिज्ञापत्र</p>
     </div>
     <div style="font-size:0.85rem; color:#cbd5e1;">
       संपर्क: 9421096548 / 9404451722
@@ -193,57 +238,152 @@
 
   <div class="container">
     <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="showTab('tab1', this)">1. Farmer / Maha ID कार्ड</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab2', this)">2. PDF &amp; Image to Text</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab3', this)">3. साईज कॉम्प्रेसर (KB)</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab4', this)">4. 4-in-1 A4 प्रिंट शीट</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab5', this)">5. मराठी अर्ज / प्रतिज्ञापत्र</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab6', this)">6. PAN / ID कार्ड जनरेटर</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab7', this)">7. पासपोर्ट फोटो (Clean + Size + Sheet)</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab8', this)">8. PDF स्टुडिओ (Merge + Edit + Size)</button>
+      <button type="button" class="tab-btn active" onclick="showTab('tab1', this)">1. ID कार्ड (PVC फिक्स साईज)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab2', this)">2. पासपोर्ट फोटो (Clean + Size + Sheet)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab3', this)">3. PDF स्टुडिओ (Merge + Edit + Size)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab4', this)">4. PDF &amp; Image to Text</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab5', this)">5. साईज कॉम्प्रेसर (KB)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab6', this)">6. 4-in-1 A4 प्रिंट शीट</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab7', this)">7. मराठी अर्ज / प्रतिज्ञापत्र</button>
     </div>
 
-    <!-- 1. Farmer / Maha ID कार्ड -->
+    <!-- 1. एकच एकत्रित ID कार्ड टॅब (PDF किंवा JPG मधून फिक्स PVC साईज) -->
     <div id="tab1" class="panel active card">
-      <h2>1. Farmer / Maha ID कार्ड लेआउट</h2>
+      <h2>1. ID कार्ड (PVC फिक्स साईज: 85.6mm × 54mm — PDF किंवा JPG)</h2>
       <div class="grid">
         <div>
-          <label>कार्ड प्रकार</label>
-          <select id="idType" onchange="updateIdCard()">
-            <option value="Farmer ID Card">Farmer ID Card</option>
-            <option value="Maha ID Card">Maha ID Card</option>
+          <label>डाउनलोड केलेली PDF किंवा JPG/PNG फाईल निवडा (फिक्स PVC साईजमध्ये बसवा)</label>
+          <input type="file" id="pvcFileInput" accept="application/pdf,image/*" onchange="handlePvcFileUpload(event)">
+
+          <label>PDF पान क्रमांक (फक्त PDF असल्यास)</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="number" id="pvcPdfPage" value="1" min="1" style="max-width:110px;">
+            <button type="button" class="action alt" style="margin-top:0;" onclick="renderSelectedPdfPage()">PDF पान लोड करा</button>
+            <button type="button" class="action warn" style="margin-top:0;" onclick="clearImportedPvc()">मॅन्युअल कार्डवर जा</button>
+          </div>
+
+          <hr style="border-color:#334155; margin:14px 0;">
+
+          <label>किंवा थेट कार्ड तपशील भरा (Farmer / Maha / PAN / ID)</label>
+          <select id="cardCategory" onchange="updatePvcCard()">
+            <option value="FARMER ID CARD">Farmer ID Card</option>
+            <option value="MAHA ID CARD">Maha ID Card</option>
+            <option value="PAN / ID CARD">PAN / ID Card</option>
           </select>
+
           <label>पूर्ण नाव</label>
-          <input type="text" id="idName" placeholder="पूर्ण नाव लिहा" oninput="updateIdCard()">
-          <label>नोंदणी / आयडी क्रमांक</label>
-          <input type="text" id="idNum" placeholder="क्रमांक लिहा" oninput="updateIdCard()">
-          <label>पत्ता / गाव-तालुका-जिल्हा</label>
-          <input type="text" id="idAddr" value="मु. बामणपल्ली, ता. भामरागड, जि. गडचिरोली" oninput="updateIdCard()">
-          <label>फोटो निवडा</label>
-          <input type="file" id="idPhotoFile" accept="image/*" onchange="setIdPhoto(event)">
+          <input type="text" id="cardName" placeholder="पूर्ण नाव लिहा" oninput="updatePvcCard()">
+
+          <label>वडिलांचे नाव / नोंदणी क्रमांक</label>
+          <input type="text" id="cardSub" placeholder="वडिलांचे नाव किंवा आयडी/पॅन क्रमांक" oninput="updatePvcCard()">
+
+          <label>जन्मदिनांक / पत्ता</label>
+          <input type="text" id="cardExtra" value="मु. बामणपल्ली, ता. भामरागड, जि. गडचिरोली" oninput="updatePvcCard()">
+
+          <label>पासपोर्ट/कार्ड फोटो निवडा</label>
+          <input type="file" accept="image/*" onchange="setCardPhoto(event)">
         </div>
+
         <div>
-          <div id="printIdCard" class="id-card-box">
-            <div style="font-weight:700; color:#1d4ed8; border-bottom:1px solid #cbd5e1; padding-bottom:6px; margin-bottom:10px;" id="idOutType">
-              Farmer ID Card
+          <div style="font-size:0.84rem; color:#94a3b8; margin-bottom:6px;">
+            फिक्स PVC प्रीव्ह्यू (85.6mm × 54mm — 300 DPI HD एक्सपोर्ट)
+          </div>
+          <div id="printPvcCard" class="pvc-card">
+            <div class="pvc-header">
+              <span id="pvcOutTitle">FARMER ID CARD</span>
+              <span>PVC SIZE</span>
             </div>
-            <div class="id-card-top">
-              <div class="id-photo" id="idOutPhoto">फोटो</div>
-              <div style="font-size:0.9rem;">
-                <div><strong>नाव:</strong> <span id="idOutName">---</span></div>
-                <div><strong>आयडी क्र.:</strong> <span id="idOutNum">---</span></div>
-                <div><strong>पत्ता:</strong> <span id="idOutAddr">मु. बामणपल्ली, ता. भामरागड, जि. गडचिरोली</span></div>
+            <div class="pvc-body">
+              <div class="pvc-photo-box" id="pvcOutPhoto">फोटो</div>
+              <div class="pvc-details">
+                <div><strong>नाव:</strong> <span id="pvcOutName">---</span></div>
+                <div><strong>तपशील/क्र.:</strong> <span id="pvcOutSub">---</span></div>
+                <div><strong>पत्ता/दि.:</strong> <span id="pvcOutExtra">मु. बामणपल्ली, ता. भामरागड, जि. गडचिरोली</span></div>
               </div>
             </div>
+            <div id="pvcImportedLayer" class="pvc-imported-layer">
+              <img id="pvcImportedImg" alt="PVC Card">
+            </div>
           </div>
-          <button type="button" class="action" onclick="printArea('printIdCard')">कार्ड प्रिंट करा</button>
+
+          <div style="margin-top:10px;">
+            <button type="button" class="action" onclick="printArea('printPvcCard')">PVC कार्ड प्रिंट करा</button>
+            <button type="button" class="action alt" onclick="downloadFixedPvcImage()">फिक्स PVC साईज JPG डाउनलोड करा</button>
+          </div>
+          <p id="pvcStatusMsg" style="color:#4ade80; font-size:0.85rem; margin-top:8px;"></p>
         </div>
       </div>
     </div>
 
-    <!-- 2. PDF & Image to Text -->
+    <!-- 2. पासपोर्ट फोटो (Clean + Size + Sheet) -->
     <div id="tab2" class="panel card">
-      <h2>2. PDF &amp; Image to Text (OCR)</h2>
+      <h2>2. पासपोर्ट फोटो (Clean + Size + Sheet)</h2>
+      <div class="grid">
+        <div>
+          <label>पासपोर्ट फोटो निवडा</label>
+          <input type="file" id="passPhotoFile" accept="image/*" onchange="preparePassportStudio(event)">
+          <label>ब्राइटनेस / क्लीन पातळी (%)</label>
+          <input type="range" id="passBright" min="85" max="135" value="108" oninput="preparePassportStudio()">
+          <label>कंट्रास्ट पातळी (%)</label>
+          <input type="range" id="passContrast" min="85" max="130" value="106" oninput="preparePassportStudio()">
+          <label>शीटवरील फोटो संख्या</label>
+          <select id="passCount" onchange="preparePassportStudio()">
+            <option value="4">4 फोटो शीट</option>
+            <option value="8" selected>8 फोटो शीट</option>
+            <option value="12">12 फोटो शीट</option>
+          </select>
+          <button type="button" class="action" onclick="printArea('printPassSheet')">शीट प्रिंट करा</button>
+          <button type="button" class="action alt" onclick="downloadSinglePass()">सिंगल फोटो डाउनलोड करा</button>
+        </div>
+        <div>
+          <div id="printPassSheet">
+            <div id="passGrid" class="pass-sheet">
+              <div class="pass-item">फोटो निवडा</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PDF स्टुडिओ (Merge + Edit + Size) -->
+    <div id="tab3" class="panel card">
+      <h2>3. PDF स्टुडिओ (Merge + Page Edit + Size Reduce)</h2>
+      <div class="grid">
+        <div>
+          <label>PDF Merge (दोन किंवा अधिक PDF निवडा)</label>
+          <input type="file" id="mergePdfFiles" accept="application/pdf" multiple onchange="showPdfInfo()">
+          <button type="button" class="action" onclick="mergePdfs()">PDF Merge करून डाउनलोड करा</button>
+
+          <label style="margin-top:14px;">Page Edit — पान क्रमांक निवडा (उदा. 1,2,4)</label>
+          <input type="text" id="pageSelectInput" placeholder="उदा. 1,2,3 किंवा सर्व पानांसाठी रिकामे ठेवा">
+          <label>पानांचा रोटेशन कोन</label>
+          <select id="pageRotateSelect">
+            <option value="0">0° (सामान्य)</option>
+            <option value="90">90° उजवीकडे</option>
+            <option value="180">180° उलटे</option>
+            <option value="270">270° डावीकडे</option>
+          </select>
+          <button type="button" class="action alt" onclick="editPdfPages()">Page Edit करून डाउनलोड करा</button>
+
+          <label style="margin-top:14px;">Size Reduce (PDF पानांचे रिझोल्यूशन कमी करून आकार घटवा)</label>
+          <select id="pdfScaleSelect">
+            <option value="1.0">मध्यम आकार (Scale 1.0)</option>
+            <option value="0.75">कमी आकार (Scale 0.75)</option>
+          </select>
+          <button type="button" class="action warn" onclick="reducePdfSize()">Size Reduce करून डाउनलोड करा</button>
+        </div>
+        <div>
+          <div class="info-box">
+            <strong>PDF माहिती:</strong>
+            <div id="pdfStatusBox" style="margin-top:6px;">PDF फाईल्स निवडल्यावर पृष्ठ संख्या व आकार येथे दिसेल.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. PDF & Image to Text -->
+    <div id="tab4" class="panel card">
+      <h2>4. PDF &amp; Image to Text (OCR)</h2>
       <div class="grid">
         <div>
           <label>PDF फाईल निवडा (PDF to Text)</label>
@@ -268,9 +408,9 @@
       </div>
     </div>
 
-    <!-- 3. साईज कॉम्प्रेसर (KB) -->
-    <div id="tab3" class="panel card">
-      <h2>3. साईज कॉम्प्रेसर (KB मध्ये फोटो/इमेज साईज कमी करा)</h2>
+    <!-- 5. साईज कॉम्प्रेसर (KB) -->
+    <div id="tab5" class="panel card">
+      <h2>5. साईज कॉम्प्रेसर (KB मध्ये फोटो/इमेज साईज कमी करा)</h2>
       <div class="grid">
         <div>
           <label>फोटो / इमेज निवडा</label>
@@ -286,9 +426,9 @@
       </div>
     </div>
 
-    <!-- 4. 4-in-1 A4 प्रिंट शीट -->
-    <div id="tab4" class="panel card">
-      <h2>4. 4-in-1 A4 प्रिंट शीट</h2>
+    <!-- 6. 4-in-1 A4 प्रिंट शीट -->
+    <div id="tab6" class="panel card">
+      <h2>6. 4-in-1 A4 प्रिंट शीट</h2>
       <div class="grid">
         <div>
           <label>स्लॉट 1</label><input type="file" accept="image/*" onchange="load4Slot(1, event)">
@@ -310,9 +450,9 @@
       <button type="button" class="action" onclick="printArea('print4Sheet')">4-in-1 शीट प्रिंट करा</button>
     </div>
 
-    <!-- 5. मराठी अर्ज / प्रतिज्ञापत्र -->
-    <div id="tab5" class="panel card">
-      <h2>5. मराठी अर्ज / प्रतिज्ञापत्र ड्राफ्ट व प्रिंट</h2>
+    <!-- 7. मराठी अर्ज / प्रतिज्ञापत्र -->
+    <div id="tab7" class="panel card">
+      <h2>7. मराठी अर्ज / प्रतिज्ञापत्र ड्राफ्ट व प्रिंट</h2>
       <div class="grid">
         <div>
           <label>नमुना प्रकार</label>
@@ -352,113 +492,6 @@
         </div>
       </div>
     </div>
-
-    <!-- 6. PAN / ID कार्ड जनरेटर -->
-    <div id="tab6" class="panel card">
-      <h2>6. PAN / ID कार्ड जनरेटर लेआउट</h2>
-      <div class="grid">
-        <div>
-          <label>कार्ड लेबल</label>
-          <select id="panCardLabel" onchange="updatePanCard()">
-            <option value="PAN / ID CARD LAYOUT">PAN / ID CARD LAYOUT</option>
-            <option value="IDENTITY CARD LAYOUT">IDENTITY CARD LAYOUT</option>
-          </select>
-          <label>पूर्ण नाव</label>
-          <input type="text" id="panName" placeholder="पूर्ण नाव लिहा" oninput="updatePanCard()">
-          <label>वडिलांचे नाव</label>
-          <input type="text" id="panFather" placeholder="वडिलांचे नाव लिहा" oninput="updatePanCard()">
-          <label>जन्मदिनांक</label>
-          <input type="text" id="panDob" placeholder="DD/MM/YYYY" oninput="updatePanCard()">
-          <label>कार्ड क्रमांक</label>
-          <input type="text" id="panNo" placeholder="क्रमांक लिहा" oninput="updatePanCard()">
-          <label>फोटो निवडा</label>
-          <input type="file" accept="image/*" onchange="setPanPhoto(event)">
-        </div>
-        <div>
-          <div id="printPanCard" class="id-card-box" style="border-color:#0f766e;">
-            <div style="font-weight:700; color:#0f766e; border-bottom:1px solid #cbd5e1; padding-bottom:6px; margin-bottom:10px;" id="panOutLabel">
-              PAN / ID CARD LAYOUT
-            </div>
-            <div class="id-card-top">
-              <div class="id-photo" id="panOutPhoto">फोटो</div>
-              <div style="font-size:0.88rem;">
-                <div><strong>नाव:</strong> <span id="panOutName">---</span></div>
-                <div><strong>वडिलांचे नाव:</strong> <span id="panOutFather">---</span></div>
-                <div><strong>जन्मदिनांक:</strong> <span id="panOutDob">---</span></div>
-                <div><strong>क्रमांक:</strong> <span id="panOutNo">---</span></div>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="action" onclick="printArea('printPanCard')">कार्ड प्रिंट करा</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. पासपोर्ट फोटो (Clean + Size + Sheet) -->
-    <div id="tab7" class="panel card">
-      <h2>7. पासपोर्ट फोटो (Clean + Size + Sheet)</h2>
-      <div class="grid">
-        <div>
-          <label>पासपोर्ट फोटो निवडा</label>
-          <input type="file" id="passPhotoFile" accept="image/*" onchange="preparePassportStudio(event)">
-          <label>ब्राइटनेस / क्लीन पातळी (%)</label>
-          <input type="range" id="passBright" min="85" max="135" value="108" oninput="preparePassportStudio()">
-          <label>कंट्रास्ट पातळी (%)</label>
-          <input type="range" id="passContrast" min="85" max="130" value="106" oninput="preparePassportStudio()">
-          <label>शीटवरील फोटो संख्या</label>
-          <select id="passCount" onchange="preparePassportStudio()">
-            <option value="4">4 फोटो शीट</option>
-            <option value="8" selected>8 फोटो शीट</option>
-            <option value="12">12 फोटो शीट</option>
-          </select>
-          <button type="button" class="action" onclick="printArea('printPassSheet')">शीट प्रिंट करा</button>
-          <button type="button" class="action alt" onclick="downloadSinglePass()">सिंगल फोटो डाउनलोड करा</button>
-        </div>
-        <div>
-          <div id="printPassSheet">
-            <div id="passGrid" class="pass-sheet">
-              <div class="pass-item">फोटो निवडा</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 8. PDF स्टुडिओ (Merge + Edit + Size) -->
-    <div id="tab8" class="panel card">
-      <h2>8. PDF स्टुडिओ (Merge + Page Edit + Size Reduce)</h2>
-      <div class="grid">
-        <div>
-          <label>PDF Merge (दोन किंवा अधिक PDF निवडा)</label>
-          <input type="file" id="mergePdfFiles" accept="application/pdf" multiple onchange="showPdfInfo()">
-          <button type="button" class="action" onclick="mergePdfs()">PDF Merge करून डाउनलोड करा</button>
-
-          <label style="margin-top:14px;">Page Edit — पान क्रमांक निवडा (उदा. 1,2,4)</label>
-          <input type="text" id="pageSelectInput" placeholder="उदा. 1,2,3 किंवा सर्व पानांसाठी रिकामे ठेवा">
-          <label>पानांचा रोटेशन कोन</label>
-          <select id="pageRotateSelect">
-            <option value="0">0° (सामान्य)</option>
-            <option value="90">90° उजवीकडे</option>
-            <option value="180">180° उलटे</option>
-            <option value="270">270° डावीकडे</option>
-          </select>
-          <button type="button" class="action alt" onclick="editPdfPages()">Page Edit करून डाउनलोड करा</button>
-
-          <label style="margin-top:14px;">Size Reduce (PDF पानांचे रिझोल्यूशन कमी करून आकार घटवा)</label>
-          <select id="pdfScaleSelect">
-            <option value="1.0">मध्यम आकार (Scale 1.0)</option>
-            <option value="0.75">कमी आकार (Scale 0.75)</option>
-          </select>
-          <button type="button" class="action warn" onclick="reducePdfSize()">Size Reduce करून डाउनलोड करा</button>
-        </div>
-        <div>
-          <div class="info-box">
-            <strong>PDF माहिती:</strong>
-            <div id="pdfStatusBox" style="margin-top:6px;">PDF फाईल्स निवडल्यावर पृष्ठ संख्या व आकार येथे दिसेल.</div>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div id="printHolder" style="display:none;"></div>
@@ -473,7 +506,7 @@
         <a href="javascript:void(0)" onclick="togglePol('terms')" style="color:#38bdf8;">Terms &amp; Conditions</a>
         <a href="javascript:void(0)" onclick="togglePol('refund')" style="color:#38bdf8;">Refund Policy</a>
       </div>
-      <div id="pol-about" class="policy-box"><strong>About Us:</strong> कार्ड लेआउट, PAN/ID कार्ड लेआउट, पासपोर्ट फोटो शीट, PDF स्टुडिओ, OCR, साईज कॉम्प्रेसर आणि मराठी अर्ज/प्रतिज्ञापत्र टूल्स.</div>
+      <div id="pol-about" class="policy-box"><strong>About Us:</strong> PVC फिक्स साईज ID कार्ड (PDF/JPG), पासपोर्ट फोटो शीट, PDF स्टुडिओ, OCR, साईज कॉम्प्रेसर आणि मराठी अर्ज/प्रतिज्ञापत्र टूल्स.</div>
       <div id="pol-pricing" class="policy-box"><strong>Pricing:</strong> डिजिटल युटिलिटी प्लॅन चेकआउट वेळी दर्शविल्याप्रमाणे उपलब्ध.</div>
       <div id="pol-privacy" class="policy-box"><strong>Privacy Policy:</strong> निवडलेल्या फाईल्स आणि ड्राफ्ट्स तुमच्या ब्राउझरमध्येच हाताळले जातात.</div>
       <div id="pol-terms" class="policy-box"><strong>Terms &amp; Conditions:</strong> अपलोड केलेल्या फाईल्स व मजकुराची जबाबदारी वापरकर्त्याची राहील.</div>
@@ -483,6 +516,7 @@
 
   <script>
     let latestPassDataUrl = '';
+    let loadedPdfBuffer = null;
 
     function showTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -495,39 +529,152 @@
       document.getElementById('pol-' + k).classList.toggle('open');
     }
 
-    function updateIdCard() {
-      document.getElementById('idOutType').innerText = document.getElementById('idType').value;
-      document.getElementById('idOutName').innerText = document.getElementById('idName').value || '---';
-      document.getElementById('idOutNum').innerText = document.getElementById('idNum').value || '---';
-      document.getElementById('idOutAddr').innerText = document.getElementById('idAddr').value || '---';
+    function updatePvcCard() {
+      document.getElementById('pvcOutTitle').innerText = document.getElementById('cardCategory').value;
+      document.getElementById('pvcOutName').innerText = document.getElementById('cardName').value || '---';
+      document.getElementById('pvcOutSub').innerText = document.getElementById('cardSub').value || '---';
+      document.getElementById('pvcOutExtra').innerText = document.getElementById('cardExtra').value || '---';
     }
 
-    function setIdPhoto(e) {
+    function setCardPhoto(e) {
       const f = e.target.files[0];
       if (!f) return;
+      clearImportedPvc();
       const r = new FileReader();
       r.onload = ev => {
-        document.getElementById('idOutPhoto').innerHTML = `<img src="${ev.target.result}">`;
+        document.getElementById('pvcOutPhoto').innerHTML = `<img src="${ev.target.result}">`;
       };
       r.readAsDataURL(f);
     }
 
-    function updatePanCard() {
-      document.getElementById('panOutLabel').innerText = document.getElementById('panCardLabel').value;
-      document.getElementById('panOutName').innerText = document.getElementById('panName').value || '---';
-      document.getElementById('panOutFather').innerText = document.getElementById('panFather').value || '---';
-      document.getElementById('panOutDob').innerText = document.getElementById('panDob').value || '---';
-      document.getElementById('panOutNo').innerText = document.getElementById('panNo').value || '---';
+    function clearImportedPvc() {
+      document.getElementById('pvcImportedLayer').classList.remove('active');
+      document.getElementById('pvcImportedImg').src = '';
+      document.getElementById('pvcStatusMsg').innerText = 'मॅन्युअल PVC कार्ड लेआउट सक्रिय आहे.';
     }
 
-    function setPanPhoto(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        document.getElementById('panOutPhoto').innerHTML = `<img src="${ev.target.result}">`;
+    async function handlePvcFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+        loadedPdfBuffer = await file.arrayBuffer();
+        await renderSelectedPdfPage();
+      } else {
+        loadedPdfBuffer = null;
+        const r = new FileReader();
+        r.onload = ev => {
+          setImportedPvcImage(ev.target.result, 'JPG/PNG इमेज फिक्स PVC साईजमध्ये बसवली आहे.');
+        };
+        r.readAsDataURL(file);
+      }
+    }
+
+    async function renderSelectedPdfPage() {
+      if (!loadedPdfBuffer) {
+        return alert('कृपया प्रथम PDF फाईल निवडा.');
+      }
+      const pageNum = Math.max(1, parseInt(document.getElementById('pvcPdfPage').value || '1', 10));
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: loadedPdfBuffer.slice(0) }).promise;
+      if (pageNum > pdf.numPages) {
+        return alert(`या PDF मध्ये फक्त ${pdf.numPages} पाने आहेत.`);
+      }
+      const page = await pdf.getPage(pageNum);
+      const vp = page.getViewport({ scale: 2.5 });
+      const canvas = document.createElement('canvas');
+      canvas.width = vp.width;
+      canvas.height = vp.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      setImportedPvcImage(canvas.toDataURL('image/png'), `PDF पान ${pageNum} फिक्स PVC साईजमध्ये लोड केले आहे.`);
+    }
+
+    function setImportedPvcImage(dataUrl, msg) {
+      document.getElementById('pvcImportedImg').src = dataUrl;
+      document.getElementById('pvcImportedLayer').classList.add('active');
+      document.getElementById('pvcStatusMsg').innerText = msg;
+    }
+
+    // 85.6mm x 54mm @ 300 DPI = 1011 x 638 px
+    function downloadFixedPvcImage() {
+      const targetW = 1011;
+      const targetH = 638;
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      const impActive = document.getElementById('pvcImportedLayer').classList.contains('active');
+      const impImg = document.getElementById('pvcImportedImg');
+
+      if (impActive && impImg.src) {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(targetW / img.width, targetH / img.height);
+          const drawW = Math.round(img.width * scale);
+          const drawH = Math.round(img.height * scale);
+          const dx = Math.round((targetW - drawW) / 2);
+          const dy = Math.round((targetH - drawH) / 2);
+          ctx.drawImage(img, dx, dy, drawW, drawH);
+          triggerPvcDownload(canvas);
+        };
+        img.src = impImg.src;
+        return;
+      }
+
+      // मॅन्युअल कार्ड 300 DPI फिक्स PVC साईजमध्ये रेंडर करणे
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(18, 18, targetW - 36, targetH - 36);
+
+      ctx.fillStyle = '#1e3a8a';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(document.getElementById('cardCategory').value, 48, 76);
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(48, 96);
+      ctx.lineTo(targetW - 48, 96);
+      ctx.stroke();
+
+      const photoImg = document.querySelector('#pvcOutPhoto img');
+      const px = 48, py = 128, pw = 210, ph = 265;
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(px, py, pw, ph);
+
+      const drawTextFields = () => {
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText('Name: ' + (document.getElementById('cardName').value || '---'), 290, 175);
+        ctx.font = '28px sans-serif';
+        ctx.fillText('ID/Info: ' + (document.getElementById('cardSub').value || '---'), 290, 235);
+        ctx.fillText('Addr/DOB: ' + (document.getElementById('cardExtra').value || '---'), 290, 295);
+        triggerPvcDownload(canvas);
       };
-      r.readAsDataURL(f);
+
+      if (photoImg && photoImg.src) {
+        const pImg = new Image();
+        pImg.onload = () => {
+          ctx.drawImage(pImg, px + 2, py + 2, pw - 4, ph - 4);
+          drawTextFields();
+        };
+        pImg.onerror = drawTextFields;
+        pImg.src = photoImg.src;
+      } else {
+        drawTextFields();
+      }
+    }
+
+    function triggerPvcDownload(canvas) {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/jpeg', 0.95);
+      a.download = 'PVC_Card_85.6x54mm_300DPI.jpg';
+      a.click();
+      document.getElementById('pvcStatusMsg').innerText = 'फिक्स PVC साईज (85.6mm × 54mm) कार्ड डाउनलोड झाले.';
     }
 
     function preparePassportStudio(e) {
