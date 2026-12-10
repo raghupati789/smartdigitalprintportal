@@ -280,7 +280,7 @@
   <header>
     <div>
       <h1>Multi-Utility &amp; Card Studio</h1>
-      <p>PVC स्वतंत्र Front/Back, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR, कॅश/QR व प्रचार कार्ड</p>
+      <p>PVC Front+Back, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR, कॅश/QR, प्रचार कार्ड व लग्न पत्रिका</p>
     </div>
     <div style="font-size:0.85rem; color:#cbd5e1;">
       संपर्क: 9421096548 / 9404451722
@@ -297,7 +297,8 @@
       <button type="button" class="tab-btn" onclick="showTab('tab6', this)">6. PDF &amp; Image to Text</button>
       <button type="button" class="tab-btn" onclick="showTab('tab7', this)">7. फोटो जॉइंट (Joint)</button>
       <button type="button" class="tab-btn" onclick="showTab('tab8', this)">8. कॅश काऊंटर व QR</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab9', this)">9. नवीन वस्तू प्रचार (WhatsApp/Ads)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab9', this)">9. नवीन वस्तू प्रचार (Ads)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tab10', this)">10. लग्न निमंत्रण व बॅनर</button>
     </div>
 
     <!-- 1. PVC ID कार्ड (Front आणि Back साठी पूर्णपणे स्वतंत्र अ‍ॅडजस्टमेंट) -->
@@ -724,12 +725,21 @@
       </div>
     </div>
 
-    <!-- 9. नवीन वस्तू प्रचार व फायदे कार्ड + मराठी स्क्रिप्ट -->
+    <!-- 9. नवीन वस्तू प्रचार व फायदे कार्ड + कॅटेगरीनुसार मराठी स्क्रिप्ट -->
     <div id="tab9" class="panel card">
-      <h2>9. नवीन वस्तू प्रचार व फायदे कार्ड (WhatsApp / Social Media Ads)</h2>
+      <h2>9. नवीन वस्तू प्रचार व फायदे कार्ड (कॅटेगरीनुसार मराठी स्क्रिप्ट)</h2>
       <div class="grid">
         <div>
           <div class="grid" style="gap:10px;">
+            <div>
+              <label>कॅटेगरी निवडा (तयार मराठी स्क्रिप्टसाठी)</label>
+              <select id="promoCategory" onchange="applyPromoCategoryPreset()">
+                <option value="seeds" selected>१. बियाणे (Seeds)</option>
+                <option value="agri_chem">२. खते व कीटकनाशके (Fertilizers &amp; Protection)</option>
+                <option value="digital">३. डिजिटल व कार्ड सेवा (CSC / Print Studio)</option>
+                <option value="general">४. इतर दुकानातील नवीन वस्तू</option>
+              </select>
+            </div>
             <div>
               <label>पोस्ट साईज (WhatsApp / Reel)</label>
               <select id="promoRatio" onchange="renderPromoPoster()">
@@ -737,6 +747,9 @@
                 <option value="square">Facebook / Post (चौकोनी 1:1)</option>
               </select>
             </div>
+          </div>
+
+          <div class="grid" style="gap:10px;">
             <div>
               <label>पोस्टर रंग थीम</label>
               <select id="promoTheme" onchange="renderPromoPoster()">
@@ -745,21 +758,22 @@
                 <option value="festive_orange">भगवा व क्रीम (Festive Offer)</option>
               </select>
             </div>
+            <div>
+              <label>शीर्षक बॅज</label>
+              <input type="text" id="promoBadge" value="नवीन बियाणे आवक उपलब्ध!" oninput="renderPromoPoster()">
+            </div>
           </div>
 
-          <label>शीर्षक बॅज (उदा. नवीन उत्पादन उपलब्ध!)</label>
-          <input type="text" id="promoBadge" value="नवीन उत्पादन उपलब्ध!" oninput="renderPromoPoster()">
-
           <label>नवीन वस्तू / उत्पादनाचे नाव</label>
-          <input type="text" id="promoProduct" value="उच्च दर्जाचे संकरित बियाणे व पीक टॉनिक" oninput="renderPromoPoster()">
+          <input type="text" id="promoProduct" value="उच्च उत्पादन देणारे संकरित बियाणे" oninput="renderPromoPoster()">
 
           <label>मुख्य फायदे (प्रत्येक ओळ वेगळी लिहा)</label>
-          <textarea id="promoBenefits" rows="3" oninput="renderPromoPoster()">• पिकाची मुळे मजबूत होऊन जोमदार वाढ होते.
-• कीड व रोगांपासून पिकाचे संरक्षण मिळते.
-• एकरी उत्पादनात भरघोस वाढ होते.</textarea>
+          <textarea id="promoBenefits" rows="3" oninput="renderPromoPoster()">• उगवण क्षमता उत्तम व रोपांची जोमदार वाढ होते.
+• रोगप्रतिकारक शक्ती चांगली व एकसमान दाणे भरतात.
+• एकरी उत्पादनात खात्रीशीर वाढ मिळते.</textarea>
 
           <label>वापर / उपयोग कसा करायचा</label>
-          <input type="text" id="promoUsage" value="पेरणीच्या वेळी किंवा फवारणीद्वारे शिफारस केलेल्या प्रमाणात वापरावे." oninput="renderPromoPoster()">
+          <input type="text" id="promoUsage" value="पेरणीच्या वेळी शिफारस केलेल्या अंतरावर व योग्य प्रमाणात वापर करावा." oninput="renderPromoPoster()">
 
           <label>वस्तूचा फोटो (पर्यायी)</label>
           <input type="file" id="promoImgFile" accept="image/*" onchange="onPromoImgChosen(event)">
@@ -768,9 +782,9 @@
           <input type="text" id="promoShop" value="नितीन कृषी केंद्र व डिजिटल स्टुडिओ — बामणपल्ली | मो. 9421096548 / 9404451722" oninput="renderPromoPoster()">
 
           <div style="margin-top:10px;">
-            <button type="button" class="action" onclick="downloadPromoPoster()">प्रचार पोस्टर JPG डाउनलोड करा</button>
-            <button type="button" class="action alt" onclick="speakPromoScript()">मराठी आवाज ऐका (Voice Preview)</button>
-            <button type="button" class="action warn" onclick="copyPromoScript()">WhatsApp मजकूर कॉपी करा</button>
+            <button type="button" class="action" onclick="downloadPromoPoster()">प्रचार पोस्टर JPG डाउनलोड</button>
+            <button type="button" class="action alt" onclick="speakPromoScript()">मराठी आवाज ऐका</button>
+            <button type="button" class="action warn" onclick="copyPromoScript()">WhatsApp मजकूर कॉपी</button>
           </div>
 
           <label style="margin-top:12px;">सोशल मीडिया व व्हिडिओसाठी तयार मराठी स्क्रिप्ट:</label>
@@ -780,6 +794,74 @@
         <div>
           <div class="scan-preview-box">
             <canvas id="promoCanvas" width="720" height="1280" style="max-width:100%; max-height:540px; border-radius:8px; border:1px solid #cbd5e1;"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. लग्न निमंत्रण कार्ड व बॅनर -->
+    <div id="tab10" class="panel card">
+      <h2>10. लग्न निमंत्रण कार्ड व लग्नाचे बॅनर (Social Media &amp; Print)</h2>
+      <div class="grid">
+        <div>
+          <div class="grid" style="gap:10px;">
+            <div>
+              <label>प्रकार व साईज निवडा</label>
+              <select id="wedFormat" onchange="renderWeddingCard()">
+                <option value="status" selected>WhatsApp / Reel निमंत्रण (उभे 9:16)</option>
+                <option value="square">सोशल मीडिया कार्ड (चौकोनी 1:1)</option>
+                <option value="banner">लग्नाचे स्वागत बॅनर (आडवे 16:9)</option>
+              </select>
+            </div>
+            <div>
+              <label>डिझाइन रंग थीम</label>
+              <select id="wedTheme" onchange="renderWeddingCard()">
+                <option value="maroon_gold" selected>शाही मरून व गोल्ड (Maroon &amp; Gold)</option>
+                <option value="haldi_yellow">हळदी पिवळा व लाल (Haldi Festive)</option>
+                <option value="royal_cream">पारंपरिक क्रीम व केशरी (Traditional)</option>
+              </select>
+            </div>
+          </div>
+
+          <label>मंगल शीर्षक</label>
+          <input type="text" id="wedHeader" value="॥ श्री गणेशाय नमः ॥ शुभविवाह निमंत्रण" oninput="renderWeddingCard()">
+
+          <div class="grid" style="gap:10px;">
+            <div>
+              <label>वराचे नाव (चि.)</label>
+              <input type="text" id="wedGroom" value="चि. राहुल" oninput="renderWeddingCard()">
+            </div>
+            <div>
+              <label>वधूचे नाव (चि. सौ. कां.)</label>
+              <input type="text" id="wedBride" value="चि. सौ. कां. प्रिया" oninput="renderWeddingCard()">
+            </div>
+          </div>
+
+          <label>शुभविवाह तारीख व मुहूर्त वेळ</label>
+          <input type="text" id="wedDateTime" value="रविवार, दि. २० डिसेंबर २०२६ | दुपारी १२:३५ वा." oninput="renderWeddingCard()">
+
+          <label>विवाह स्थळ / पत्ता</label>
+          <input type="text" id="wedVenue" value="मंगल कार्यालय, बामणपल्ली, ता. भामरागड, जि. गडचिरोली" oninput="renderWeddingCard()">
+
+          <label>निमंत्रक व स्नेहपूर्ण संदेश</label>
+          <input type="text" id="wedHost" value="आपल्या उपस्थितीने वधू-वरांना शुभआशीर्वाद द्यावेत ही नम्र विनंती." oninput="renderWeddingCard()">
+
+          <label>वधू-वर / कपल फोटो (पर्यायी)</label>
+          <input type="file" id="wedPhotoFile" accept="image/*" onchange="onWedPhotoChosen(event)">
+
+          <div style="margin-top:10px;">
+            <button type="button" class="action" onclick="downloadWeddingCard()">लग्न कार्ड / बॅनर JPG डाउनलोड</button>
+            <button type="button" class="action alt" onclick="printArea('wedPrintArea')">प्रिंट करा</button>
+            <button type="button" class="action warn" onclick="copyWeddingMsg()">WhatsApp निमंत्रण कॉपी</button>
+          </div>
+
+          <label style="margin-top:12px;">WhatsApp वर पाठवण्यासाठी तयार निमंत्रण संदेश:</label>
+          <textarea id="wedMsgOut" rows="4"></textarea>
+        </div>
+
+        <div>
+          <div id="wedPrintArea" class="scan-preview-box">
+            <canvas id="wedCanvas" width="720" height="1280" style="max-width:100%; max-height:540px; border-radius:8px; border:1px solid #cbd5e1;"></canvas>
           </div>
         </div>
       </div>
@@ -798,7 +880,7 @@
         <a href="javascript:void(0)" onclick="togglePol('terms')" style="color:#38bdf8;">Terms &amp; Conditions</a>
         <a href="javascript:void(0)" onclick="togglePol('refund')" style="color:#38bdf8;">Refund Policy</a>
       </div>
-      <div id="pol-about" class="policy-box"><strong>About Us:</strong> PVC स्वतंत्र Front/Back कार्ड, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR, कॅश/QR व प्रचार कार्ड.</div>
+      <div id="pol-about" class="policy-box"><strong>About Us:</strong> PVC स्वतंत्र Front/Back कार्ड, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR, कॅश/QR, प्रचार कार्ड व लग्न पत्रिका.</div>
       <div id="pol-pricing" class="policy-box"><strong>Pricing:</strong> डिजिटल युटिलिटी प्लॅन चेकआउट वेळी दर्शविल्याप्रमाणे उपलब्ध.</div>
       <div id="pol-privacy" class="policy-box"><strong>Privacy Policy:</strong> निवडलेल्या फाईल्स आणि ड्राफ्ट्स तुमच्या ब्राउझरमध्येच हाताळले जातात.</div>
       <div id="pol-terms" class="policy-box"><strong>Terms &amp; Conditions:</strong> अपलोड केलेल्या फाईल्स व मजकुराची जबाबदारी वापरकर्त्याची राहील.</div>
@@ -816,6 +898,7 @@
     let jointImg1 = null;
     let jointImg2 = null;
     let promoProductImg = null;
+    let wedCoupleImg = null;
 
     let activePvcSide = 'front';
     const pvcSides = {
@@ -859,6 +942,7 @@
       btn.classList.add('active');
       if (id === 'tab8') generateQrCode();
       if (id === 'tab9') renderPromoPoster();
+      if (id === 'tab10') renderWeddingCard();
     }
 
     function togglePol(k) {
@@ -1854,7 +1938,41 @@
       document.getElementById('qrLabelOut').innerText = val;
     }
 
-    // --- 9. नवीन वस्तू प्रचार व फायदे कार्ड ---
+    // --- 9. नवीन वस्तू प्रचार व कॅटेगरीनुसार स्क्रिप्ट ---
+    function applyPromoCategoryPreset() {
+      const cat = document.getElementById('promoCategory').value;
+      if (cat === 'seeds') {
+        document.getElementById('promoTheme').value = 'agri_green';
+        document.getElementById('promoBadge').value = 'नवीन बियाणे आवक उपलब्ध!';
+        document.getElementById('promoProduct').value = 'उच्च उत्पादन देणारे संकरित बियाणे';
+        document.getElementById('promoBenefits').value =
+          '• उगवण क्षमता उत्तम व रोपांची जोमदार वाढ होते.\n• रोगप्रतिकारक शक्ती चांगली व एकसमान दाणे भरतात.\n• एकरी उत्पादनात खात्रीशीर वाढ मिळते.';
+        document.getElementById('promoUsage').value = 'पेरणीच्या वेळी शिफारस केलेल्या अंतरावर व योग्य प्रमाणात वापर करावा.';
+      } else if (cat === 'agri_chem') {
+        document.getElementById('promoTheme').value = 'agri_green';
+        document.getElementById('promoBadge').value = 'पीक संरक्षण व वाढ टॉनिक!';
+        document.getElementById('promoProduct').value = 'विद्राव्य खते व प्रभावी पीक संरक्षक';
+        document.getElementById('promoBenefits').value =
+          '• पिकातील पिवळेपणा दूर होऊन हिरवेगारपणा वाढतो.\n• रसशोषक किडी व रोगांपासून पिकाचे संरक्षण मिळते.\n• फुलधारणा व फळधारणा जोमाने होते.';
+        document.getElementById('promoUsage').value = 'पिकाच्या अवस्थेनुसार पाण्यात मिसळून सकाळी किंवा संध्याकाळी फवारणी करावी.';
+      } else if (cat === 'digital') {
+        document.getElementById('promoTheme').value = 'royal_blue';
+        document.getElementById('promoBadge').value = 'डिजिटल व कार्ड सेवा केंद्र!';
+        document.getElementById('promoProduct').value = 'PVC कार्ड प्रिंट, पासपोर्ट फोटो व ऑनलाइन अर्ज';
+        document.getElementById('promoBenefits').value =
+          '• आधार, आयुष्मान, पॅन, वोटर व फार्मर ID अचूक साईजमध्ये प्रिंट.\n• झटपट पासपोर्ट फोटो व आवश्यक KB साईज डॉक्युमेंट.\n• सर्व कामे एकाच छताखाली जलद पूर्ण होतात.';
+        document.getElementById('promoUsage').value = 'आवश्यक मूळ कागदपत्रे किंवा PDF घेऊन केंद्रावर भेट द्यावी.';
+      } else {
+        document.getElementById('promoTheme').value = 'festive_orange';
+        document.getElementById('promoBadge').value = 'नवीन उत्पादन दाखल!';
+        document.getElementById('promoProduct').value = 'दुकानातील नवीन वस्तू व खास सुविधा';
+        document.getElementById('promoBenefits').value =
+          '• उत्कृष्ट दर्जा आणि किफायतशीर दरात उपलब्ध.\n• दैनंदिन व हंगामी गरजेसाठी अत्यंत उपयुक्त.\n• मर्यादित साठा उपलब्ध—आजच खरेदी करा.';
+        document.getElementById('promoUsage').value = 'अधिक माहिती व मार्गदर्शनासाठी दुकानाशी संपर्क साधावा.';
+      }
+      renderPromoPoster();
+    }
+
     async function onPromoImgChosen(e) {
       const f = e.target.files[0];
       if (!f) return;
@@ -1895,7 +2013,6 @@
       ctx.lineWidth = 8;
       ctx.strokeRect(18, 18, w - 36, h - 36);
 
-      // टॉप बॅज
       ctx.fillStyle = accent;
       ctx.fillRect(110, 42, w - 220, 52);
       ctx.fillStyle = '#0f172a';
@@ -1903,7 +2020,6 @@
       ctx.textAlign = 'center';
       ctx.fillText(badge, w / 2, 77);
 
-      // वस्तूचे नाव
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 36px sans-serif';
       const prodLines = wrapCanvasLines(ctx, prod, w - 90);
@@ -1914,7 +2030,6 @@
       });
       ctx.textAlign = 'left';
 
-      // वस्तूचा फोटो (निवडला असल्यास)
       if (promoProductImg && ratio === 'status') {
         const imgBoxH = 260;
         ctx.fillStyle = '#ffffff';
@@ -1928,7 +2043,6 @@
         yCur += 14;
       }
 
-      // फायदे बॉक्स
       const benBoxH = ratio === 'status' ? 320 : 210;
       ctx.fillStyle = cardBg;
       ctx.fillRect(46, yCur, w - 92, benBoxH);
@@ -1951,7 +2065,6 @@
 
       yCur += benBoxH + 26;
 
-      // वापर / उपयोग
       ctx.fillStyle = accent;
       ctx.font = 'bold 26px sans-serif';
       ctx.fillText('वापर / उपयोग:', 52, yCur + 24);
@@ -1962,7 +2075,6 @@
         ctx.fillText(uln, 52, yCur + 60 + idx * 34);
       });
 
-      // बॉटम दुकान पट्टी
       ctx.fillStyle = accent;
       ctx.fillRect(36, h - 122, w - 72, 82);
       ctx.fillStyle = '#0f172a';
@@ -1974,12 +2086,12 @@
       });
       ctx.textAlign = 'left';
 
-      // स्क्रिप्ट अपडेट
       const script =
-        `नमस्कार शेतकरी व ग्राहक मित्रांनो! ${badge} आमच्या दुकानात "${prod}" उपलब्ध झाले आहे.\n` +
-        `याचे फायदे:\n${benefitsRaw}\n` +
+        `नमस्कार मित्रांनो! ${badge}\n` +
+        `आपल्या दुकानात "${prod}" उपलब्ध झाले आहे.\n` +
+        `मुख्य फायदे:\n${benefitsRaw}\n` +
         `वापर: ${usage}\n` +
-        `अधिक माहिती व खरेदीसाठी आजच भेट द्या किंवा संपर्क करा: ${shop}`;
+        `आजच भेट द्या किंवा संपर्क साधा: ${shop}`;
       document.getElementById('promoScriptOut').value = script;
     }
 
@@ -2010,6 +2122,172 @@
       if (!txt) return;
       navigator.clipboard.writeText(txt);
       alert('WhatsApp व सोशल मीडियासाठी मजकूर कॉपी झाला!');
+    }
+
+    // --- 10. लग्न निमंत्रण कार्ड व बॅनर ---
+    async function onWedPhotoChosen(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      wedCoupleImg = await loadImgFromUrl(await readFileAsDataUrl(f));
+      renderWeddingCard();
+    }
+
+    function renderWeddingCard() {
+      const fmt = document.getElementById('wedFormat').value;
+      const theme = document.getElementById('wedTheme').value;
+      const hdr = document.getElementById('wedHeader').value.trim() || '॥ शुभविवाह निमंत्रण ॥';
+      const groom = document.getElementById('wedGroom').value.trim() || 'चि. वर';
+      const bride = document.getElementById('wedBride').value.trim() || 'चि. सौ. कां. वधू';
+      const dt = document.getElementById('wedDateTime').value.trim();
+      const venue = document.getElementById('wedVenue').value.trim();
+      const host = document.getElementById('wedHost').value.trim();
+
+      const canvas = document.getElementById('wedCanvas');
+      let w = 720, h = 1280;
+      if (fmt === 'square') { w = 900; h = 900; }
+      else if (fmt === 'banner') { w = 1280; h = 720; }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      let bg1 = '#581c2c', bg2 = '#881337', gold = '#facc15', textCol = '#fffbeb', boxFill = 'rgba(255,255,255,0.12)';
+      if (theme === 'haldi_yellow') {
+        bg1 = '#ca8a04'; bg2 = '#9a3412'; gold = '#fef08a'; textCol = '#ffffff'; boxFill = 'rgba(0,0,0,0.18)';
+      } else if (theme === 'royal_cream') {
+        bg1 = '#fffbeb'; bg2 = '#fef3c7'; gold = '#b45309'; textCol = '#451a03'; boxFill = 'rgba(180,83,9,0.10)';
+      }
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, bg1);
+      grad.addColorStop(1, bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(22, 22, w - 44, h - 44);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(36, 36, w - 72, h - 72);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = gold;
+      ctx.font = 'bold 30px sans-serif';
+      ctx.fillText(hdr, w / 2, 92);
+
+      if (fmt === 'banner') {
+        // आडवे बॅनर लेआउट (1280 x 720)
+        let leftCenter = wedCoupleImg ? 470 : w / 2;
+        if (wedCoupleImg) {
+          const px = 880, py = 145, pw = 310, ph = 360;
+          ctx.strokeStyle = gold;
+          ctx.lineWidth = 6;
+          ctx.strokeRect(px, py, pw, ph);
+          const sc = Math.min(pw / wedCoupleImg.width, ph / wedCoupleImg.height);
+          const dw = wedCoupleImg.width * sc, dh = wedCoupleImg.height * sc;
+          ctx.drawImage(wedCoupleImg, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+        }
+
+        ctx.fillStyle = textCol;
+        ctx.font = 'bold 54px sans-serif';
+        ctx.fillText(groom, leftCenter, 210);
+        ctx.fillStyle = gold;
+        ctx.font = 'bold 34px sans-serif';
+        ctx.fillText('यांचा शुभविवाह', leftCenter, 265);
+        ctx.fillStyle = textCol;
+        ctx.font = 'bold 54px sans-serif';
+        ctx.fillText(bride, leftCenter, 330);
+
+        ctx.fillStyle = boxFill;
+        ctx.fillRect(68, 375, wedCoupleImg ? 770 : w - 136, 175);
+        ctx.fillStyle = gold;
+        ctx.font = 'bold 28px sans-serif';
+        ctx.fillText('तारीख व वेळ: ' + dt, leftCenter, 430);
+        ctx.fillStyle = textCol;
+        ctx.font = '26px sans-serif';
+        ctx.fillText('स्थळ: ' + venue, leftCenter, 485);
+        ctx.fillText(host, leftCenter, 535);
+      } else {
+        // उभे (9:16) किंवा चौकोनी (1:1) निमंत्रण कार्ड
+        let yPos = 175;
+        if (wedCoupleImg) {
+          const boxSize = fmt === 'status' ? 270 : 210;
+          const bx = (w - boxSize) / 2;
+          ctx.strokeStyle = gold;
+          ctx.lineWidth = 6;
+          ctx.strokeRect(bx, 125, boxSize, boxSize);
+          const sc = Math.min(boxSize / wedCoupleImg.width, boxSize / wedCoupleImg.height);
+          const dw = wedCoupleImg.width * sc, dh = wedCoupleImg.height * sc;
+          ctx.drawImage(wedCoupleImg, bx + (boxSize - dw) / 2, 125 + (boxSize - dh) / 2, dw, dh);
+          yPos = 125 + boxSize + 65;
+        }
+
+        ctx.fillStyle = textCol;
+        ctx.font = 'bold 48px sans-serif';
+        ctx.fillText(groom, w / 2, yPos);
+        ctx.fillStyle = gold;
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText('यांचा शुभविवाह', w / 2, yPos + 50);
+        ctx.fillStyle = textCol;
+        ctx.font = 'bold 48px sans-serif';
+        ctx.fillText(bride, w / 2, yPos + 110);
+
+        const cardTop = yPos + 150;
+        const cardH = fmt === 'status' ? 350 : 250;
+        ctx.fillStyle = boxFill;
+        ctx.fillRect(60, cardTop, w - 120, cardH);
+
+        ctx.fillStyle = gold;
+        ctx.font = 'bold 28px sans-serif';
+        ctx.fillText('शुभविवाह मुहूर्त', w / 2, cardTop + 52);
+
+        ctx.fillStyle = textCol;
+        ctx.font = '26px sans-serif';
+        wrapCanvasLines(ctx, dt, w - 160).slice(0, 2).forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, cardTop + 98 + idx * 36);
+        });
+
+        ctx.fillStyle = gold;
+        ctx.font = 'bold 26px sans-serif';
+        ctx.fillText('विवाह स्थळ', w / 2, cardTop + 182);
+
+        ctx.fillStyle = textCol;
+        ctx.font = '25px sans-serif';
+        wrapCanvasLines(ctx, venue, w - 160).slice(0, 2).forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, cardTop + 224 + idx * 34);
+        });
+
+        ctx.fillStyle = gold;
+        ctx.font = 'bold 24px sans-serif';
+        wrapCanvasLines(ctx, host, w - 130).slice(0, 2).forEach((ln, idx) => {
+          ctx.fillText(ln, w / 2, h - 105 + idx * 32);
+        });
+      }
+
+      ctx.textAlign = 'left';
+
+      document.getElementById('wedMsgOut').value =
+        `${hdr}\n` +
+        `सस्नेह निमंत्रण!\n` +
+        `${groom} व ${bride} यांचा शुभविवाह सोहळा\n` +
+        `तारीख व वेळ: ${dt}\n` +
+        `स्थळ: ${venue}\n` +
+        `${host}`;
+    }
+
+    function downloadWeddingCard() {
+      renderWeddingCard();
+      const canvas = document.getElementById('wedCanvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/jpeg', 0.95);
+      a.download = 'Wedding_Invitation_Banner.jpg';
+      a.click();
+    }
+
+    function copyWeddingMsg() {
+      const txt = document.getElementById('wedMsgOut').value;
+      if (!txt) return;
+      navigator.clipboard.writeText(txt);
+      alert('WhatsApp साठी लग्नाचा निमंत्रण संदेश कॉपी झाला!');
     }
 
     function readFileAsDataUrl(file) {
@@ -2043,6 +2321,7 @@
     rebuildPvcSheet();
     generateQrCode();
     renderPromoPoster();
+    renderWeddingCard();
   </script>
 </body>
 </html>
