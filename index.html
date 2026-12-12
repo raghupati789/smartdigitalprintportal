@@ -21,7 +21,6 @@
       --border: #e5e7eb;
       --success: #059669;
       --danger: #dc2626;
-      --warning: #d97706;
     }
 
     * {
@@ -38,7 +37,6 @@
       display: flex;
     }
 
-    /* Sidebar */
     .sidebar {
       width: 245px;
       background: linear-gradient(180deg, #271b54 0%, #1c123d 100%);
@@ -64,7 +62,6 @@
       gap: 10px;
       font-weight: 700;
       font-size: 15px;
-      letter-spacing: 0.3px;
     }
 
     .brand-badge {
@@ -83,7 +80,6 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      overflow-y: auto;
     }
 
     .nav-section-title {
@@ -108,24 +104,12 @@
       cursor: pointer;
       font-size: 13.5px;
       text-align: left;
-      transition: background 0.15s ease;
     }
 
-    .nav-btn:hover {
-      background: var(--sidebar-hover);
-    }
+    .nav-btn:hover { background: var(--sidebar-hover); }
+    .nav-btn.active { background: var(--sidebar-active); color: #fff; font-weight: 600; }
 
-    .nav-btn.active {
-      background: var(--sidebar-active);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
 
     .pill-instant {
       background: #10b981;
@@ -136,13 +120,7 @@
       font-weight: 600;
     }
 
-    /* Main Workspace */
-    .main-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 
     .topbar {
       background: #fff;
@@ -158,12 +136,7 @@
       z-index: 30;
     }
 
-    .topbar-left, .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .menu-toggle {
       display: none;
@@ -204,7 +177,6 @@
       border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
     }
 
     .user-chip {
@@ -214,7 +186,6 @@
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
-      cursor: pointer;
     }
 
     .content {
@@ -227,7 +198,6 @@
       gap: 20px;
     }
 
-    /* Hero Search Card */
     .search-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -236,24 +206,9 @@
       box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
     }
 
-    .search-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #1e1b4b;
-      margin-bottom: 4px;
-    }
-
-    .search-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .search-bar-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .search-title { font-size: 20px; font-weight: 700; color: #1e1b4b; margin-bottom: 4px; }
+    .search-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+    .search-bar-row { display: flex; gap: 10px; margin-bottom: 12px; }
 
     .search-input {
       flex: 1;
@@ -264,9 +219,7 @@
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--primary);
-    }
+    .search-input:focus { border-color: var(--primary); }
 
     .btn-primary {
       background: var(--primary);
@@ -279,9 +232,7 @@
       cursor: pointer;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
+    .btn-primary:hover { background: var(--primary-hover); }
 
     .btn-secondary {
       background: #f3f4f6;
@@ -325,25 +276,10 @@
       cursor: pointer;
     }
 
-    .tag-btn.active, .tag-btn:hover {
-      background: #4f46e5;
-      color: #fff;
-      border-color: #4f46e5;
-    }
+    .tag-btn.active, .tag-btn:hover { background: #4f46e5; color: #fff; border-color: #4f46e5; }
 
-    /* Layout Grid for Services + Auth/Admin */
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-    }
+    .workspace-grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 
     .service-card {
       background: var(--card-bg);
@@ -354,12 +290,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.07);
     }
 
     .service-cat {
@@ -373,34 +303,11 @@
       margin-bottom: 6px;
     }
 
-    .service-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 4px;
-    }
+    .service-name { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .service-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+    .service-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f3f4f6; padding-top: 10px; }
+    .service-fee { font-size: 13px; font-weight: 700; color: #065f46; }
 
-    .service-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .service-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid #f3f4f6;
-      padding-top: 10px;
-    }
-
-    .service-fee {
-      font-size: 13px;
-      font-weight: 700;
-      color: #065f46;
-    }
-
-    /* Side Panel: Auth & Admin Wallet Manager */
     .side-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -412,77 +319,19 @@
       box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
     }
 
-    .side-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #1e1b4b;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-    }
+    .side-title { font-size: 15px; font-weight: 700; color: #1e1b4b; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label { font-size: 12px; font-weight: 600; color: #374151; }
+    .form-input { padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; }
+    .form-input:focus { border-color: var(--primary); }
+    .auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .status-box { font-size: 12px; padding: 9px 11px; border-radius: 8px; line-height: 1.4; display: none; }
+    .status-box.error { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .status-box.success { display: block; background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
 
-    .form-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #374151;
-    }
-
-    .form-input {
-      padding: 9px 11px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .form-input:focus {
-      border-color: var(--primary);
-    }
-
-    .auth-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .status-box {
-      font-size: 12px;
-      padding: 9px 11px;
-      border-radius: 8px;
-      line-height: 1.4;
-      display: none;
-    }
-
-    .status-box.error {
-      display: block;
-      background: #fef2f2;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-
-    .status-box.success {
-      display: block;
-      background: #ecfdf5;
-      color: var(--success);
-      border: 1px solid #a7f3d0;
-    }
-
-    .admin-box {
-      border-top: 1px dashed #d1d5db;
-      padding-top: 12px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .admin-box.visible {
-      display: flex;
-    }
+    .admin-box { border-top: 1px dashed #d1d5db; padding-top: 12px; display: none; flex-direction: column; gap: 10px; }
+    .admin-box.visible { display: flex; }
 
     .badge-admin {
       background: #fef3c7;
@@ -494,7 +343,6 @@
       align-self: flex-start;
     }
 
-    /* Notepad Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -505,57 +353,20 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: grid;
-    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { background: #fff; border-radius: 14px; width: 100%; max-width: 480px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    textarea.notepad-area { width: 100%; min-height: 170px; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; font-size: 13px; resize: vertical; }
 
-    .modal-card {
-      background: #fff;
-      border-radius: 14px;
-      width: 100%;
-      max-width: 480px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    textarea.notepad-area {
-      width: 100%;
-      min-height: 170px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 13px;
-      resize: vertical;
-    }
-
-    @media (max-width: 960px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    @media (max-width: 960px) { .workspace-grid { grid-template-columns: 1fr; } }
     @media (max-width: 768px) {
-      .menu-toggle {
-        display: inline-block;
-      }
-      .sidebar {
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        transform: translateX(-100%);
-      }
-      .sidebar.open {
-        transform: translateX(0);
-      }
+      .menu-toggle { display: inline-block; }
+      .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
     }
   </style>
 </head>
 <body>
 
-  <!-- डावा मेनू -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="brand">
@@ -565,41 +376,20 @@
     </div>
 
     <div class="nav-group">
-      <button class="nav-btn active" data-category="ALL">
-        <span class="nav-left">📊 Dashboard</span>
-      </button>
-      <button class="nav-btn" id="navUserMgmt">
-        <span class="nav-left">👤 User Management</span>
-      </button>
-      <button class="nav-btn" id="navAddWallet">
-        <span class="nav-left">💳 Add Wallet</span>
-        <span class="pill-instant">Instant</span>
-      </button>
+      <button class="nav-btn active" data-category="ALL"><span class="nav-left">📊 Dashboard</span></button>
+      <button class="nav-btn" id="navUserMgmt"><span class="nav-left">👤 User Management</span></button>
+      <button class="nav-btn" id="navAddWallet"><span class="nav-left">💳 Add Wallet</span><span class="pill-instant">Instant</span></button>
 
       <div class="nav-section-title">SERVICES</div>
-
-      <button class="nav-btn" data-category="Aadhaar">
-        <span class="nav-left">🆔 Aadhaar Services</span>
-      </button>
-      <button class="nav-btn" data-category="PAN">
-        <span class="nav-left">💳 Pan Card Services</span>
-      </button>
-      <button class="nav-btn" data-category="Vehicle">
-        <span class="nav-left">🚗 Vehicle / RC Services</span>
-      </button>
-      <button class="nav-btn" data-category="Voter">
-        <span class="nav-left">🗳️ Voter Services</span>
-      </button>
-      <button class="nav-btn" data-category="Ration">
-        <span class="nav-left">🌾 Ration Services</span>
-      </button>
-      <button class="nav-btn" data-category="Farmer">
-        <span class="nav-left">🌱 Farmer Services</span>
-      </button>
+      <button class="nav-btn" data-category="Aadhaar"><span class="nav-left">🆔 Aadhaar Services</span></button>
+      <button class="nav-btn" data-category="PAN"><span class="nav-left">💳 Pan Card Services</span></button>
+      <button class="nav-btn" data-category="Vehicle"><span class="nav-left">🚗 Vehicle / RC Services</span></button>
+      <button class="nav-btn" data-category="Voter"><span class="nav-left">🗳️ Voter Services</span></button>
+      <button class="nav-btn" data-category="Ration"><span class="nav-left">🌾 Ration Services</span></button>
+      <button class="nav-btn" data-category="Farmer"><span class="nav-left">🌱 Farmer Services</span></button>
     </div>
   </aside>
 
-  <!-- मुख्य भाग -->
   <div class="main-wrap">
     <header class="topbar">
       <div class="topbar-left">
@@ -615,18 +405,12 @@
     </header>
 
     <main class="content">
-      <!-- त्वरित शोध पट्टी -->
       <section class="search-card">
         <div class="search-title">Find Your Service — Instant Search</div>
         <div class="search-sub">PAN, Aadhaar, Voter, RC, DL, Farmer, Ration आणि सर्व Dashboard Services झटपट शोधा</div>
 
         <div class="search-bar-row">
-          <input
-            type="text"
-            id="serviceSearchInput"
-            class="search-input"
-            placeholder="सेवेचे नाव शोधा (उदा. Aadhaar PVC, Voter Mobile Link, PAN)..."
-          />
+          <input type="text" id="serviceSearchInput" class="search-input" placeholder="सेवेचे नाव शोधा (उदा. Aadhaar PVC, Voter Mobile Link, PAN)..." />
           <button class="btn-primary" id="clearSearchBtn">सर्व पहा</button>
         </div>
 
@@ -642,7 +426,6 @@
         </div>
       </section>
 
-      <!-- सेवा कार्ड्स आणि लॉगिन/अ‍ॅडमिन पॅनेल -->
       <div class="workspace-grid">
         <section class="services-grid" id="servicesGrid"></section>
 
@@ -665,10 +448,8 @@
           </div>
 
           <button class="btn-secondary" id="logoutBtn" style="display:none;">लॉगआउट</button>
-
           <div class="status-box" id="authStatus"></div>
 
-          <!-- अ‍ॅडमिन वॉलेट मॅनेजर -->
           <div class="admin-box" id="adminPanel">
             <span class="badge-admin">ADMIN WALLET MANAGER</span>
             <div class="form-group">
@@ -686,7 +467,6 @@
     </main>
   </div>
 
-  <!-- Temporary Notepad Modal -->
   <div class="modal-backdrop" id="notepadModal">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -722,9 +502,9 @@
       apiKey: "AIzaSyDaxBj4dHCMZgGMBGk5etInnImF9NLTM",
       authDomain: "smart-digital-print.firebaseapp.com",
       projectId: "smart-digital-print",
-      storageBucket: "smart-digital-print.appspot.com",
-      messagingSenderId: "844406875741",
-      appId: "1:844406875741:web:e8da258e7c4175a2b93e8a",
+      storageBucket: "smart-digital-print.firebasestorage.app",
+      messagingSenderId: "877544776255",
+      appId: "1:877544776255:web:e8da258e7c4175a2b98e8a",
       measurementId: "G-EJN0FKD8FX"
     };
 
@@ -814,7 +594,7 @@
       const balance = snap.exists() ? snap.data().balance || 0 : 0;
 
       if (balance < fee) {
-        showStatus(`अपुरे बॅलन्स (सध्या ₹${balance}). ' ${serviceName} ' साठी ₹${fee} आवश्यक आहेत.`, true);
+        showStatus(`अपुरे बॅलन्स (सध्या ₹${balance}). '${serviceName}' साठी ₹${fee} आवश्यक आहेत.`, true);
         return;
       }
 
@@ -856,23 +636,17 @@
       document.getElementById("sidebar").classList.toggle("open");
     });
 
-    // Notepad
     const notepadModal = document.getElementById("notepadModal");
     const notepadArea = document.getElementById("notepadArea");
     notepadArea.value = localStorage.getItem("sdp_temp_note") || "";
 
-    document.getElementById("openNotepadBtn").addEventListener("click", () => {
-      notepadModal.classList.add("open");
-    });
-    document.getElementById("closeNotepadBtn").addEventListener("click", () => {
-      notepadModal.classList.remove("open");
-    });
+    document.getElementById("openNotepadBtn").addEventListener("click", () => notepadModal.classList.add("open"));
+    document.getElementById("closeNotepadBtn").addEventListener("click", () => notepadModal.classList.remove("open"));
     document.getElementById("saveNotepadBtn").addEventListener("click", () => {
       localStorage.setItem("sdp_temp_note", notepadArea.value);
       notepadModal.classList.remove("open");
     });
 
-    // Firebase Auth & Wallet
     document.getElementById("loginBtn").addEventListener("click", async () => {
       const email = document.getElementById("authEmail").value.trim();
       const pass = document.getElementById("authPassword").value;
@@ -889,10 +663,7 @@
       const pass = document.getElementById("authPassword").value;
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        await setDoc(doc(db, "wallets", cred.user.uid), {
-          email: cred.user.email,
-          balance: 0
-        });
+        await setDoc(doc(db, "wallets", cred.user.uid), { email: cred.user.email, balance: 0 });
         showStatus("नवीन खाते यशस्वीरीत्या तयार झाले!");
       } catch (err) {
         showStatus("खाते तयार झाले नाही: " + err.message, true);
