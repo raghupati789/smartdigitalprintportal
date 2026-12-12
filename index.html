@@ -3,349 +3,956 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Digital Print Portal — Multi-Utility & Card Studio</title>
+  <title>Smart Digital Print — Multi-Utility & Card Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 20px; background: #f3f4f6; color: #111827; padding-right: 360px; }
-    .container { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    h1 { margin: 0 0 6px; font-size: 22px; color: #1e3a8a; }
-    .subtitle { margin: 0 0 16px; color: #4b5563; font-size: 14px; }
-    .tools-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .tool-btn { padding: 8px 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
-    .tool-btn.active, .tool-btn:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-    .panel { border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; background: #fafafa; }
-    .row { margin-bottom: 12px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-    input[type="file"], select, input[type="number"], input[type="color"] { padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
-    .btn-primary { padding: 9px 14px; background: #059669; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .btn-secondary { padding: 9px 14px; background: #2563eb; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; margin-left: 8px; }
-    #toolStatus { margin-top: 12px; font-size: 13px; font-weight: 600; color: #047857; }
-    @media (max-width: 900px) {
-      body { padding-right: 12px; padding-top: 260px; }
-      #portalAuthBar { top: 8px !important; left: 8px !important; right: 8px !important; max-width: none !important; }
+    :root {
+      --sidebar-bg: #24194d;
+      --sidebar-hover: #322469;
+      --sidebar-active: #43308a;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg-main: #f3f4f8;
+      --card-bg: #ffffff;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 245px;
+      background: linear-gradient(180deg, #271b54 0%, #1c123d 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      z-index: 40;
+    }
+
+    .sidebar-header {
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .nav-group {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.55);
+      padding: 10px 10px 4px;
+      font-weight: 600;
+    }
+
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 13.5px;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--sidebar-hover);
+    }
+
+    .nav-btn.active {
+      background: var(--sidebar-active);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-instant {
+      background: #10b981;
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Main Workspace */
+    .main-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .notepad-btn {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .clock-chip {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .wallet-chip {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .user-chip {
+      background: #24194d;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .content {
+      padding: 20px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Hero Search Card */
+    .search-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    }
+
+    .search-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e1b4b;
+      margin-bottom: 4px;
+    }
+
+    .search-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .search-bar-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: var(--text-dark);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .quick-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .tag-btn {
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      color: #374151;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tag-btn.active, .tag-btn:hover {
+      background: #4f46e5;
+      color: #fff;
+      border-color: #4f46e5;
+    }
+
+    /* Layout Grid for Services + Auth/Admin */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.07);
+    }
+
+    .service-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4f46e5;
+      background: #eef2ff;
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .service-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .service-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 10px;
+    }
+
+    .service-fee {
+      font-size: 13px;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    /* Side Panel: Auth & Admin Wallet Manager */
+    .side-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    }
+
+    .side-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e1b4b;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .form-input {
+      padding: 9px 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    .auth-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .status-box {
+      font-size: 12px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .status-box.error {
+      display: block;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .status-box.success {
+      display: block;
+      background: #ecfdf5;
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .admin-box {
+      border-top: 1px dashed #d1d5db;
+      padding-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-box.visible {
+      display: flex;
+    }
+
+    .badge-admin {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    /* Notepad Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.5);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 480px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    textarea.notepad-area {
+      width: 100%;
+      min-height: 170px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      resize: vertical;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <h1>Multi-Utility &amp; Card Studio</h1>
-    <p class="subtitle">PVC कार्ड, पासपोर्ट फोटो, PDF/KB साईझ, स्कॅन डॉक्युमेंट व इतर टूल्स (प्रति टूल वापर ₹2)</p>
-
-    <div class="tools-grid" id="toolButtons">
-      <button type="button" class="tool-btn active" data-tool="1. PVC कार्ड (Front + Back)">1. PVC कार्ड (Front + Back)</button>
-      <button type="button" class="tool-btn" data-tool="2. पासपोर्ट फोटो (Clean+BG)">2. पासपोर्ट फोटो (Clean+BG)</button>
-      <button type="button" class="tool-btn" data-tool="3. PDF व KB साईझ स्टुडिओ">3. PDF व KB साईझ स्टुडिओ</button>
-      <button type="button" class="tool-btn" data-tool="4. स्कॅन डॉक्युमेंट साईझ">4. स्कॅन डॉक्युमेंट साईझ</button>
-      <button type="button" class="tool-btn" data-tool="5. व्हिजिटिंग कार्ड">5. व्हिजिटिंग कार्ड</button>
-      <button type="button" class="tool-btn" data-tool="6. PDF & Image to Text">6. PDF &amp; Image to Text</button>
-      <button type="button" class="tool-btn" data-tool="7. फोटो जॉइंट (Joint)">7. फोटो जॉइंट (Joint)</button>
-      <button type="button" class="tool-btn" data-tool="8. कॅश काउंटर व QR">8. कॅश काउंटर व QR</button>
-      <button type="button" class="tool-btn" data-tool="9. नवीन वस्तू प्रचार (Ads)">9. नवीन वस्तू प्रचार (Ads)</button>
-      <button type="button" class="tool-btn" data-tool="10. लग्न निमंत्रण व व्हिडिओ">10. लग्न निमंत्रण व व्हिडिओ</button>
+  <!-- डावा मेनू -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-badge">SDP</div>
+        <span>SMART DIGITAL</span>
+      </div>
     </div>
 
-    <div class="panel">
-      <h2 id="activeToolTitle" style="margin:0 0 12px;font-size:17px;">1. PVC कार्ड (Front + Back)</h2>
-      <div class="row">
-        <label for="fileInput">फाईल निवडा (PDF / JPG / PNG)</label>
-        <input type="file" id="fileInput" accept=".pdf,image/*" />
-      </div>
-      <div class="row">
-        <button type="button" id="btnRunTool" class="btn-primary">टूल चालवा व तयार करा (₹2)</button>
-        <button type="button" id="btnDownloadTool" class="btn-secondary">आउटपुट डाउनलोड करा</button>
-      </div>
-      <div id="toolStatus"></div>
-    </div>
-  </div>
+    <div class="nav-group">
+      <button class="nav-btn active" data-category="ALL">
+        <span class="nav-left">📊 Dashboard</span>
+      </button>
+      <button class="nav-btn" id="navUserMgmt">
+        <span class="nav-left">👤 User Management</span>
+      </button>
+      <button class="nav-btn" id="navAddWallet">
+        <span class="nav-left">💳 Add Wallet</span>
+        <span class="pill-instant">Instant</span>
+      </button>
 
-  <!-- लॉगिन, वॉलेट आणि अ‍ॅडमिन बार -->
-  <div id="portalAuthBar" style="position:fixed;top:12px;right:12px;z-index:99999;background:#ffffff;border:2px solid #2563eb;border-radius:10px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,0.14);font-family:sans-serif;font-size:13px;width:320px;max-width:95vw;">
-    <div id="authGuestView">
-      <div style="font-weight:700;margin-bottom:8px;color:#111827;font-size:14px;">रिटेलर / अ‍ॅडमिन लॉगिन</div>
-      <input id="authEmail" type="email" placeholder="ईमेल आयडी" style="width:100%;padding:7px 9px;margin-bottom:7px;border:1px solid #cbd5e1;border-radius:6px;">
-      <input id="authPassword" type="password" placeholder="पासवर्ड (किमान 6 अक्षरे)" style="width:100%;padding:7px 9px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:6px;">
-      <div style="display:flex;gap:6px;">
-        <button id="btnLogin" type="button" style="flex:1;padding:7px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">लॉगिन</button>
-        <button id="btnSignup" type="button" style="flex:1;padding:7px 10px;background:#059669;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">नवीन खाते</button>
-      </div>
-      <div id="authMsg" style="color:#dc2626;font-size:12px;margin-top:6px;"></div>
-    </div>
+      <div class="nav-section-title">SERVICES</div>
 
-    <div id="authUserView" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-        <div>
-          <div id="userEmailLabel" style="font-weight:700;color:#111827;word-break:break-all;"></div>
-          <div id="userRoleLabel" style="font-size:11px;color:#4b5563;margin-top:2px;word-break:break-all;"></div>
+      <button class="nav-btn" data-category="Aadhaar">
+        <span class="nav-left">🆔 Aadhaar Services</span>
+      </button>
+      <button class="nav-btn" data-category="PAN">
+        <span class="nav-left">💳 Pan Card Services</span>
+      </button>
+      <button class="nav-btn" data-category="Vehicle">
+        <span class="nav-left">🚗 Vehicle / RC Services</span>
+      </button>
+      <button class="nav-btn" data-category="Voter">
+        <span class="nav-left">🗳️ Voter Services</span>
+      </button>
+      <button class="nav-btn" data-category="Ration">
+        <span class="nav-left">🌾 Ration Services</span>
+      </button>
+      <button class="nav-btn" data-category="Farmer">
+        <span class="nav-left">🌱 Farmer Services</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- मुख्य भाग -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <button class="notepad-btn" id="openNotepadBtn">📝 Temporary Notepad...</button>
+        <div class="clock-chip" id="liveClock">लोड होत आहे...</div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="wallet-chip" id="walletBadge">💰 वॉलेट: ₹0</div>
+        <div class="user-chip" id="userChip">लॉगिन नाही</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- त्वरित शोध पट्टी -->
+      <section class="search-card">
+        <div class="search-title">Find Your Service — Instant Search</div>
+        <div class="search-sub">PAN, Aadhaar, Voter, RC, DL, Farmer, Ration आणि सर्व Dashboard Services झटपट शोधा</div>
+
+        <div class="search-bar-row">
+          <input
+            type="text"
+            id="serviceSearchInput"
+            class="search-input"
+            placeholder="सेवेचे नाव शोधा (उदा. Aadhaar PVC, Voter Mobile Link, PAN)..."
+          />
+          <button class="btn-primary" id="clearSearchBtn">सर्व पहा</button>
         </div>
-        <button id="btnLogout" type="button" style="padding:5px 9px;background:#ef4444;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">लॉगआउट</button>
-      </div>
 
-      <div id="walletBox" style="margin-top:10px;padding:9px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;color:#166534;font-weight:700;font-size:14px;">
-        वॉलेट बॅलन्स: ₹<span id="walletBalanceText">0</span>
-      </div>
+        <div class="quick-tags" id="quickTags">
+          <span>Popular:</span>
+          <button class="tag-btn active" data-tag="ALL">All</button>
+          <button class="tag-btn" data-tag="PAN">PAN</button>
+          <button class="tag-btn" data-tag="Aadhaar">Aadhaar</button>
+          <button class="tag-btn" data-tag="Voter">Voter</button>
+          <button class="tag-btn" data-tag="Vehicle">RC / DL</button>
+          <button class="tag-btn" data-tag="Farmer">Farmer</button>
+          <button class="tag-btn" data-tag="Ration">Ration</button>
+        </div>
+      </section>
 
-      <div id="adminPanel" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed #9ca3af;">
-        <div style="font-weight:700;color:#1d4ed8;margin-bottom:6px;">अ‍ॅडमिन वॉलेट मॅनेजर</div>
-        <input id="targetRetailerUid" type="text" placeholder="रिटेलरचा UID किंवा ईमेल" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;">
-        <input id="targetBalanceAmount" type="number" placeholder="नवीन बॅलन्स रक्कम (₹)" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;">
-        <button id="btnUpdateBalance" type="button" style="width:100%;padding:7px 10px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">बॅलन्स अपडेट करा</button>
-        <div id="adminMsg" style="font-size:12px;margin-top:6px;color:#047857;"></div>
+      <!-- सेवा कार्ड्स आणि लॉगिन/अ‍ॅडमिन पॅनेल -->
+      <div class="workspace-grid">
+        <section class="services-grid" id="servicesGrid"></section>
+
+        <aside class="side-card" id="authCard">
+          <div class="side-title">रिटेलर / अ‍ॅडमिन लॉगिन</div>
+
+          <div class="form-group">
+            <label class="form-label" for="authEmail">ईमेल आयडी</label>
+            <input type="email" id="authEmail" class="form-input" placeholder="raghupati789@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="authPassword">पासवर्ड (किमान ६ अक्षरे)</label>
+            <input type="password" id="authPassword" class="form-input" placeholder="••••••••" />
+          </div>
+
+          <div class="auth-actions">
+            <button class="btn-primary" id="loginBtn">लॉगिन</button>
+            <button class="btn-success" id="signupBtn">नवीन खाते</button>
+          </div>
+
+          <button class="btn-secondary" id="logoutBtn" style="display:none;">लॉगआउट</button>
+
+          <div class="status-box" id="authStatus"></div>
+
+          <!-- अ‍ॅडमिन वॉलेट मॅनेजर -->
+          <div class="admin-box" id="adminPanel">
+            <span class="badge-admin">ADMIN WALLET MANAGER</span>
+            <div class="form-group">
+              <label class="form-label" for="targetUserEmail">वापरकर्त्याचा ईमेल</label>
+              <input type="email" id="targetUserEmail" class="form-input" placeholder="retailer@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="walletAmount">रक्कम (₹)</label>
+              <input type="number" id="walletAmount" class="form-input" placeholder="100" min="1" />
+            </div>
+            <button class="btn-success" id="creditWalletBtn">वॉलेटमध्ये रक्कम जमा करा</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Temporary Notepad Modal -->
+  <div class="modal-backdrop" id="notepadModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>📝 Temporary Notepad</strong>
+        <button class="btn-secondary" id="closeNotepadBtn">बंद करा</button>
+      </div>
+      <textarea class="notepad-area" id="notepadArea" placeholder="तात्पुरत्या नोंदी येथे लिहा..."></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn-primary" id="saveNotepadBtn">नोंद सेव्ह करा</button>
       </div>
     </div>
   </div>
-
-  <script>
-    let selectedTool = "1. PVC कार्ड (Front + Back)";
-    const toolButtons = document.querySelectorAll(".tool-btn");
-    const activeToolTitle = document.getElementById("activeToolTitle");
-    const toolStatus = document.getElementById("toolStatus");
-
-    toolButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        toolButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedTool = btn.getAttribute("data-tool");
-        activeToolTitle.textContent = selectedTool;
-        toolStatus.textContent = "";
-      });
-    });
-
-    document.getElementById("btnRunTool").addEventListener("click", async () => {
-      if (typeof window.chargeWallet !== "function") {
-        alert("वॉलेट सिस्टीम लोड होत आहे, कृपया दोन सेकंद थांबा.");
-        return;
-      }
-      const ok = await window.chargeWallet(selectedTool, 2);
-      if (!ok) return;
-      toolStatus.textContent = selectedTool + " साठी ₹2 कपात यशस्वी झाली. प्रक्रिया तयार आहे!";
-    });
-
-    document.getElementById("btnDownloadTool").addEventListener("click", async () => {
-      if (typeof window.chargeWallet !== "function") {
-        alert("वॉलेट सिस्टीम लोड होत आहे, कृपया दोन सेकंद थांबा.");
-        return;
-      }
-      const ok = await window.chargeWallet(selectedTool + " (Download)", 2);
-      if (!ok) return;
-      toolStatus.textContent = selectedTool + " डाउनलोडसाठी ₹2 कपात यशस्वी झाली.";
-    });
-  </script>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
-      onAuthStateChanged,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
       doc,
       getDoc,
       setDoc,
       updateDoc,
-      onSnapshot,
-      collection,
-      query,
-      where,
-      getDocs,
-      addDoc,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-    const ADMIN_EMAIL = "raghupati789@gmail.com";
-    const TOOL_COST = 2;
+      increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDaxBj4dHCMZgGMBGk5etInnImF9NLTM",
       authDomain: "smart-digital-print.firebaseapp.com",
       projectId: "smart-digital-print",
-      storageBucket: "smart-digital-print.firebasestorage.app",
-      messagingSenderId: "877544776255",
-      appId: "1:877544776255:web:e8da258e7c4175a2b93e8a",
+      storageBucket: "smart-digital-print.appspot.com",
+      messagingSenderId: "844406875741",
+      appId: "1:844406875741:web:e8da258e7c4175a2b93e8a",
       measurementId: "G-EJN0FKD8FX"
     };
+
+    const ADMIN_EMAIL = "raghupati789@gmail.com";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    const services = [
+      { id: 1, cat: "Aadhaar", name: "Aadhaar PVC Instant", desc: "PVC कार्ड प्रिंट व लेआउट तयार करा.", fee: 20 },
+      { id: 2, cat: "Aadhaar", name: "Aadhaar No to Aadhaar PDF Instant", desc: "आधार क्रमांकावरून PDF प्रिंटिंग लेआउट.", fee: 15 },
+      { id: 3, cat: "Voter", name: "Voter Mobile Link", desc: "मतदार ओळखपत्राशी मोबाइल लिंक माहिती व प्रिंट.", fee: 15 },
+      { id: 4, cat: "Voter", name: "Voter Mobile OTP Link", desc: "OTP द्वारे मतदार सेवा तपासा व प्रिंट करा.", fee: 15 },
+      { id: 5, cat: "PAN", name: "PAN Card Instant Print", desc: "ई-पॅन कार्ड प्रिंट व कार्ड साइज सेटअप.", fee: 20 },
+      { id: 6, cat: "Vehicle", name: "Vehicle RC & DL Studio", desc: "RC व Driving Licence कार्ड प्रिंटिंग टेम्प्लेट.", fee: 20 },
+      { id: 7, cat: "Ration", name: "Ration Card Digital Print", desc: "रेशन कार्ड प्रिंट व माहिती तपासणी.", fee: 15 },
+      { id: 8, cat: "Farmer", name: "Farmer ID & Agri Services", desc: "शेतकरी कार्ड व संबंधित सेवा प्रिंटिंग.", fee: 15 }
+    ];
+
+    let activeCategory = "ALL";
     let currentUser = null;
-    let currentBalance = 0;
-    let unsubscribeWallet = null;
 
-    const authGuestView = document.getElementById("authGuestView");
-    const authUserView = document.getElementById("authUserView");
-    const authEmail = document.getElementById("authEmail");
-    const authPassword = document.getElementById("authPassword");
-    const authMsg = document.getElementById("authMsg");
-    const userEmailLabel = document.getElementById("userEmailLabel");
-    const userRoleLabel = document.getElementById("userRoleLabel");
-    const walletBalanceText = document.getElementById("walletBalanceText");
+    const servicesGrid = document.getElementById("servicesGrid");
+    const searchInput = document.getElementById("serviceSearchInput");
+    const authStatus = document.getElementById("authStatus");
     const adminPanel = document.getElementById("adminPanel");
-    const adminMsg = document.getElementById("adminMsg");
+    const walletBadge = document.getElementById("walletBadge");
+    const userChip = document.getElementById("userChip");
 
-    document.getElementById("btnLogin").addEventListener("click", async () => {
-      authMsg.textContent = "";
+    function showStatus(message, isError = false) {
+      authStatus.textContent = message;
+      authStatus.className = `status-box ${isError ? "error" : "success"}`;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent =
+        now.toLocaleDateString("en-IN") + " • " + now.toLocaleTimeString("en-IN");
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function renderServices() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = services.filter((item) => {
+        const matchesCat = activeCategory === "ALL" || item.cat === activeCategory;
+        const matchesQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.cat.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        servicesGrid.innerHTML = `<div class="service-card"><div class="service-name">कोणतीही सेवा आढळली नाही.</div></div>`;
+        return;
+      }
+
+      servicesGrid.innerHTML = filtered
+        .map(
+          (s) => `
+          <article class="service-card">
+            <div>
+              <span class="service-cat">${s.cat}</span>
+              <h3 class="service-name">${s.name}</h3>
+              <p class="service-desc">${s.desc}</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-fee">शुल्क: ₹${s.fee}</span>
+              <button class="btn-primary" onclick="window.useService('${s.name}', ${s.fee})">उघडा</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    window.useService = async function (serviceName, fee) {
+      if (!currentUser) {
+        showStatus("सेवा वापरण्यासाठी प्रथम लॉगिन करा.", true);
+        return;
+      }
+      const userRef = doc(db, "wallets", currentUser.uid);
+      const snap = await getDoc(userRef);
+      const balance = snap.exists() ? snap.data().balance || 0 : 0;
+
+      if (balance < fee) {
+        showStatus(`अपुरे बॅलन्स (सध्या ₹${balance}). ' ${serviceName} ' साठी ₹${fee} आवश्यक आहेत.`, true);
+        return;
+      }
+
+      await updateDoc(userRef, { balance: increment(-fee) });
+      const updated = await getDoc(userRef);
+      walletBadge.textContent = `💰 वॉलेट: ₹${updated.data().balance || 0}`;
+      showStatus(`'${serviceName}' सेवा सुरू झाली (₹${fee} वजा केले).`);
+    };
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll("[data-category]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === cat);
+      });
+      document.querySelectorAll("[data-tag]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tag === cat);
+      });
+      renderServices();
+    }
+
+    document.querySelectorAll("[data-category]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setCategory(btn.dataset.category);
+        document.getElementById("sidebar").classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll("[data-tag]").forEach((btn) => {
+      btn.addEventListener("click", () => setCategory(btn.dataset.tag));
+    });
+
+    searchInput.addEventListener("input", renderServices);
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      searchInput.value = "";
+      setCategory("ALL");
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    // Notepad
+    const notepadModal = document.getElementById("notepadModal");
+    const notepadArea = document.getElementById("notepadArea");
+    notepadArea.value = localStorage.getItem("sdp_temp_note") || "";
+
+    document.getElementById("openNotepadBtn").addEventListener("click", () => {
+      notepadModal.classList.add("open");
+    });
+    document.getElementById("closeNotepadBtn").addEventListener("click", () => {
+      notepadModal.classList.remove("open");
+    });
+    document.getElementById("saveNotepadBtn").addEventListener("click", () => {
+      localStorage.setItem("sdp_temp_note", notepadArea.value);
+      notepadModal.classList.remove("open");
+    });
+
+    // Firebase Auth & Wallet
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
       try {
-        await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+        await signInWithEmailAndPassword(auth, email, pass);
+        showStatus("यशस्वी लॉगिन झाले!");
       } catch (err) {
-        authMsg.textContent = "लॉगिन अयशस्वी: " + err.message;
+        showStatus("लॉगिन अयशस्वी: " + err.message, true);
       }
     });
 
-    document.getElementById("btnSignup").addEventListener("click", async () => {
-      authMsg.textContent = "";
+    document.getElementById("signupBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
       try {
-        const cred = await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
-        const user = cred.user;
-        const emailLower = (user.email || "").toLowerCase();
-        await setDoc(doc(db, "retailers", user.uid), {
-          uid: user.uid,
-          email: emailLower,
-          balance: 0,
-          role: emailLower === ADMIN_EMAIL.toLowerCase() ? "admin" : "retailer",
-          createdAt: serverTimestamp()
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await setDoc(doc(db, "wallets", cred.user.uid), {
+          email: cred.user.email,
+          balance: 0
         });
+        showStatus("नवीन खाते यशस्वीरीत्या तयार झाले!");
       } catch (err) {
-        authMsg.textContent = "खाते तयार झाले नाही: " + err.message;
+        showStatus("खाते तयार झाले नाही: " + err.message, true);
       }
     });
 
-    document.getElementById("btnLogout").addEventListener("click", async () => {
-      if (unsubscribeWallet) unsubscribeWallet();
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
       await signOut(auth);
+      showStatus("लॉगआउट झाले.");
+    });
+
+    document.getElementById("creditWalletBtn").addEventListener("click", async () => {
+      if (!currentUser || currentUser.email !== ADMIN_EMAIL) {
+        showStatus("फक्त अ‍ॅडमिन वॉलेट जमा करू शकतो.", true);
+        return;
+      }
+      const targetEmail = document.getElementById("targetUserEmail").value.trim();
+      const amount = Number(document.getElementById("walletAmount").value);
+      if (!targetEmail || !amount || amount <= 0) {
+        showStatus("कृपया वैध ईमेल आणि रक्कम टाका.", true);
+        return;
+      }
+      const docId = encodeURIComponent(targetEmail.toLowerCase());
+      const ref = doc(db, "admin_credits", docId);
+      await setDoc(ref, { email: targetEmail.toLowerCase(), totalAdded: increment(amount) }, { merge: true });
+
+      if (targetEmail.toLowerCase() === currentUser.email.toLowerCase()) {
+        const myRef = doc(db, "wallets", currentUser.uid);
+        await setDoc(myRef, { email: currentUser.email, balance: increment(amount) }, { merge: true });
+        const snap = await getDoc(myRef);
+        walletBadge.textContent = `💰 वॉलेट: ₹${snap.data().balance || 0}`;
+      }
+      showStatus(`${targetEmail} यांच्या वॉलेटमध्ये ₹${amount} जमा केले.`);
     });
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      if (unsubscribeWallet) {
-        unsubscribeWallet();
-        unsubscribeWallet = null;
-      }
+      if (user) {
+        userChip.textContent = user.email.split("@")[0];
+        document.getElementById("logoutBtn").style.display = "block";
+        const isAdmin = user.email && user.email.toLowerCase() === ADMIN_EMAIL;
+        adminPanel.classList.toggle("visible", isAdmin);
 
-      if (!user) {
-        authGuestView.style.display = "block";
-        authUserView.style.display = "none";
-        currentBalance = 0;
-        return;
-      }
-
-      authGuestView.style.display = "none";
-      authUserView.style.display = "block";
-
-      const emailLower = (user.email || "").toLowerCase();
-      const isAdmin = emailLower === ADMIN_EMAIL.toLowerCase();
-
-      userEmailLabel.textContent = user.email;
-      userRoleLabel.textContent = isAdmin
-        ? "भूमिका: अ‍ॅडमिन | UID: " + user.uid
-        : "भूमिका: रिटेलर | UID: " + user.uid;
-      adminPanel.style.display = isAdmin ? "block" : "none";
-
-      const userDocRef = doc(db, "retailers", user.uid);
-      const snap = await getDoc(userDocRef);
-      if (!snap.exists()) {
-        await setDoc(userDocRef, {
-          uid: user.uid,
-          email: emailLower,
-          balance: 0,
-          role: isAdmin ? "admin" : "retailer",
-          createdAt: serverTimestamp()
-        });
-      }
-
-      unsubscribeWallet = onSnapshot(userDocRef, (docSnap) => {
-        if (docSnap.exists()) {
-          currentBalance = Number(docSnap.data().balance || 0);
-          walletBalanceText.textContent = currentBalance;
+        const walletRef = doc(db, "wallets", user.uid);
+        const snap = await getDoc(walletRef);
+        if (!snap.exists()) {
+          await setDoc(walletRef, { email: user.email, balance: 0 });
+          walletBadge.textContent = "💰 वॉलेट: ₹0";
+        } else {
+          walletBadge.textContent = `💰 वॉलेट: ₹${snap.data().balance || 0}`;
         }
-      });
-    });
-
-    document.getElementById("btnUpdateBalance").addEventListener("click", async () => {
-      adminMsg.style.color = "#047857";
-      adminMsg.textContent = "";
-      const identifier = document.getElementById("targetRetailerUid").value.trim();
-      const newAmount = Number(document.getElementById("targetBalanceAmount").value);
-
-      if (!identifier || Number.isNaN(newAmount) || newAmount < 0) {
-        adminMsg.style.color = "#dc2626";
-        adminMsg.textContent = "कृपया वैध UID/ईमेल आणि रक्कम टाका.";
-        return;
-      }
-
-      try {
-        let targetRef = doc(db, "retailers", identifier);
-        let targetSnap = await getDoc(targetRef);
-
-        if (!targetSnap.exists()) {
-          const q = query(collection(db, "retailers"), where("email", "==", identifier.toLowerCase()));
-          const querySnap = await getDocs(q);
-          if (!querySnap.empty) {
-            targetRef = querySnap.docs[0].ref;
-            targetSnap = querySnap.docs[0];
-          }
-        }
-
-        if (!targetSnap.exists()) {
-          adminMsg.style.color = "#dc2626";
-          adminMsg.textContent = "हा रिटेलर सापडला नाही (रिटेलरने आधी साइन-अप केलेले असावे).";
-          return;
-        }
-
-        await updateDoc(targetRef, {
-          balance: newAmount,
-          updatedAt: serverTimestamp()
-        });
-        adminMsg.style.color = "#047857";
-        adminMsg.textContent = "बॅलन्स ₹" + newAmount + " वर अपडेट केले!";
-      } catch (err) {
-        adminMsg.style.color = "#dc2626";
-        adminMsg.textContent = "अपडेट करताना त्रुटी: " + err.message;
+      } else {
+        userChip.textContent = "लॉगिन नाही";
+        walletBadge.textContent = "💰 वॉलेट: ₹0";
+        document.getElementById("logoutBtn").style.display = "none";
+        adminPanel.classList.remove("visible");
       }
     });
 
-    window.chargeWallet = async function (toolName = "Utility Tool", customCost = TOOL_COST) {
-      if (!currentUser) {
-        alert("कृपया आधी लॉगिन करा.");
-        return false;
-      }
-
-      const emailLower = (currentUser.email || "").toLowerCase();
-      if (emailLower === ADMIN_EMAIL.toLowerCase()) {
-        return true;
-      }
-
-      const userDocRef = doc(db, "retailers", currentUser.uid);
-      const snap = await getDoc(userDocRef);
-      const latestBalance = snap.exists() ? Number(snap.data().balance || 0) : 0;
-
-      if (latestBalance < customCost) {
-        alert("तुमच्या वॉलेटमध्ये पुरेसा बॅलन्स नाही (आवश्यक: ₹" + customCost + ", उपलब्ध: ₹" + latestBalance + "). कृपया अ‍ॅडमिनकडून रिचार्ज करून घ्या.");
-        return false;
-      }
-
-      const updatedBalance = latestBalance - customCost;
-      await updateDoc(userDocRef, {
-        balance: updatedBalance,
-        lastUsedAt: serverTimestamp()
-      });
-
-      await addDoc(collection(db, "transactions"), {
-        uid: currentUser.uid,
-        email: emailLower,
-        toolName: toolName,
-        amount: customCost,
-        balanceAfter: updatedBalance,
-        createdAt: serverTimestamp()
-      });
-
-      return true;
-    };
+    renderServices();
   </script>
 </body>
 </html>
