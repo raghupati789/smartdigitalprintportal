@@ -718,3 +718,276 @@
   };
 </script>
 
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>रिटेलर व प्रिंट डॅशबोर्ड</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; display: flex; min-height: 100vh; background: #f1f5f9; color: #0f172a; }
+    .sidebar {
+      width: 250px; background: #0f172a; color: #fff; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .brand { font-size: 18px; font-weight: bold; padding-bottom: 10px; border-bottom: 1px solid #1e293b; }
+    .retailer-tag { font-size: 12px; color: #94a3b8; }
+    .wallet-card {
+      background: #1e293b; padding: 12px; border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-btn {
+      background: #1e293b; color: #e2e8f0; border: none; padding: 10px 12px;
+      border-radius: 6px; text-align: left; cursor: pointer; font-size: 14px;
+    }
+    .nav-btn:hover, .nav-btn.active { background: #2563eb; color: #fff; }
+    .main { flex: 1; padding: 20px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .stat-box {
+      background: #fff; padding: 14px; border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .stat-box span { font-size: 12px; color: #64748b; }
+    .stat-box strong { display: block; font-size: 20px; margin-top: 4px; }
+    .panel {
+      background: #fff; padding: 16px; border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 18px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, select {
+      padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+    }
+    .btn {
+      background: #2563eb; color: #fff; border: none; padding: 9px 14px;
+      border-radius: 6px; cursor: pointer; font-size: 14px;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-green { background: #16a34a; }
+    .btn-green:hover { background: #15803d; }
+    .tools-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px;
+    }
+    .tool-card {
+      border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .badge { font-size: 12px; background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 999px; display: inline-block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px; text-align: left; }
+    .print-sheet {
+      margin-top: 14px; border: 1px dashed #64748b; padding: 14px; border-radius: 8px; background: #f8fafc;
+    }
+    .card-slot {
+      width: 85.6mm; height: 54mm; border: 1px solid #0f172a; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin: 6px; font-size: 12px; overflow: hidden;
+    }
+    .card-slot img { width: 100%; height: 100%; object-fit: cover; }
+    @media print {
+  .sidebar, .stats, .no-print, #tab-dashboard, #tab-wallet, #tab-tools > h2, .tools-grid {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    display: block !important;
+  }
+  .main, .panel, .print-sheet {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  .card-slot {
+    border: 1px solid #000;
+  }
+}
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">रिटेलर प्रिंट पोर्टल</div>
+    <div class="retailer-tag">रिटेलर: डेमो ऑपरेटर (ID: RET-101)</div>
+    <div class="wallet-card">
+      <span>वॉलेट बॅलन्स</span>
+      <strong id="walletDisplay">₹200</strong>
+    </div>
+    <button class="nav-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
+    <button class="nav-btn" onclick="showTab('tools', this)">Print & Card Tools</button>
+    <button class="nav-btn" onclick="showTab('wallet', this)">Wallet & History</button>
+  </aside>
+
+  <main class="main">
+    <div class="stats">
+      <div class="stat-box">
+        <span>उपलब्ध वॉलेट बॅलन्स</span>
+        <strong id="statWallet">₹200</strong>
+      </div>
+      <div class="stat-box">
+        <span>वापरलेली टूल्स / कामे</span>
+        <strong id="statJobs">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>प्रिंट माध्यम</span>
+        <strong>A4 / 260 GSM</strong>
+      </div>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <div id="tab-dashboard" class="panel">
+      <h2 style="margin-top:0;">त्वरित सेवा शोध</h2>
+      <div class="row no-print">
+        <input type="text" id="quickSearch" placeholder="टूल किंवा सेवा शोधा (उदा. Card, Front, Back, Print)..." style="flex:1;" oninput="filterTools()" />
+        <button class="btn" onclick="document.querySelectorAll('.nav-btn')[1].click()">सर्व टूल्स पहा</button>
+      </div>
+      <p style="color:#475569; margin-bottom:0;">
+        हा डेमो डॅशबोर्ड ब्राउझरमध्ये चालतो. रिटेलरला लाइव्ह देण्यासाठी लॉगिन, सर्व्हरवरील वॉलेट आणि पेमेंट गेटवे पडताळणी जोडणे पुढचा टप्पा असेल.
+      </p>
+    </div>
+
+    <!-- TAB 2: PRINT & CARD TOOLS -->
+    <div id="tab-tools" class="panel">
+      <h2 style="margin-top:0;">प्रिंट आणि कार्ड लेआउट टूल्स</h2>
+      <div class="tools-grid" id="toolsList"></div>
+
+      <div class="print-sheet">
+        <div class="row no-print" style="justify-content:space-between;">
+          <strong>A4 कार्ड प्रीव्ह्यू (स्टँडर्ड 85.6mm × 54mm साइज)</strong>
+          <div>
+            <input type="file" id="frontImg" accept="image/*" onchange="loadSlot(event, 'frontSlot')" />
+            <input type="file" id="backImg" accept="image/*" onchange="loadSlot(event, 'backSlot')" />
+            <button class="btn btn-green" onclick="window.print()">A4 प्रिंट काढा</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="card-slot" id="frontSlot">Front Card Slot</div>
+          <div class="card-slot" id="backSlot">Back Card Slot</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: WALLET & HISTORY -->
+    <div id="tab-wallet" class="panel no-print">
+      <h2 style="margin-top:0;">वॉलेट रिचार्ज (डेमो) व व्यवहारांची नोंद</h2>
+      <div class="row">
+        <input type="number" id="addAmt" value="100" min="10" step="10" />
+        <button class="btn btn-green" onclick="addMoney()">वॉलेटमध्ये रक्कम टाका (Demo)</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>तारीख व वेळ</th>
+            <th>तपशील</th>
+            <th>रक्कम</th>
+            <th>उर्वरित बॅलन्स</th>
+          </tr>
+        </thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    let wallet = 200;
+    let jobsCount = 0;
+    const transactions = [];
+
+    const tools = [
+      { name: "A4 Front-Back Card Layout", cost: 10, info: "A4 फोटो पेपरवर फ्रंट व बॅक कार्ड मापानुसार सेट करा." },
+      { name: "ID Card Alignment Check", cost: 5, info: "प्रिंट करण्यापूर्वी कार्ड साइज व कडा तपासा." },
+      { name: "Document Print Sheet", cost: 5, info: "डॉक्युमेंट लेआउट तयार करून प्रिंटसाठी सज्ज करा." }
+    ];
+
+    function updateUI() {
+      document.getElementById("walletDisplay").innerText = "₹" + wallet;
+      document.getElementById("statWallet").innerText = "₹" + wallet;
+      document.getElementById("statJobs").innerText = jobsCount;
+
+      const tbody = document.getElementById("txBody");
+      tbody.innerHTML = transactions.map(t => `
+        <tr>
+          <td>${t.time}</td>
+          <td>${t.desc}</td>
+          <td>${t.amt}</td>
+          <td>₹${t.bal}</td>
+        </tr>
+      `).join("");
+    }
+
+    function logTx(desc, amtText) {
+      transactions.unshift({
+        time: new Date().toLocaleString("mr-IN"),
+        desc,
+        amt: amtText,
+        bal: wallet
+      });
+      updateUI();
+    }
+
+    function addMoney() {
+      const val = parseInt(document.getElementById("addAmt").value, 10);
+      if (!val || val <= 0) return;
+      wallet += val;
+      logTx("वॉलेट रिचार्ज (डेमो)", "+₹" + val);
+    }
+
+    function useTool(name, cost) {
+      if (wallet < cost) {
+        alert("वॉलेटमध्ये पुरेसा बॅलन्स नाही. कृपया रक्कम टाका.");
+        return;
+      }
+      wallet -= cost;
+      jobsCount += 1;
+      logTx("टूल वापर: " + name, "-₹" + cost);
+      alert(name + " सक्रिय झाले. खालील A4 कार्ड प्रीव्ह्यूमध्ये इमेज निवडून प्रिंट काढू शकता.");
+    }
+
+    function loadSlot(event, slotId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById(slotId).innerHTML = `<img src="${e.target.result}" alt="Card" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function filterTools() {
+      const q = document.getElementById("quickSearch").value.toLowerCase().trim();
+      const list = document.getElementById("toolsList");
+      const filtered = tools.filter(t => t.name.toLowerCase().includes(q) || t.info.toLowerCase().includes(q));
+      list.innerHTML = filtered.map(t => `
+        <div class="tool-card">
+          <div>
+            <span class="badge">शुल्क: ₹${t.cost}</span>
+            <h3 style="margin:8px 0 4px; font-size:15px;">${t.name}</h3>
+            <p style="margin:0; font-size:13px; color:#475569;">${t.info}</p>
+          </div>
+          <button class="btn" onclick="useTool('${t.name}', ${t.cost})">टूल वापरा</button>
+        </div>
+      `).join("");
+    }
+
+    function showTab(tabName, btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["dashboard", "tools", "wallet"].forEach(t => {
+        const el = document.getElementById("tab-" + t);
+        if (el) el.style.display = (tabName === "dashboard" || t === tabName) ? "block" : "none";
+      });
+    }
+
+    filterTools();
+    showTab("dashboard", document.querySelector(".nav-btn"));
+    updateUI();
+  </script>
+</body>
+</html>
