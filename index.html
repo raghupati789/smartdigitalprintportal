@@ -467,3 +467,254 @@
           <div style="margin-top:8px;">
             <button type="button" class="action" onclick="printArea('printPassSheet')">शीट प्रिंट करा</button>
             <button type="button" class="action alt" onclick="download
+
+<div id="portalAuthBar" style="position:fixed;top:12px;right:12px;z-index:9999;background:#ffffff;border:1px solid #d1d5db;border-radius:10px;padding:10px 14px;box-shadow:0 4px 12px rgba(0,0,0,0.08);font-family:sans-serif;font-size:13px;max-width:340px;">
+  <div id="authGuestView">
+    <div style="font-weight:700;margin-bottom:6px;color:#111827;">रिटेलर / अ‍ॅडमिन लॉगिन</div>
+    <input id="authEmail" type="email" placeholder="ईमेल आयडी" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">
+    <input id="authPassword" type="password" placeholder="पासवर्ड (किमान 6 अक्षरे)" style="width:100%;padding:6px 8px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">
+    <div style="display:flex;gap:6px;">
+      <button id="btnLogin" type="button" style="flex:1;padding:6px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">लॉगिन</button>
+      <button id="btnSignup" type="button" style="flex:1;padding:6px 10px;background:#059669;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">नवीन खाते</button>
+    </div>
+    <div id="authMsg" style="color:#dc2626;font-size:12px;margin-top:6px;"></div>
+  </div>
+
+  <div id="authUserView" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <div id="userEmailLabel" style="font-weight:700;color:#111827;word-break:break-all;"></div>
+        <div id="userRoleLabel" style="font-size:11px;color:#4b5563;"></div>
+      </div>
+      <button id="btnLogout" type="button" style="padding:5px 9px;background:#ef4444;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;">लॉगआउट</button>
+    </div>
+    <div id="walletBox" style="margin-top:8px;padding:8px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;color:#166534;font-weight:700;">
+      वॉलेट बॅलन्स: ₹<span id="walletBalanceText">0</span>
+    </div>
+
+    <div id="adminPanel" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed #9ca3af;">
+      <div style="font-weight:700;color:#1d4ed8;margin-bottom:6px;">अ‍ॅडमिन वॉलेट मॅनेजर</div>
+      <input id="targetRetailerUid" type="text" placeholder="रिटेलरचा UID किंवा ईमेल" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">
+      <input id="targetBalanceAmount" type="number" placeholder="नवीन बॅलन्स रक्कम (₹)" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">
+      <button id="btnUpdateBalance" type="button" style="width:100%;padding:6px 10px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">बॅलन्स अपडेट करा</button>
+      <div id="adminMsg" style="font-size:12px;margin-top:6px;color:#047857;"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    updateDoc,
+    onSnapshot,
+    collection,
+    query,
+    where,
+    getDocs,
+    addDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+  const ADMIN_EMAIL = "raghupati789@gmail.com";
+  const TOOL_COST = 2;
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDaxBj4dHCMZgGMBGk5etInnImF9NLTM",
+    authDomain: "smart-digital-print.firebaseapp.com",
+    projectId: "smart-digital-print",
+    storageBucket: "smart-digital-print.firebasestorage.app",
+    messagingSenderId: "877544776255",
+    appId: "1:877544776255:web:c6001479a7a60aceb98e8a",
+    measurementId: "G-SG9H7TME3H"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let currentBalance = 0;
+  let unsubscribeWallet = null;
+
+  const authGuestView = document.getElementById("authGuestView");
+  const authUserView = document.getElementById("authUserView");
+  const authEmail = document.getElementById("authEmail");
+  const authPassword = document.getElementById("authPassword");
+  const authMsg = document.getElementById("authMsg");
+  const userEmailLabel = document.getElementById("userEmailLabel");
+  const userRoleLabel = document.getElementById("userRoleLabel");
+  const walletBalanceText = document.getElementById("walletBalanceText");
+  const adminPanel = document.getElementById("adminPanel");
+  const adminMsg = document.getElementById("adminMsg");
+
+  document.getElementById("btnLogin").addEventListener("click", async () => {
+    authMsg.textContent = "";
+    try {
+      await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+    } catch (err) {
+      authMsg.textContent = "लॉगिन अयशस्वी: " + err.message;
+    }
+  });
+
+  document.getElementById("btnSignup").addEventListener("click", async () => {
+    authMsg.textContent = "";
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+      const user = cred.user;
+      const emailLower = (user.email || "").toLowerCase();
+      await setDoc(doc(db, "retailers", user.uid), {
+        uid: user.uid,
+        email: emailLower,
+        balance: 0,
+        role: emailLower === ADMIN_EMAIL.toLowerCase() ? "admin" : "retailer",
+        createdAt: serverTimestamp()
+      });
+    } catch (err) {
+      authMsg.textContent = "खाते तयार झाले नाही: " + err.message;
+    }
+  });
+
+  document.getElementById("btnLogout").addEventListener("click", async () => {
+    if (unsubscribeWallet) unsubscribeWallet();
+    await signOut(auth);
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    if (unsubscribeWallet) {
+      unsubscribeWallet();
+      unsubscribeWallet = null;
+    }
+
+    if (!user) {
+      authGuestView.style.display = "block";
+      authUserView.style.display = "none";
+      currentBalance = 0;
+      return;
+    }
+
+    authGuestView.style.display = "none";
+    authUserView.style.display = "block";
+
+    const emailLower = (user.email || "").toLowerCase();
+    const isAdmin = emailLower === ADMIN_EMAIL.toLowerCase();
+
+    userEmailLabel.textContent = user.email;
+    userRoleLabel.textContent = isAdmin
+      ? "भूमिका: अ‍ॅडमिन | UID: " + user.uid
+      : "भूमिका: रिटेलर | UID: " + user.uid;
+    adminPanel.style.display = isAdmin ? "block" : "none";
+
+    const userDocRef = doc(db, "retailers", user.uid);
+    const snap = await getDoc(userDocRef);
+    if (!snap.exists()) {
+      await setDoc(userDocRef, {
+        uid: user.uid,
+        email: emailLower,
+        balance: 0,
+        role: isAdmin ? "admin" : "retailer",
+        createdAt: serverTimestamp()
+      });
+    }
+
+    unsubscribeWallet = onSnapshot(userDocRef, (docSnap) => {
+      if (docSnap.exists()) {
+        currentBalance = Number(docSnap.data().balance || 0);
+        walletBalanceText.textContent = currentBalance;
+      }
+    });
+  });
+
+  document.getElementById("btnUpdateBalance").addEventListener("click", async () => {
+    adminMsg.style.color = "#047857";
+    adminMsg.textContent = "";
+    const identifier = document.getElementById("targetRetailerUid").value.trim();
+    const newAmount = Number(document.getElementById("targetBalanceAmount").value);
+
+    if (!identifier || Number.isNaN(newAmount) || newAmount < 0) {
+      adminMsg.style.color = "#dc2626";
+      adminMsg.textContent = "कृपया वैध UID/ईमेल आणि रक्कम टाका.";
+      return;
+    }
+
+    try {
+      let targetRef = doc(db, "retailers", identifier);
+      let targetSnap = await getDoc(targetRef);
+
+      if (!targetSnap.exists()) {
+        const q = query(collection(db, "retailers"), where("email", "==", identifier.toLowerCase()));
+        const querySnap = await getDocs(q);
+        if (!querySnap.empty) {
+          targetRef = querySnap.docs[0].ref;
+          targetSnap = querySnap.docs[0];
+        }
+      }
+
+      if (!targetSnap.exists()) {
+        adminMsg.style.color = "#dc2626";
+        adminMsg.textContent = "हा रिटेलर सापडला नाही (रिटेलरने आधी साइन-अप केलेले असावे).";
+        return;
+      }
+
+      await updateDoc(targetRef, {
+        balance: newAmount,
+        updatedAt: serverTimestamp()
+      });
+      adminMsg.style.color = "#047857";
+      adminMsg.textContent = "बॅलन्स ₹" + newAmount + " वर अपडेट केले!";
+    } catch (err) {
+      adminMsg.style.color = "#dc2626";
+      adminMsg.textContent = "अपडेट करताना त्रुटी: " + err.message;
+    }
+  });
+
+  window.chargeWallet = async function (toolName = "Utility Tool", customCost = TOOL_COST) {
+    if (!currentUser) {
+      alert("कृपया आधी लॉगिन करा.");
+      return false;
+    }
+
+    const emailLower = (currentUser.email || "").toLowerCase();
+    if (emailLower === ADMIN_EMAIL.toLowerCase()) {
+      return true;
+    }
+
+    const userDocRef = doc(db, "retailers", currentUser.uid);
+    const snap = await getDoc(userDocRef);
+    const latestBalance = snap.exists() ? Number(snap.data().balance || 0) : 0;
+
+    if (latestBalance < customCost) {
+      alert("तुमच्या वॉलेटमध्ये पुरेसा बॅलन्स नाही (आवश्यक: ₹" + customCost + ", उपलब्ध: ₹" + latestBalance + "). कृपया अ‍ॅडमिनकडून रिचार्ज करून घ्या.");
+      return false;
+    }
+
+    const updatedBalance = latestBalance - customCost;
+    await updateDoc(userDocRef, {
+      balance: updatedBalance,
+      lastUsedAt: serverTimestamp()
+    });
+
+    await addDoc(collection(db, "transactions"), {
+      uid: currentUser.uid,
+      email: emailLower,
+      toolName: toolName,
+      amount: customCost,
+      balanceAfter: updatedBalance,
+      createdAt: serverTimestamp()
+    });
+
+    return true;
+  };
+</script>
+
