@@ -3,991 +3,349 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multi-Utility &amp; Card Studio</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <title>Smart Digital Print Portal — Multi-Utility & Card Studio</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      line-height: 1.5;
-    }
-    header {
-      background: #1e293b;
-      border-bottom: 1px solid #334155;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    header h1 { margin: 0; font-size: 1.25rem; color: #38bdf8; }
-    header p { margin: 2px 0 0; font-size: 0.85rem; color: #94a3b8; }
-    .container { max-width: 1280px; margin: 18px auto; padding: 0 14px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
-    .tab-btn {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #475569;
-      padding: 8px 11px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.84rem;
-    }
-    .tab-btn.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .card h2 { margin-top: 0; color: #38bdf8; font-size: 1.08rem; }
-    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin: 10px 0 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #f8fafc;
-      font-size: 0.92rem;
-    }
-    input[type="range"], input[type="color"] {
-      padding: 2px;
-      height: 36px;
-      cursor: pointer;
-    }
-    button.action {
-      margin-top: 10px;
-      background: #16a34a;
-      color: #fff;
-      border: none;
-      padding: 8px 13px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.86rem;
-      margin-right: 6px;
-    }
-    button.action.alt { background: #0284c7; }
-    button.action.warn { background: #d97706; }
-
-    .side-switch-bar {
-      display: flex;
-      gap: 8px;
-      background: #0f172a;
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      margin-top: 8px;
-    }
-    .side-btn {
-      flex: 1;
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #e2e8f0;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .side-btn.active-front { background: #16a34a; color: #fff; border-color: #22c55e; }
-    .side-btn.active-back { background: #0284c7; color: #fff; border-color: #38bdf8; }
-
-    /* A4 शीट व फिक्स PVC कार्ड (85.6mm x 54mm) */
-    .a4-pvc-sheet {
-      width: 210mm;
-      max-width: 100%;
-      min-height: 297mm;
-      background: #ffffff;
-      color: #0f172a;
-      padding: 8mm;
-      border-radius: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      align-content: flex-start;
-      gap: 4mm;
-      margin-top: 10px;
-    }
-    .pvc-fixed-item {
-      width: 85.6mm;
-      height: 54mm;
-      border: 0.45mm solid #64748b;
-      border-radius: 3mm;
-      overflow: hidden;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .pvc-fixed-item img { width: 100%; height: 100%; object-fit: fill; }
-
-    .pass-master-wrap {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-    #passEditCanvas {
-      width: 180px;
-      height: 225px;
-      border-radius: 6px;
-      background: #ffffff;
-      touch-action: none;
-      cursor: crosshair;
-    }
-    .pass-sheet {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 10px;
-    }
-    .pass-item {
-      border: 1px solid #cbd5e1;
-      height: 125px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #f8fafc;
-    }
-    .pass-item img { width: 100%; height: 100%; object-fit: cover; }
-
-    .scan-preview-box {
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 10px;
-      text-align: center;
-    }
-    .scan-preview-box img {
-      max-width: 100%;
-      max-height: 460px;
-      border: 1px solid #cbd5e1;
-    }
-
-    /* व्हिजिटिंग कार्ड (89mm x 51mm) */
-    .vc-card {
-      width: 89mm;
-      height: 51mm;
-      max-width: 100%;
-      border-radius: 3.5mm;
-      padding: 3.2mm 3.8mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
-    }
-    .vc-style-navy {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #f8fafc;
-      border: 0.6mm solid #eab308;
-    }
-    .vc-style-agri {
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-      color: #0f172a;
-      border: 0.6mm solid #15803d;
-      border-top: 2.2mm solid #16a34a;
-    }
-    .vc-style-cyan {
-      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
-      color: #f1f5f9;
-      border-left: 3mm solid #06b6d4;
-      border-top: 0.4mm solid #334155;
-      border-right: 0.4mm solid #334155;
-      border-bottom: 0.4mm solid #334155;
-    }
-    .vc-style-white {
-      background: #ffffff;
-      color: #0f172a;
-      border: 0.5mm solid #cbd5e1;
-      border-left: 2.8mm solid #2563eb;
-    }
-    .vc-services-box {
-      font-size: 2.28mm;
-      line-height: 1.3;
-      padding: 1.2mm 1.8mm;
-      border-radius: 1.6mm;
-      margin: 0.8mm 0;
-    }
-
-    .note-row {
-      display: grid;
-      grid-template-columns: 90px 1fr 110px;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 8px;
-      background: #0f172a;
-      padding: 6px 10px;
-      border-radius: 6px;
-    }
-    .info-box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 10px;
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-    footer {
-      margin-top: 36px;
-      background: #1e293b;
-      border-top: 1px solid #334155;
-      padding: 18px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-    .policy-box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 10px;
-      margin-top: 10px;
-      display: none;
-    }
-    .policy-box.open { display: block; }
-    @media print {
-      @page { size: A4 portrait; margin: 5mm; }
-      body * { visibility: hidden; }
-      #printHolder, #printHolder * { visibility: visible; }
-      #printHolder { position: fixed; left: 0; top: 0; width: 100%; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 20px; background: #f3f4f6; color: #111827; padding-right: 360px; }
+    .container { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #1e3a8a; }
+    .subtitle { margin: 0 0 16px; color: #4b5563; font-size: 14px; }
+    .tools-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tool-btn { padding: 8px 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .tool-btn.active, .tool-btn:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .panel { border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; background: #fafafa; }
+    .row { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input[type="file"], select, input[type="number"], input[type="color"] { padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
+    .btn-primary { padding: 9px 14px; background: #059669; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn-secondary { padding: 9px 14px; background: #2563eb; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; margin-left: 8px; }
+    #toolStatus { margin-top: 12px; font-size: 13px; font-weight: 600; color: #047857; }
+    @media (max-width: 900px) {
+      body { padding-right: 12px; padding-top: 260px; }
+      #portalAuthBar { top: 8px !important; left: 8px !important; right: 8px !important; max-width: none !important; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Multi-Utility &amp; Card Studio</h1>
-      <p>PVC Front+Back, पासपोर्ट फोटो, Photo Joint, PDF व KB साईज, स्कॅन साईज, व्हिजिटिंग कार्ड, OCR, कॅश/QR, प्रचार कार्ड व लग्न व्हिडिओ/बॅनर</p>
-    </div>
-    <div style="font-size:0.85rem; color:#cbd5e1;">
-      संपर्क: 9421096548 / 9404451722
-    </div>
-  </header>
 
   <div class="container">
-    <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="showTab('tab1', this)">1. PVC कार्ड (Front + Back)</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab2', this)">2. पासपोर्ट फोटो (Clean+BG)</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab3', this)">3. PDF व KB साईज स्टुडिओ</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab4', this)">4. स्कॅन डॉक्युमेंट साईज</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab5', this)">5. व्हिजिटिंग कार्ड</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab6', this)">6. PDF &amp; Image to Text</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab7', this)">7. फोटो जॉइंट (Joint)</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab8', this)">8. कॅश काऊंटर व QR</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab9', this)">9. नवीन वस्तू प्रचार (Ads)</button>
-      <button type="button" class="tab-btn" onclick="showTab('tab10', this)">10. लग्न निमंत्रण व व्हिडिओ</button>
+    <h1>Multi-Utility &amp; Card Studio</h1>
+    <p class="subtitle">PVC कार्ड, पासपोर्ट फोटो, PDF/KB साईझ, स्कॅन डॉक्युमेंट व इतर टूल्स (प्रति टूल वापर ₹2)</p>
+
+    <div class="tools-grid" id="toolButtons">
+      <button type="button" class="tool-btn active" data-tool="1. PVC कार्ड (Front + Back)">1. PVC कार्ड (Front + Back)</button>
+      <button type="button" class="tool-btn" data-tool="2. पासपोर्ट फोटो (Clean+BG)">2. पासपोर्ट फोटो (Clean+BG)</button>
+      <button type="button" class="tool-btn" data-tool="3. PDF व KB साईझ स्टुडिओ">3. PDF व KB साईझ स्टुडिओ</button>
+      <button type="button" class="tool-btn" data-tool="4. स्कॅन डॉक्युमेंट साईझ">4. स्कॅन डॉक्युमेंट साईझ</button>
+      <button type="button" class="tool-btn" data-tool="5. व्हिजिटिंग कार्ड">5. व्हिजिटिंग कार्ड</button>
+      <button type="button" class="tool-btn" data-tool="6. PDF & Image to Text">6. PDF &amp; Image to Text</button>
+      <button type="button" class="tool-btn" data-tool="7. फोटो जॉइंट (Joint)">7. फोटो जॉइंट (Joint)</button>
+      <button type="button" class="tool-btn" data-tool="8. कॅश काउंटर व QR">8. कॅश काउंटर व QR</button>
+      <button type="button" class="tool-btn" data-tool="9. नवीन वस्तू प्रचार (Ads)">9. नवीन वस्तू प्रचार (Ads)</button>
+      <button type="button" class="tool-btn" data-tool="10. लग्न निमंत्रण व व्हिडिओ">10. लग्न निमंत्रण व व्हिडिओ</button>
     </div>
 
-    <!-- 1. PVC ID कार्ड -->
-    <div id="tab1" class="panel active card">
-      <h2>1. PVC ID कार्ड जनरेटर (85.6mm × 54mm — स्वतंत्र Front व Back)</h2>
-      <div class="grid">
-        <div>
-          <label>सध्या कोणती बाजू अ‍ॅडजस्ट करायची ते निवडा:</label>
-          <div class="side-switch-bar">
-            <button type="button" id="btnEditFront" class="side-btn active-front" onclick="switchActiveSide('front')">
-              Front बाजू अ‍ॅडजस्ट करा
-            </button>
-            <button type="button" id="btnEditBack" class="side-btn" onclick="switchActiveSide('back')">
-              Back बाजू अ‍ॅडजस्ट करा
-            </button>
-          </div>
-          <p id="activeSideHint" style="font-size:0.82rem; color:#4ade80; margin:6px 0 0;">
-            सध्या <strong>Front बाजू</strong> निवडली आहे. बदल फक्त Front वर होतील; Back सुरक्षित राहील.
-          </p>
-
-          <label id="sideFileLabel">Front बाजूसाठी फाईल (PDF किंवा JPG/PNG)</label>
-          <input type="file" id="pvcSideFileInput" accept="application/pdf,image/*" onchange="onActiveSideFileChosen(event)">
-
-          <div class="grid" style="gap:10px;">
-            <div>
-              <label>PDF पान क्रमांक</label>
-              <input type="number" id="sidePageNo" value="1" min="1" onchange="onActiveSideControlChanged(true)">
-            </div>
-            <div>
-              <label>रोटेशन (Rotate)</label>
-              <select id="sideRotateDeg" onchange="onActiveSideControlChanged(false)">
-                <option value="0">0° (मूळ)</option>
-                <option value="90">90° उजवीकडे</option>
-                <option value="180">180° उलटे</option>
-                <option value="270">270° डावीकडे</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid" style="gap:10px;">
-            <div>
-              <label>क्रॉप मोड</label>
-              <select id="sideCropMode" onchange="onActiveSideControlChanged(false)">
-                <option value="auto">Auto-Crop (पांढरी जागा कापून मोठे करा)</option>
-                <option value="top_card">A4 मधील वरचे कार्ड</option>
-                <option value="bottom_card">A4 मधील खालचे कार्ड</option>
-                <option value="full">पूर्ण पान / फुल इमेज</option>
-                <option value="std_back">स्टँडर्ड बॅक टेम्पलेट (फोटो/PDF नसेल तर)</option>
-              </select>
-            </div>
-            <div>
-              <label>A4 शीटवरील जोड्या</label>
-              <select id="pvcPairCount" onchange="rebuildPvcSheet()">
-                <option value="1">1 जोडी (Front + Back)</option>
-                <option value="2" selected>2 जोड्या (4 कार्ड्स)</option>
-                <option value="3">3 जोड्या (6 कार्ड्स)</option>
-                <option value="4">4 जोड्या (8 कार्ड्स)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid" style="gap:10px;">
-            <div>
-              <label>वरून कापा (Top %: 0–80)</label>
-              <input type="range" id="sideCropTop" min="0" max="80" value="0" oninput="onActiveSideControlChanged(false)">
-            </div>
-            <div>
-              <label>खालून कापा (Bottom %: 0–80)</label>
-              <input type="range" id="sideCropBot" min="0" max="80" value="0" oninput="onActiveSideControlChanged(false)">
-            </div>
-            <div>
-              <label>डावीकडून कापा (Left %: 0–80)</label>
-              <input type="range" id="sideCropLeft" min="0" max="80" value="0" oninput="onActiveSideControlChanged(false)">
-            </div>
-            <div>
-              <label>उजवीकडून कापा (Right %: 0–80)</label>
-              <input type="range" id="sideCropRight" min="0" max="80" value="0" oninput="onActiveSideControlChanged(false)">
-            </div>
-          </div>
-
-          <div style="margin-top:10px;">
-            <button type="button" class="action" onclick="addOnePvcPair()">+ अजून 1 Front+Back जोडा</button>
-            <button type="button" class="action alt" onclick="downloadFrontAndBack()">Front व Back JPG डाउनलोड</button>
-            <button type="button" class="action warn" onclick="printArea('pvcA4PrintArea')">A4 शीट प्रिंट करा</button>
-          </div>
-          <p id="pvcInfoText" style="color:#4ade80; font-size:0.85rem; margin-top:8px;"></p>
-        </div>
-
-        <div>
-          <div id="pvcA4PrintArea">
-            <div id="pvcSheetContainer" class="a4-pvc-sheet"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. पासपोर्ट फोटो -->
-    <div id="tab2" class="panel card">
-      <h2>2. पासपोर्ट फोटो (BG Remove + नवीन BG + Face Clean + Border)</h2>
-      <div class="grid">
-        <div>
-          <label>मूळ फोटो निवडा</label>
-          <input type="file" id="passPhotoFile" accept="image/*" onchange="loadPassSource(event)">
-
-          <div class="grid" style="gap:10px;">
-            <div>
-              <label>फेस क्लीन / स्मूथ (0–100)</label>
-              <input type="range" id="passFaceClean" min="0" max="100" value="40" oninput="renderPassStudio()">
-            </div>
-            <div>
-              <label>ब्राइटनेस (70–140%)</label>
-              <input type="range" id="passBright" min="70" max="140" value="108" oninput="renderPassStudio()">
-            </div>
-            <div>
-              <label>कंट्रास्ट (75–135%)</label>
-              <input type="range" id="passContrast" min="75" max="135" value="106" oninput="renderPassStudio()">
-            </div>
-            <div>
-              <label>रंगत / सॅच्युरेशन (60–140%)</label>
-              <input type="range" id="passSat" min="60" max="140" value="105" oninput="renderPassStudio()">
-            </div>
-          </div>
-
-          <label>बॅकग्राउंड पर्याय व नवीन बॅकग्राउंड रंग</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select id="passBgMode" onchange="renderPassStudio()" style="flex:1; min-width:175px;">
-              <option value="solid">नवीन बॅकग्राउंड रंग लावा</option>
-              <option value="remove_bg">बॅकग्राउंड रिमूव्ह (पारदर्शक)</option>
-              <option value="keep">मूळ बॅकग्राउंड ठेवा</option>
-            </select>
-            <input type="color" id="passBgColor" value="#ffffff" onchange="renderPassStudio()" style="width:65px;">
-            <button type="button" class="action alt" style="margin-top:0;" onclick="autoRemoveOuterBg()">ऑटो BG रिमूव्ह</button>
-          </div>
-
-          <label>BG रिमूव्ह संवेदनशीलता (Tolerance: 10–90)</label>
-          <input type="range" id="passBgTol" min="10" max="90" value="35" oninput="renderPassStudio()">
-
-          <label>ब्रशने मॅन्युअल BG पुसा / भाग परत आणा</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select id="passBrushMode" style="max-width:190px;">
-              <option value="erase">Erase (BG पुसा)</option>
-              <option value="restore">Restore (भाग परत आणा)</option>
-            </select>
-            <input type="range" id="passBrushSize" min="6" max="45" value="18" style="max-width:140px;">
-            <button type="button" class="action warn" style="margin-top:0;" onclick="resetPassEdits()">रिसेट</button>
-          </div>
-
-          <div class="grid" style="gap:10px; margin-top:6px;">
-            <div>
-              <label>बॉर्डर जाडी (px: 0–16)</label>
-              <input type="range" id="passBorderWidth" min="0" max="16" value="4" oninput="renderPassStudio()">
-            </div>
-            <div>
-              <label>बॉर्डर रंग</label>
-              <input type="color" id="passBorderColor" value="#1e293b" onchange="renderPassStudio()">
-            </div>
-          </div>
-
-          <label>शीटवरील फोटो संख्या</label>
-          <select id="passCount" onchange="renderPassStudio()">
-            <option value="4">4 फोटो शीट</option>
-            <option value="8" selected>8 फोटो शीट</option>
-            <option value="12">12 फोटो शीट</option>
-          </select>
-
-          <div style="margin-top:8px;">
-            <button type="button" class="action" onclick="printArea('printPassSheet')">शीट प्रिंट करा</button>
-            <button type="button" class="action alt" onclick="download
-
-<div id="portalAuthBar" style="position:fixed;top:12px;right:12px;z-index:9999;background:#ffffff;border:1px solid #d1d5db;border-radius:10px;padding:10px 14px;box-shadow:0 4px 12px rgba(0,0,0,0.08);font-family:sans-serif;font-size:13px;max-width:340px;">
-  <div id="authGuestView">
-    <div style="font-weight:700;margin-bottom:6px;color:#111827;">रिटेलर / अ‍ॅडमिन लॉगिन</div>
-    <input id="authEmail" type="email" placeholder="ईमेल आयडी" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">
-    <input id="authPassword" type="password" placeholder="पासवर्ड (किमान 6 अक्षरे)" style="width:100%;padding:6px 8px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">
-    <div style="display:flex;gap:6px;">
-      <button id="btnLogin" type="button" style="flex:1;padding:6px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">लॉगिन</button>
-      <button id="btnSignup" type="button" style="flex:1;padding:6px 10px;background:#059669;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">नवीन खाते</button>
-    </div>
-    <div id="authMsg" style="color:#dc2626;font-size:12px;margin-top:6px;"></div>
-  </div>
-
-  <div id="authUserView" style="display:none;">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <div>
-        <div id="userEmailLabel" style="font-weight:700;color:#111827;word-break:break-all;"></div>
-        <div id="userRoleLabel" style="font-size:11px;color:#4b5563;"></div>
-      </div>
-      <button id="btnLogout" type="button" style="padding:5px 9px;background:#ef4444;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;">लॉगआउट</button>
-    </div>
-    <div id="walletBox" style="margin-top:8px;padding:8px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;color:#166534;font-weight:700;">
-      वॉलेट बॅलन्स: ₹<span id="walletBalanceText">0</span>
-    </div>
-
-    <div id="adminPanel" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed #9ca3af;">
-      <div style="font-weight:700;color:#1d4ed8;margin-bottom:6px;">अ‍ॅडमिन वॉलेट मॅनेजर</div>
-      <input id="targetRetailerUid" type="text" placeholder="रिटेलरचा UID किंवा ईमेल" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">
-      <input id="targetBalanceAmount" type="number" placeholder="नवीन बॅलन्स रक्कम (₹)" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">
-      <button id="btnUpdateBalance" type="button" style="width:100%;padding:6px 10px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">बॅलन्स अपडेट करा</button>
-      <div id="adminMsg" style="font-size:12px;margin-top:6px;color:#047857;"></div>
-    </div>
-  </div>
-</div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth,
-    onAuthStateChanged,
-    signInWithEmailAndPassword,
-    createUserWithEmailAndPassword,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore,
-    doc,
-    getDoc,
-    setDoc,
-    updateDoc,
-    onSnapshot,
-    collection,
-    query,
-    where,
-    getDocs,
-    addDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  const ADMIN_EMAIL = "raghupati789@gmail.com";
-  const TOOL_COST = 2;
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyDaxBj4dHCMZgGMBGk5etInnImF9NLTM",
-    authDomain: "smart-digital-print.firebaseapp.com",
-    projectId: "smart-digital-print",
-    storageBucket: "smart-digital-print.firebasestorage.app",
-    messagingSenderId: "877544776255",
-    appId: "1:877544776255:web:c6001479a7a60aceb98e8a",
-    measurementId: "G-SG9H7TME3H"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  let currentUser = null;
-  let currentBalance = 0;
-  let unsubscribeWallet = null;
-
-  const authGuestView = document.getElementById("authGuestView");
-  const authUserView = document.getElementById("authUserView");
-  const authEmail = document.getElementById("authEmail");
-  const authPassword = document.getElementById("authPassword");
-  const authMsg = document.getElementById("authMsg");
-  const userEmailLabel = document.getElementById("userEmailLabel");
-  const userRoleLabel = document.getElementById("userRoleLabel");
-  const walletBalanceText = document.getElementById("walletBalanceText");
-  const adminPanel = document.getElementById("adminPanel");
-  const adminMsg = document.getElementById("adminMsg");
-
-  document.getElementById("btnLogin").addEventListener("click", async () => {
-    authMsg.textContent = "";
-    try {
-      await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
-    } catch (err) {
-      authMsg.textContent = "लॉगिन अयशस्वी: " + err.message;
-    }
-  });
-
-  document.getElementById("btnSignup").addEventListener("click", async () => {
-    authMsg.textContent = "";
-    try {
-      const cred = await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
-      const user = cred.user;
-      const emailLower = (user.email || "").toLowerCase();
-      await setDoc(doc(db, "retailers", user.uid), {
-        uid: user.uid,
-        email: emailLower,
-        balance: 0,
-        role: emailLower === ADMIN_EMAIL.toLowerCase() ? "admin" : "retailer",
-        createdAt: serverTimestamp()
-      });
-    } catch (err) {
-      authMsg.textContent = "खाते तयार झाले नाही: " + err.message;
-    }
-  });
-
-  document.getElementById("btnLogout").addEventListener("click", async () => {
-    if (unsubscribeWallet) unsubscribeWallet();
-    await signOut(auth);
-  });
-
-  onAuthStateChanged(auth, async (user) => {
-    currentUser = user;
-    if (unsubscribeWallet) {
-      unsubscribeWallet();
-      unsubscribeWallet = null;
-    }
-
-    if (!user) {
-      authGuestView.style.display = "block";
-      authUserView.style.display = "none";
-      currentBalance = 0;
-      return;
-    }
-
-    authGuestView.style.display = "none";
-    authUserView.style.display = "block";
-
-    const emailLower = (user.email || "").toLowerCase();
-    const isAdmin = emailLower === ADMIN_EMAIL.toLowerCase();
-
-    userEmailLabel.textContent = user.email;
-    userRoleLabel.textContent = isAdmin
-      ? "भूमिका: अ‍ॅडमिन | UID: " + user.uid
-      : "भूमिका: रिटेलर | UID: " + user.uid;
-    adminPanel.style.display = isAdmin ? "block" : "none";
-
-    const userDocRef = doc(db, "retailers", user.uid);
-    const snap = await getDoc(userDocRef);
-    if (!snap.exists()) {
-      await setDoc(userDocRef, {
-        uid: user.uid,
-        email: emailLower,
-        balance: 0,
-        role: isAdmin ? "admin" : "retailer",
-        createdAt: serverTimestamp()
-      });
-    }
-
-    unsubscribeWallet = onSnapshot(userDocRef, (docSnap) => {
-      if (docSnap.exists()) {
-        currentBalance = Number(docSnap.data().balance || 0);
-        walletBalanceText.textContent = currentBalance;
-      }
-    });
-  });
-
-  document.getElementById("btnUpdateBalance").addEventListener("click", async () => {
-    adminMsg.style.color = "#047857";
-    adminMsg.textContent = "";
-    const identifier = document.getElementById("targetRetailerUid").value.trim();
-    const newAmount = Number(document.getElementById("targetBalanceAmount").value);
-
-    if (!identifier || Number.isNaN(newAmount) || newAmount < 0) {
-      adminMsg.style.color = "#dc2626";
-      adminMsg.textContent = "कृपया वैध UID/ईमेल आणि रक्कम टाका.";
-      return;
-    }
-
-    try {
-      let targetRef = doc(db, "retailers", identifier);
-      let targetSnap = await getDoc(targetRef);
-
-      if (!targetSnap.exists()) {
-        const q = query(collection(db, "retailers"), where("email", "==", identifier.toLowerCase()));
-        const querySnap = await getDocs(q);
-        if (!querySnap.empty) {
-          targetRef = querySnap.docs[0].ref;
-          targetSnap = querySnap.docs[0];
-        }
-      }
-
-      if (!targetSnap.exists()) {
-        adminMsg.style.color = "#dc2626";
-        adminMsg.textContent = "हा रिटेलर सापडला नाही (रिटेलरने आधी साइन-अप केलेले असावे).";
-        return;
-      }
-
-      await updateDoc(targetRef, {
-        balance: newAmount,
-        updatedAt: serverTimestamp()
-      });
-      adminMsg.style.color = "#047857";
-      adminMsg.textContent = "बॅलन्स ₹" + newAmount + " वर अपडेट केले!";
-    } catch (err) {
-      adminMsg.style.color = "#dc2626";
-      adminMsg.textContent = "अपडेट करताना त्रुटी: " + err.message;
-    }
-  });
-
-  window.chargeWallet = async function (toolName = "Utility Tool", customCost = TOOL_COST) {
-    if (!currentUser) {
-      alert("कृपया आधी लॉगिन करा.");
-      return false;
-    }
-
-    const emailLower = (currentUser.email || "").toLowerCase();
-    if (emailLower === ADMIN_EMAIL.toLowerCase()) {
-      return true;
-    }
-
-    const userDocRef = doc(db, "retailers", currentUser.uid);
-    const snap = await getDoc(userDocRef);
-    const latestBalance = snap.exists() ? Number(snap.data().balance || 0) : 0;
-
-    if (latestBalance < customCost) {
-      alert("तुमच्या वॉलेटमध्ये पुरेसा बॅलन्स नाही (आवश्यक: ₹" + customCost + ", उपलब्ध: ₹" + latestBalance + "). कृपया अ‍ॅडमिनकडून रिचार्ज करून घ्या.");
-      return false;
-    }
-
-    const updatedBalance = latestBalance - customCost;
-    await updateDoc(userDocRef, {
-      balance: updatedBalance,
-      lastUsedAt: serverTimestamp()
-    });
-
-    await addDoc(collection(db, "transactions"), {
-      uid: currentUser.uid,
-      email: emailLower,
-      toolName: toolName,
-      amount: customCost,
-      balanceAfter: updatedBalance,
-      createdAt: serverTimestamp()
-    });
-
-    return true;
-  };
-</script>
-
-<!DOCTYPE html>
-<html lang="mr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>रिटेलर व प्रिंट डॅशबोर्ड</title>
-  <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; display: flex; min-height: 100vh; background: #f1f5f9; color: #0f172a; }
-    .sidebar {
-      width: 250px; background: #0f172a; color: #fff; padding: 18px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .brand { font-size: 18px; font-weight: bold; padding-bottom: 10px; border-bottom: 1px solid #1e293b; }
-    .retailer-tag { font-size: 12px; color: #94a3b8; }
-    .wallet-card {
-      background: #1e293b; padding: 12px; border-radius: 8px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .nav-btn {
-      background: #1e293b; color: #e2e8f0; border: none; padding: 10px 12px;
-      border-radius: 6px; text-align: left; cursor: pointer; font-size: 14px;
-    }
-    .nav-btn:hover, .nav-btn.active { background: #2563eb; color: #fff; }
-    .main { flex: 1; padding: 20px; }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px; margin-bottom: 18px;
-    }
-    .stat-box {
-      background: #fff; padding: 14px; border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-    .stat-box span { font-size: 12px; color: #64748b; }
-    .stat-box strong { display: block; font-size: 20px; margin-top: 4px; }
-    .panel {
-      background: #fff; padding: 16px; border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 18px;
-    }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    input, select {
-      padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
-    }
-    .btn {
-      background: #2563eb; color: #fff; border: none; padding: 9px 14px;
-      border-radius: 6px; cursor: pointer; font-size: 14px;
-    }
-    .btn:hover { background: #1d4ed8; }
-    .btn-green { background: #16a34a; }
-    .btn-green:hover { background: #15803d; }
-    .tools-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px;
-    }
-    .tool-card {
-      border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-    }
-    .badge { font-size: 12px; background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 999px; display: inline-block; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px; text-align: left; }
-    .print-sheet {
-      margin-top: 14px; border: 1px dashed #64748b; padding: 14px; border-radius: 8px; background: #f8fafc;
-    }
-    .card-slot {
-      width: 85.6mm; height: 54mm; border: 1px solid #0f172a; background: #fff;
-      display: inline-flex; align-items: center; justify-content: center;
-      margin: 6px; font-size: 12px; overflow: hidden;
-    }
-    .card-slot img { width: 100%; height: 100%; object-fit: cover; }
-    @media print {
-  .sidebar, .stats, .no-print, #tab-dashboard, #tab-wallet, #tab-tools > h2, .tools-grid {
-    display: none !important;
-  }
-  body {
-    background: #fff !important;
-    display: block !important;
-  }
-  .main, .panel, .print-sheet {
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    background: #fff !important;
-  }
-  .card-slot {
-    border: 1px solid #000;
-  }
-}
-    @media (max-width: 768px) {
-      body { flex-direction: column; }
-      .sidebar { width: 100%; }
-    }
-  </style>
-</head>
-<body>
-  <aside class="sidebar">
-    <div class="brand">रिटेलर प्रिंट पोर्टल</div>
-    <div class="retailer-tag">रिटेलर: डेमो ऑपरेटर (ID: RET-101)</div>
-    <div class="wallet-card">
-      <span>वॉलेट बॅलन्स</span>
-      <strong id="walletDisplay">₹200</strong>
-    </div>
-    <button class="nav-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
-    <button class="nav-btn" onclick="showTab('tools', this)">Print & Card Tools</button>
-    <button class="nav-btn" onclick="showTab('wallet', this)">Wallet & History</button>
-  </aside>
-
-  <main class="main">
-    <div class="stats">
-      <div class="stat-box">
-        <span>उपलब्ध वॉलेट बॅलन्स</span>
-        <strong id="statWallet">₹200</strong>
-      </div>
-      <div class="stat-box">
-        <span>वापरलेली टूल्स / कामे</span>
-        <strong id="statJobs">0</strong>
-      </div>
-      <div class="stat-box">
-        <span>प्रिंट माध्यम</span>
-        <strong>A4 / 260 GSM</strong>
-      </div>
-    </div>
-
-    <!-- TAB 1: DASHBOARD -->
-    <div id="tab-dashboard" class="panel">
-      <h2 style="margin-top:0;">त्वरित सेवा शोध</h2>
-      <div class="row no-print">
-        <input type="text" id="quickSearch" placeholder="टूल किंवा सेवा शोधा (उदा. Card, Front, Back, Print)..." style="flex:1;" oninput="filterTools()" />
-        <button class="btn" onclick="document.querySelectorAll('.nav-btn')[1].click()">सर्व टूल्स पहा</button>
-      </div>
-      <p style="color:#475569; margin-bottom:0;">
-        हा डेमो डॅशबोर्ड ब्राउझरमध्ये चालतो. रिटेलरला लाइव्ह देण्यासाठी लॉगिन, सर्व्हरवरील वॉलेट आणि पेमेंट गेटवे पडताळणी जोडणे पुढचा टप्पा असेल.
-      </p>
-    </div>
-
-    <!-- TAB 2: PRINT & CARD TOOLS -->
-    <div id="tab-tools" class="panel">
-      <h2 style="margin-top:0;">प्रिंट आणि कार्ड लेआउट टूल्स</h2>
-      <div class="tools-grid" id="toolsList"></div>
-
-      <div class="print-sheet">
-        <div class="row no-print" style="justify-content:space-between;">
-          <strong>A4 कार्ड प्रीव्ह्यू (स्टँडर्ड 85.6mm × 54mm साइज)</strong>
-          <div>
-            <input type="file" id="frontImg" accept="image/*" onchange="loadSlot(event, 'frontSlot')" />
-            <input type="file" id="backImg" accept="image/*" onchange="loadSlot(event, 'backSlot')" />
-            <button class="btn btn-green" onclick="window.print()">A4 प्रिंट काढा</button>
-          </div>
-        </div>
-        <div style="margin-top:10px;">
-          <div class="card-slot" id="frontSlot">Front Card Slot</div>
-          <div class="card-slot" id="backSlot">Back Card Slot</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: WALLET & HISTORY -->
-    <div id="tab-wallet" class="panel no-print">
-      <h2 style="margin-top:0;">वॉलेट रिचार्ज (डेमो) व व्यवहारांची नोंद</h2>
+    <div class="panel">
+      <h2 id="activeToolTitle" style="margin:0 0 12px;font-size:17px;">1. PVC कार्ड (Front + Back)</h2>
       <div class="row">
-        <input type="number" id="addAmt" value="100" min="10" step="10" />
-        <button class="btn btn-green" onclick="addMoney()">वॉलेटमध्ये रक्कम टाका (Demo)</button>
+        <label for="fileInput">फाईल निवडा (PDF / JPG / PNG)</label>
+        <input type="file" id="fileInput" accept=".pdf,image/*" />
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>तारीख व वेळ</th>
-            <th>तपशील</th>
-            <th>रक्कम</th>
-            <th>उर्वरित बॅलन्स</th>
-          </tr>
-        </thead>
-        <tbody id="txBody"></tbody>
-      </table>
+      <div class="row">
+        <button type="button" id="btnRunTool" class="btn-primary">टूल चालवा व तयार करा (₹2)</button>
+        <button type="button" id="btnDownloadTool" class="btn-secondary">आउटपुट डाउनलोड करा</button>
+      </div>
+      <div id="toolStatus"></div>
     </div>
-  </main>
+  </div>
+
+  <!-- लॉगिन, वॉलेट आणि अ‍ॅडमिन बार -->
+  <div id="portalAuthBar" style="position:fixed;top:12px;right:12px;z-index:99999;background:#ffffff;border:2px solid #2563eb;border-radius:10px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,0.14);font-family:sans-serif;font-size:13px;width:320px;max-width:95vw;">
+    <div id="authGuestView">
+      <div style="font-weight:700;margin-bottom:8px;color:#111827;font-size:14px;">रिटेलर / अ‍ॅडमिन लॉगिन</div>
+      <input id="authEmail" type="email" placeholder="ईमेल आयडी" style="width:100%;padding:7px 9px;margin-bottom:7px;border:1px solid #cbd5e1;border-radius:6px;">
+      <input id="authPassword" type="password" placeholder="पासवर्ड (किमान 6 अक्षरे)" style="width:100%;padding:7px 9px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:6px;">
+      <div style="display:flex;gap:6px;">
+        <button id="btnLogin" type="button" style="flex:1;padding:7px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">लॉगिन</button>
+        <button id="btnSignup" type="button" style="flex:1;padding:7px 10px;background:#059669;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">नवीन खाते</button>
+      </div>
+      <div id="authMsg" style="color:#dc2626;font-size:12px;margin-top:6px;"></div>
+    </div>
+
+    <div id="authUserView" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div>
+          <div id="userEmailLabel" style="font-weight:700;color:#111827;word-break:break-all;"></div>
+          <div id="userRoleLabel" style="font-size:11px;color:#4b5563;margin-top:2px;word-break:break-all;"></div>
+        </div>
+        <button id="btnLogout" type="button" style="padding:5px 9px;background:#ef4444;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">लॉगआउट</button>
+      </div>
+
+      <div id="walletBox" style="margin-top:10px;padding:9px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;color:#166534;font-weight:700;font-size:14px;">
+        वॉलेट बॅलन्स: ₹<span id="walletBalanceText">0</span>
+      </div>
+
+      <div id="adminPanel" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed #9ca3af;">
+        <div style="font-weight:700;color:#1d4ed8;margin-bottom:6px;">अ‍ॅडमिन वॉलेट मॅनेजर</div>
+        <input id="targetRetailerUid" type="text" placeholder="रिटेलरचा UID किंवा ईमेल" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;">
+        <input id="targetBalanceAmount" type="number" placeholder="नवीन बॅलन्स रक्कम (₹)" style="width:100%;padding:6px 8px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;">
+        <button id="btnUpdateBalance" type="button" style="width:100%;padding:7px 10px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">बॅलन्स अपडेट करा</button>
+        <div id="adminMsg" style="font-size:12px;margin-top:6px;color:#047857;"></div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    let wallet = 200;
-    let jobsCount = 0;
-    const transactions = [];
+    let selectedTool = "1. PVC कार्ड (Front + Back)";
+    const toolButtons = document.querySelectorAll(".tool-btn");
+    const activeToolTitle = document.getElementById("activeToolTitle");
+    const toolStatus = document.getElementById("toolStatus");
 
-    const tools = [
-      { name: "A4 Front-Back Card Layout", cost: 10, info: "A4 फोटो पेपरवर फ्रंट व बॅक कार्ड मापानुसार सेट करा." },
-      { name: "ID Card Alignment Check", cost: 5, info: "प्रिंट करण्यापूर्वी कार्ड साइज व कडा तपासा." },
-      { name: "Document Print Sheet", cost: 5, info: "डॉक्युमेंट लेआउट तयार करून प्रिंटसाठी सज्ज करा." }
-    ];
-
-    function updateUI() {
-      document.getElementById("walletDisplay").innerText = "₹" + wallet;
-      document.getElementById("statWallet").innerText = "₹" + wallet;
-      document.getElementById("statJobs").innerText = jobsCount;
-
-      const tbody = document.getElementById("txBody");
-      tbody.innerHTML = transactions.map(t => `
-        <tr>
-          <td>${t.time}</td>
-          <td>${t.desc}</td>
-          <td>${t.amt}</td>
-          <td>₹${t.bal}</td>
-        </tr>
-      `).join("");
-    }
-
-    function logTx(desc, amtText) {
-      transactions.unshift({
-        time: new Date().toLocaleString("mr-IN"),
-        desc,
-        amt: amtText,
-        bal: wallet
+    toolButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toolButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTool = btn.getAttribute("data-tool");
+        activeToolTitle.textContent = selectedTool;
+        toolStatus.textContent = "";
       });
-      updateUI();
-    }
+    });
 
-    function addMoney() {
-      const val = parseInt(document.getElementById("addAmt").value, 10);
-      if (!val || val <= 0) return;
-      wallet += val;
-      logTx("वॉलेट रिचार्ज (डेमो)", "+₹" + val);
-    }
-
-    function useTool(name, cost) {
-      if (wallet < cost) {
-        alert("वॉलेटमध्ये पुरेसा बॅलन्स नाही. कृपया रक्कम टाका.");
+    document.getElementById("btnRunTool").addEventListener("click", async () => {
+      if (typeof window.chargeWallet !== "function") {
+        alert("वॉलेट सिस्टीम लोड होत आहे, कृपया दोन सेकंद थांबा.");
         return;
       }
-      wallet -= cost;
-      jobsCount += 1;
-      logTx("टूल वापर: " + name, "-₹" + cost);
-      alert(name + " सक्रिय झाले. खालील A4 कार्ड प्रीव्ह्यूमध्ये इमेज निवडून प्रिंट काढू शकता.");
-    }
+      const ok = await window.chargeWallet(selectedTool, 2);
+      if (!ok) return;
+      toolStatus.textContent = selectedTool + " साठी ₹2 कपात यशस्वी झाली. प्रक्रिया तयार आहे!";
+    });
 
-    function loadSlot(event, slotId) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        document.getElementById(slotId).innerHTML = `<img src="${e.target.result}" alt="Card" />`;
-      };
-      reader.readAsDataURL(file);
-    }
+    document.getElementById("btnDownloadTool").addEventListener("click", async () => {
+      if (typeof window.chargeWallet !== "function") {
+        alert("वॉलेट सिस्टीम लोड होत आहे, कृपया दोन सेकंद थांबा.");
+        return;
+      }
+      const ok = await window.chargeWallet(selectedTool + " (Download)", 2);
+      if (!ok) return;
+      toolStatus.textContent = selectedTool + " डाउनलोडसाठी ₹2 कपात यशस्वी झाली.";
+    });
+  </script>
 
-    function filterTools() {
-      const q = document.getElementById("quickSearch").value.toLowerCase().trim();
-      const list = document.getElementById("toolsList");
-      const filtered = tools.filter(t => t.name.toLowerCase().includes(q) || t.info.toLowerCase().includes(q));
-      list.innerHTML = filtered.map(t => `
-        <div class="tool-card">
-          <div>
-            <span class="badge">शुल्क: ₹${t.cost}</span>
-            <h3 style="margin:8px 0 4px; font-size:15px;">${t.name}</h3>
-            <p style="margin:0; font-size:13px; color:#475569;">${t.info}</p>
-          </div>
-          <button class="btn" onclick="useTool('${t.name}', ${t.cost})">टूल वापरा</button>
-        </div>
-      `).join("");
-    }
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      onSnapshot,
+      collection,
+      query,
+      where,
+      getDocs,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-    function showTab(tabName, btn) {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      ["dashboard", "tools", "wallet"].forEach(t => {
-        const el = document.getElementById("tab-" + t);
-        if (el) el.style.display = (tabName === "dashboard" || t === tabName) ? "block" : "none";
+    const ADMIN_EMAIL = "raghupati789@gmail.com";
+    const TOOL_COST = 2;
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDaxBj4dHCMZgGMBGk5etInnImF9NLTM",
+      authDomain: "smart-digital-print.firebaseapp.com",
+      projectId: "smart-digital-print",
+      storageBucket: "smart-digital-print.firebasestorage.app",
+      messagingSenderId: "877544776255",
+      appId: "1:877544776255:web:c6001479a7a60aceb98e8a",
+      measurementId: "G-SG9H7TME3H"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let currentBalance = 0;
+    let unsubscribeWallet = null;
+
+    const authGuestView = document.getElementById("authGuestView");
+    const authUserView = document.getElementById("authUserView");
+    const authEmail = document.getElementById("authEmail");
+    const authPassword = document.getElementById("authPassword");
+    const authMsg = document.getElementById("authMsg");
+    const userEmailLabel = document.getElementById("userEmailLabel");
+    const userRoleLabel = document.getElementById("userRoleLabel");
+    const walletBalanceText = document.getElementById("walletBalanceText");
+    const adminPanel = document.getElementById("adminPanel");
+    const adminMsg = document.getElementById("adminMsg");
+
+    document.getElementById("btnLogin").addEventListener("click", async () => {
+      authMsg.textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+      } catch (err) {
+        authMsg.textContent = "लॉगिन अयशस्वी: " + err.message;
+      }
+    });
+
+    document.getElementById("btnSignup").addEventListener("click", async () => {
+      authMsg.textContent = "";
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+        const user = cred.user;
+        const emailLower = (user.email || "").toLowerCase();
+        await setDoc(doc(db, "retailers", user.uid), {
+          uid: user.uid,
+          email: emailLower,
+          balance: 0,
+          role: emailLower === ADMIN_EMAIL.toLowerCase() ? "admin" : "retailer",
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        authMsg.textContent = "खाते तयार झाले नाही: " + err.message;
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", async () => {
+      if (unsubscribeWallet) unsubscribeWallet();
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (unsubscribeWallet) {
+        unsubscribeWallet();
+        unsubscribeWallet = null;
+      }
+
+      if (!user) {
+        authGuestView.style.display = "block";
+        authUserView.style.display = "none";
+        currentBalance = 0;
+        return;
+      }
+
+      authGuestView.style.display = "none";
+      authUserView.style.display = "block";
+
+      const emailLower = (user.email || "").toLowerCase();
+      const isAdmin = emailLower === ADMIN_EMAIL.toLowerCase();
+
+      userEmailLabel.textContent = user.email;
+      userRoleLabel.textContent = isAdmin
+        ? "भूमिका: अ‍ॅडमिन | UID: " + user.uid
+        : "भूमिका: रिटेलर | UID: " + user.uid;
+      adminPanel.style.display = isAdmin ? "block" : "none";
+
+      const userDocRef = doc(db, "retailers", user.uid);
+      const snap = await getDoc(userDocRef);
+      if (!snap.exists()) {
+        await setDoc(userDocRef, {
+          uid: user.uid,
+          email: emailLower,
+          balance: 0,
+          role: isAdmin ? "admin" : "retailer",
+          createdAt: serverTimestamp()
+        });
+      }
+
+      unsubscribeWallet = onSnapshot(userDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          currentBalance = Number(docSnap.data().balance || 0);
+          walletBalanceText.textContent = currentBalance;
+        }
       });
-    }
+    });
 
-    filterTools();
-    showTab("dashboard", document.querySelector(".nav-btn"));
-    updateUI();
+    document.getElementById("btnUpdateBalance").addEventListener("click", async () => {
+      adminMsg.style.color = "#047857";
+      adminMsg.textContent = "";
+      const identifier = document.getElementById("targetRetailerUid").value.trim();
+      const newAmount = Number(document.getElementById("targetBalanceAmount").value);
+
+      if (!identifier || Number.isNaN(newAmount) || newAmount < 0) {
+        adminMsg.style.color = "#dc2626";
+        adminMsg.textContent = "कृपया वैध UID/ईमेल आणि रक्कम टाका.";
+        return;
+      }
+
+      try {
+        let targetRef = doc(db, "retailers", identifier);
+        let targetSnap = await getDoc(targetRef);
+
+        if (!targetSnap.exists()) {
+          const q = query(collection(db, "retailers"), where("email", "==", identifier.toLowerCase()));
+          const querySnap = await getDocs(q);
+          if (!querySnap.empty) {
+            targetRef = querySnap.docs[0].ref;
+            targetSnap = querySnap.docs[0];
+          }
+        }
+
+        if (!targetSnap.exists()) {
+          adminMsg.style.color = "#dc2626";
+          adminMsg.textContent = "हा रिटेलर सापडला नाही (रिटेलरने आधी साइन-अप केलेले असावे).";
+          return;
+        }
+
+        await updateDoc(targetRef, {
+          balance: newAmount,
+          updatedAt: serverTimestamp()
+        });
+        adminMsg.style.color = "#047857";
+        adminMsg.textContent = "बॅलन्स ₹" + newAmount + " वर अपडेट केले!";
+      } catch (err) {
+        adminMsg.style.color = "#dc2626";
+        adminMsg.textContent = "अपडेट करताना त्रुटी: " + err.message;
+      }
+    });
+
+    window.chargeWallet = async function (toolName = "Utility Tool", customCost = TOOL_COST) {
+      if (!currentUser) {
+        alert("कृपया आधी लॉगिन करा.");
+        return false;
+      }
+
+      const emailLower = (currentUser.email || "").toLowerCase();
+      if (emailLower === ADMIN_EMAIL.toLowerCase()) {
+        return true;
+      }
+
+      const userDocRef = doc(db, "retailers", currentUser.uid);
+      const snap = await getDoc(userDocRef);
+      const latestBalance = snap.exists() ? Number(snap.data().balance || 0) : 0;
+
+      if (latestBalance < customCost) {
+        alert("तुमच्या वॉलेटमध्ये पुरेसा बॅलन्स नाही (आवश्यक: ₹" + customCost + ", उपलब्ध: ₹" + latestBalance + "). कृपया अ‍ॅडमिनकडून रिचार्ज करून घ्या.");
+        return false;
+      }
+
+      const updatedBalance = latestBalance - customCost;
+      await updateDoc(userDocRef, {
+        balance: updatedBalance,
+        lastUsedAt: serverTimestamp()
+      });
+
+      await addDoc(collection(db, "transactions"), {
+        uid: currentUser.uid,
+        email: emailLower,
+        toolName: toolName,
+        amount: customCost,
+        balanceAfter: updatedBalance,
+        createdAt: serverTimestamp()
+      });
+
+      return true;
+    };
   </script>
 </body>
 </html>
