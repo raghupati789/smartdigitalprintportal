@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Digital Print — Complete Studio</title>
+  <title>Smart Digital Print — Pro Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -23,7 +24,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
     body { background: var(--bg-main); color: var(--text-dark); min-height: 100vh; padding: 16px; }
-    .container { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .container { max-width: 1340px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 
     .card-panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(17,24,39,0.04); }
     .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -58,9 +59,9 @@
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,0.62); display: none; place-items: center; z-index: 60; padding: 14px; }
     .modal-backdrop.open { display: grid; }
-    .modal-card { background: #fff; border-radius: 14px; width: 100%; max-width: 980px; padding: 18px; display: flex; flex-direction: column; gap: 14px; max-height: 94vh; overflow-y: auto; }
+    .modal-card { background: #fff; border-radius: 14px; width: 100%; max-width: 1020px; padding: 18px; display: flex; flex-direction: column; gap: 14px; max-height: 94vh; overflow-y: auto; }
 
-    .studio-layout { display: grid; grid-template-columns: 350px 1fr; gap: 16px; align-items: start; }
+    .studio-layout { display: grid; grid-template-columns: 365px 1fr; gap: 16px; align-items: start; }
     .controls-panel { background: #f9fafb; border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .sub-box { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 9px; display: flex; flex-direction: column; gap: 6px; }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
@@ -72,42 +73,31 @@
 
     .pvc-stack { display: flex; flex-direction: column; gap: 12px; align-items: center; }
     .pvc-frame { width: 324px; height: 204px; border: 1.5px solid #111827; border-radius: 10px; background: #fff; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
+    .pvc-crop-box { width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .pvc-layer { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform-origin: center center; }
-    .pvc-layer img, .pvc-layer embed { width: 100%; height: 100%; object-fit: contain; border: none; }
+    .pvc-layer img, .pvc-layer canvas { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     .pass-sheet { display: grid; grid-template-columns: repeat(4, 78px); gap: 8px; background: #fff; padding: 10px; border: 1px solid #d1d5db; }
     .pass-cell { width: 78px; height: 98px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #6b7280; background: #fff; }
     .pass-cell img { width: 100%; height: 100%; object-fit: cover; }
 
-    .promo-banner { width: 100%; max-width: 430px; background: linear-gradient(135deg, #0f172a, #3730a3); color: #fff; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 20px rgba(15,23,42,0.2); }
-    .promo-top { display: flex; gap: 12px; align-items: center; }
-    .promo-img-box { width: 92px; height: 92px; border-radius: 10px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
-    .promo-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .promo-card { width: 100%; max-width: 450px; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 20px rgba(15,23,42,0.16); }
+    .promo-theme-1 { background: linear-gradient(135deg, #0f172a, #3730a3); color: #fff; }
+    .promo-theme-2 { background: linear-gradient(135deg, #064e3b, #059669); color: #fff; }
+    .promo-theme-3 { background: linear-gradient(135deg, #7c2d12, #ea580c); color: #fff; }
 
-    .wedding-video-card {
-      width: 100%;
-      max-width: 420px;
-      min-height: 250px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #881337, #be123c, #f59e0b);
-      color: #fff;
-      padding: 22px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 24px rgba(136,19,55,0.28);
-      transition: transform 0.6s ease, opacity 0.6s ease;
-    }
-    .wedding-video-card.pulse-anim { animation: invitePulse 2.4s infinite ease-in-out; }
-    @keyframes invitePulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-    }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .cmp-box { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 6px; text-align: center; font-size: 11px; }
+    .cmp-box img { width: 100%; height: 74px; object-fit: cover; border-radius: 6px; margin-bottom: 4px; }
 
-    @media (max-width: 860px) { .studio-layout { grid-template-columns: 1fr; } }
+    .wedding-stage { width: 100%; max-width: 440px; min-height: 260px; border-radius: 16px; padding: 20px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.22); }
+    .wed-theme-1 { background: linear-gradient(135deg, #881337, #be123c, #f59e0b); animation: wedPulse 2.4s infinite ease-in-out; }
+    .wed-theme-2 { background: linear-gradient(135deg, #312e81, #6d28d9, #db2777); animation: wedFloat 3s infinite ease-in-out; }
+    .wed-theme-3 { background: linear-gradient(135deg, #14532d, #15803d, #ca8a04); animation: wedPulse 2.8s infinite ease-in-out; }
+    @keyframes wedPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+    @keyframes wedFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+
+    @media (max-width: 880px) { .studio-layout { grid-template-columns: 1fr; } }
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
@@ -120,8 +110,8 @@
   <div class="container">
     <header class="card-panel topbar">
       <div>
-        <div class="title">Smart Digital Print — All-in-One Studio</div>
-        <div class="sub">PVC Card (स्वतंत्र Front/Back Adjust), Pass Photo Clean/Border, PDF Merge/Remove/Size, OCR Text, दुकान Banner/Ads आणि Wedding Video Invite</div>
+        <div class="title">Smart Digital Print — Pro Studio</div>
+        <div class="sub">PDF वर-खाली कट & अ‍ॅडजस्ट, Pass Photo (1/2/3 पासून 4-24 कॉपीज + Clean/Border), PDF Size/Merge/Remove, OCR Text, दुकान Banner/Ads आणि Wedding Video</div>
       </div>
       <div class="chips">
         <input type="number" id="walletAddInput" class="form-input" style="width:105px;" value="500" min="1" />
@@ -134,9 +124,9 @@
     <section class="card-panel">
       <div class="filter-row" id="categoryTabs">
         <button class="tab-btn active" data-cat="ALL">सर्व सेवा</button>
-        <button class="tab-btn" data-cat="PVC">PVC Card</button>
-        <button class="tab-btn" data-cat="Photo">Pass Photo</button>
-        <button class="tab-btn" data-cat="PDF">PDF & Text (OCR)</button>
+        <button class="tab-btn" data-cat="PVC">PVC Card (PDF Crop)</button>
+        <button class="tab-btn" data-cat="Photo">Pass Photo (1-3 → 4-24)</button>
+        <button class="tab-btn" data-cat="PDF">PDF Size/Merge & Text</button>
         <button class="tab-btn" data-cat="Marketing">दुकान Banner & Wedding Video</button>
       </div>
       <div class="status-box" id="statusBox"></div>
@@ -170,18 +160,22 @@
   </div>
 
   <script>
-    const WALLET_KEY = "sdp_studio_v3_wallet";
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const WALLET_KEY = "sdp_studio_v4_wallet";
     let wallet = Number(localStorage.getItem(WALLET_KEY) ?? 500);
     let activeCat = "ALL";
     let currentShareText = "नितीन कृषी केंद्र बामणपल्ली — डिजिटल व प्रिंटिंग सेवा";
 
     const services = [
-      { id: 1, cat: "PVC", tool: "pvc", name: "All-in-One PVC ID Card", desc: "Front व Back साठी स्वतंत्र Zoom, X, Y व Brightness कंट्रोल; एक अ‍ॅडजस्ट केल्यावर दुसरे बिघडणार नाही.", fee: 20 },
-      { id: 2, cat: "Photo", tool: "passport", name: "Passport Photo (Clean & Border)", desc: "डाग/त्वचा क्लीन (Smooth), Contrast, Brightness आणि बॉर्डर लावून 4/8/12 कॉपीज तयार करा.", fee: 15 },
-      { id: 3, cat: "PDF", tool: "pdf-manager", name: "PDF Size, Merge & Remove", desc: "अनेक पाने एकत्र Merge करा, नको असलेले पान Remove करा आणि Size कमी-जास्त करा.", fee: 15 },
-      { id: 4, cat: "PDF", tool: "ocr", name: "PDF / JPG to Text Convert", desc: "JPG/PNG किंवा PDF फाइलमधून मजकूर (Text) वाचून कॉपी व एडिट करा.", fee: 10 },
-      { id: 5, cat: "Marketing", tool: "shop-banner", name: "दुकान नवीन वस्तू Banner & Ads", desc: "नवीन वस्तूचा फोटो, फायदे, किंमत/ऑफर व संपर्क टाकून प्रचार बॅनर/अ‍ॅड बनवा.", fee: 20 },
-      { id: 6, cat: "Marketing", tool: "wedding-video", name: "Wedding Video Invitation", desc: "लग्नाची पत्रिका / माहिती व फोटो टाकून चालणारा लहान Video Invitation तयार करा.", fee: 25 }
+      { id: 1, cat: "PVC", tool: "pvc", name: "PVC Card (PDF खाली-वर कट & Adjust)", desc: "PDF किंवा JPG वरचा/खालचा भाग कट (Top/Bottom Cut) करून Front व Back स्वतंत्र अ‍ॅडजस्ट करा.", fee: 20 },
+      { id: 2, cat: "Photo", tool: "passport", name: "Pass Photo (1, 2, 3 → 4, 8, 12, 24)", desc: "1, 2 किंवा 3 फोटो निवडून 4, 8, 12, 24 कॉपीज बनवा; डाग क्लीन, Contrast व Border लावा.", fee: 15 },
+      { id: 3, cat: "PDF", tool: "pdf-manager", name: "PDF Size (KB), Merge & Remove", desc: "4-6 किंवा जास्त PDFs जोडा (Merge), हवे ते पेज Remove करा आणि KB साइज कमी/जास्त करा.", fee: 15 },
+      { id: 4, cat: "PDF", tool: "ocr", name: "PDF / JPG to Text Convert", desc: "फोटो/इमेज किंवा PDF वरून मजकूर (Text) वाचून कॉपी करा.", fee: 10 },
+      { id: 5, cat: "Marketing", tool: "shop-banner", name: "दुकान नवीन वस्तू Banner & Ads (3 Designs)", desc: "वस्तूचा फोटो, आधीचा व वापरानंतरचा फोटो, फायदे व नुकसान लिहून 3 डिझाइनमध्ये बॅनर/अ‍ॅड बनवा.", fee: 20 },
+      { id: 6, cat: "Marketing", tool: "wedding-video", name: "Wedding Video Invitation (3 Designs)", desc: "3 डिझाइन थीम आणि वधू व वर यांचे फोटो टाकून लहान Video Invitation तयार करा.", fee: 25 }
     ];
 
     const walletBadge = document.getElementById("walletBadge");
@@ -216,245 +210,303 @@
       r.readAsDataURL(file);
     }
 
+    async function loadFileToImageUrl(file) {
+      if (!file) return "";
+      if (file.type === "application/pdf" && window.pdfjsLib) {
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const page = await pdf.getPage(1);
+        const vp = page.getViewport({ scale: 1.6 });
+        const canvas = document.createElement("canvas");
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+        return canvas.toDataURL("image/png");
+      }
+      return new Promise((resolve) => readDataUrl(file, resolve));
+    }
+
     function openTool(service) {
       document.getElementById("studioTitle").textContent = service.name;
       document.getElementById("studioSub").textContent = `${service.cat} • शुल्क: ₹${service.fee}`;
 
       if (service.tool === "pvc") {
-        let fSrc = "", fPdf = false, bSrc = "", bPdf = false;
+        let fUrl = "", bUrl = "";
         controlsPanel.innerHTML = `
           <div class="sub-box">
-            <strong>Front Controls (फक्त Front साठी)</strong>
+            <strong>Front (PDF / JPG) + खाली-वर कट</strong>
             <input type="file" id="fInput" accept="image/*,application/pdf" class="form-input" />
-            <div class="range-row"><span>Front Zoom</span><input type="range" id="fZoom" min="0.5" max="2.2" step="0.05" value="1" /></div>
-            <div class="range-row"><span>Front X</span><input type="range" id="fX" min="-90" max="90" step="1" value="0" /></div>
-            <div class="range-row"><span>Front Y</span><input type="range" id="fY" min="-70" max="70" step="1" value="0" /></div>
-            <div class="range-row"><span>Front Brightness</span><input type="range" id="fBr" min="70" max="150" step="2" value="105" /></div>
+            <div class="range-row"><span>Front वरून कट (Top Cut %)</span><input type="range" id="fTop" min="0" max="60" value="0" /></div>
+            <div class="range-row"><span>Front खालून कट (Bottom Cut %)</span><input type="range" id="fBot" min="0" max="60" value="0" /></div>
+            <div class="range-row"><span>Front Zoom / X / Y</span><input type="range" id="fZoom" min="0.5" max="2.2" step="0.05" value="1" /></div>
+            <div class="range-row"><span>Front Brightness</span><input type="range" id="fBr" min="70" max="150" value="105" /></div>
           </div>
           <div class="sub-box">
-            <strong>Back Controls (फक्त Back साठी)</strong>
+            <strong>Back (PDF / JPG) + खाली-वर कट</strong>
             <input type="file" id="bInput" accept="image/*,application/pdf" class="form-input" />
-            <div class="range-row"><span>Back Zoom</span><input type="range" id="bZoom" min="0.5" max="2.2" step="0.05" value="1" /></div>
-            <div class="range-row"><span>Back X</span><input type="range" id="bX" min="-90" max="90" step="1" value="0" /></div>
-            <div class="range-row"><span>Back Y</span><input type="range" id="bY" min="-70" max="70" step="1" value="0" /></div>
-            <div class="range-row"><span>Back Brightness</span><input type="range" id="bBr" min="70" max="150" step="2" value="105" /></div>
+            <div class="range-row"><span>Back वरून कट (Top Cut %)</span><input type="range" id="bTop" min="0" max="60" value="0" /></div>
+            <div class="range-row"><span>Back खालून कट (Bottom Cut %)</span><input type="range" id="bBot" min="0" max="60" value="0" /></div>
+            <div class="range-row"><span>Back Zoom / X / Y</span><input type="range" id="bZoom" min="0.5" max="2.2" step="0.05" value="1" /></div>
+            <div class="range-row"><span>Back Brightness</span><input type="range" id="bBr" min="70" max="150" value="105" /></div>
           </div>
         `;
         const renderPvc = () => {
-          const fT = `translate(${document.getElementById("fX").value}px, ${document.getElementById("fY").value}px) scale(${document.getElementById("fZoom").value})`;
-          const fF = `brightness(${document.getElementById("fBr").value}%) contrast(106%)`;
-          const bT = `translate(${document.getElementById("bX").value}px, ${document.getElementById("bY").value}px) scale(${document.getElementById("bZoom").value})`;
-          const bF = `brightness(${document.getElementById("bBr").value}%) contrast(106%)`;
+          const fTop = document.getElementById("fTop").value;
+          const fBot = document.getElementById("fBot").value;
+          const fZoom = document.getElementById("fZoom").value;
+          const fBr = document.getElementById("fBr").value;
 
-          const frontBox = !fSrc
-            ? `<span style="font-size:11px;color:#6b7280;">FRONT (PDF / JPG)</span>`
-            : fPdf
-              ? `<div class="pvc-layer" style="transform:${fT};filter:${fF};"><embed src="${fSrc}" type="application/pdf" width="100%" height="100%"/></div>`
-              : `<div class="pvc-layer" style="transform:${fT};filter:${fF};"><img src="${fSrc}" alt="Front"/></div>`;
+          const bTop = document.getElementById("bTop").value;
+          const bBot = document.getElementById("bBot").value;
+          const bZoom = document.getElementById("bZoom").value;
+          const bBr = document.getElementById("bBr").value;
 
-          const backBox = !bSrc
-            ? `<span style="font-size:11px;color:#6b7280;">BACK (PDF / JPG)</span>`
-            : bPdf
-              ? `<div class="pvc-layer" style="transform:${bT};filter:${bF};"><embed src="${bSrc}" type="application/pdf" width="100%" height="100%"/></div>`
-              : `<div class="pvc-layer" style="transform:${bT};filter:${bF};"><img src="${bSrc}" alt="Back"/></div>`;
+          const fBox = fUrl
+            ? `<div class="pvc-layer" style="transform:scale(${fZoom});filter:brightness(${fBr}%);clip-path:inset(${fTop}% 0% ${fBot}% 0%);"><img src="${fUrl}" alt="Front"/></div>`
+            : `<span style="font-size:11px;color:#6b7280;">FRONT (PDF / JPG)</span>`;
+
+          const bBox = bUrl
+            ? `<div class="pvc-layer" style="transform:scale(${bZoom});filter:brightness(${bBr}%);clip-path:inset(${bTop}% 0% ${bBot}% 0%);"><img src="${bUrl}" alt="Back"/></div>`
+            : `<span style="font-size:11px;color:#6b7280;">BACK (PDF / JPG)</span>`;
 
           previewArea.innerHTML = `
-            <div style="font-size:12px;font-weight:700;color:#1e1b4b;">PVC Card Layout (85.6×54mm) — स्वतंत्र Front & Back</div>
+            <div style="font-size:12px;font-weight:700;color:#1e1b4b;">PVC Card Size (85.6×54mm) — Top/Bottom Cut & Adjust</div>
             <div class="pvc-stack">
-              <div class="pvc-frame">${frontBox}</div>
-              <div class="pvc-frame">${backBox}</div>
+              <div class="pvc-frame">${fBox}</div>
+              <div class="pvc-frame">${bBox}</div>
             </div>
           `;
         };
         renderPvc();
         document.querySelectorAll("#controlsPanel input[type='range']").forEach((el) => el.addEventListener("input", renderPvc));
-        document.getElementById("fInput").addEventListener("change", (e) => {
-          const f = e.target.files[0]; if (!f) return;
-          fPdf = f.type === "application/pdf";
-          readDataUrl(f, (u) => { fSrc = u; renderPvc(); });
+        document.getElementById("fInput").addEventListener("change", async (e) => {
+          fUrl = await loadFileToImageUrl(e.target.files[0]);
+          renderPvc();
         });
-        document.getElementById("bInput").addEventListener("change", (e) => {
-          const f = e.target.files[0]; if (!f) return;
-          bPdf = f.type === "application/pdf";
-          readDataUrl(f, (u) => { bSrc = u; renderPvc(); });
+        document.getElementById("bInput").addEventListener("change", async (e) => {
+          bUrl = await loadFileToImageUrl(e.target.files[0]);
+          renderPvc();
         });
       } else if (service.tool === "passport") {
-        let pSrc = "";
+        let photos = [];
         controlsPanel.innerHTML = `
           <div class="form-group">
-            <label class="form-label">फोटो निवडा</label>
-            <input type="file" id="ppFile" accept="image/*" class="form-input" />
+            <label class="form-label">1, 2 किंवा 3 फोटो निवडा</label>
+            <input type="file" id="ppFiles" accept="image/*" multiple class="form-input" />
           </div>
           <div class="form-group">
-            <label class="form-label">कॉपीज संख्या</label>
-            <select id="ppCount" class="form-input">
+            <label class="form-label">एकूण कॉपीज (4, 8, 12, 24)</label>
+            <select id="ppCopies" class="form-input">
               <option value="4">4 Photos</option>
               <option value="8" selected>8 Photos</option>
               <option value="12">12 Photos</option>
+              <option value="24">24 Photos</option>
             </select>
           </div>
-          <div class="range-row"><span>डाग क्लीन / त्वचा मऊ (Smooth/Blur)</span><input type="range" id="ppClean" min="0" max="1.2" step="0.1" value="0.2" /></div>
-          <div class="range-row"><span>Contrast</span><input type="range" id="ppContrast" min="85" max="150" step="2" value="112" /></div>
-          <div class="range-row"><span>Brightness</span><input type="range" id="ppBright" min="80" max="145" step="2" value="108" /></div>
-          <div class="range-row"><span>Border जाडी (px)</span><input type="range" id="ppBorderW" min="0" max="5" step="1" value="1" /></div>
-          <div class="form-group">
-            <label class="form-label">Border रंग</label>
-            <select id="ppBorderCol" class="form-input">
-              <option value="#111827">काळा (Black)</option>
-              <option value="#dc2626">लाल (Red)</option>
-              <option value="#2563eb">निळा (Blue)</option>
-            </select>
-          </div>
+          <div class="range-row"><span>डाग क्लीन / त्वचा मऊ</span><input type="range" id="ppClean" min="0" max="1.2" step="0.1" value="0.2" /></div>
+          <div class="range-row"><span>Contrast</span><input type="range" id="ppContrast" min="85" max="150" value="112" /></div>
+          <div class="range-row"><span>Brightness</span><input type="range" id="ppBright" min="80" max="145" value="108" /></div>
+          <div class="range-row"><span>Border जाडी (px)</span><input type="range" id="ppBorder" min="0" max="5" value="1" /></div>
         `;
         const renderPass = () => {
-          const cnt = Number(document.getElementById("ppCount").value || 8);
+          const copies = Number(document.getElementById("ppCopies").value || 8);
           const cl = document.getElementById("ppClean").value;
           const ct = document.getElementById("ppContrast").value;
           const br = document.getElementById("ppBright").value;
-          const bw = document.getElementById("ppBorderW").value;
-          const bc = document.getElementById("ppBorderCol").value;
+          const bw = document.getElementById("ppBorder").value;
           const filterVal = `blur(${cl}px) contrast(${ct}%) brightness(${br}%)`;
-          const cells = Array.from({ length: cnt })
-            .map(() => `<div class="pass-cell" style="border:${bw}px solid ${bc};">${pSrc ? `<img src="${pSrc}" style="filter:${filterVal};" alt="Pass"/>` : "PHOTO"}</div>`)
+          const activeList = photos.slice(0, 3);
+          const cells = Array.from({ length: copies })
+            .map((_, idx) => {
+              const img = activeList.length ? activeList[idx % activeList.length] : "";
+              return `<div class="pass-cell" style="border:${bw}px solid #111827;">${img ? `<img src="${img}" style="filter:${filterVal};" alt="Pass"/>` : "PHOTO"}</div>`;
+            })
             .join("");
           previewArea.innerHTML = `<div class="pass-sheet">${cells}</div>`;
         };
         renderPass();
-        document.getElementById("ppFile").addEventListener("change", (e) => readDataUrl(e.target.files[0], (u) => { pSrc = u; renderPass(); }));
-        ["ppCount", "ppClean", "ppContrast", "ppBright", "ppBorderW", "ppBorderCol"].forEach((id) => document.getElementById(id).addEventListener("input", renderPass));
+        document.getElementById("ppFiles").addEventListener("change", (e) => {
+          photos = [];
+          Array.from(e.target.files || []).slice(0, 3).forEach((f) => {
+            readDataUrl(f, (u) => { photos.push(u); renderPass(); });
+          });
+        });
+        ["ppCopies", "ppClean", "ppContrast", "ppBright", "ppBorder"].forEach((id) => document.getElementById(id).addEventListener("input", renderPass));
       } else if (service.tool === "pdf-manager") {
-        let pages = [];
+        let items = [];
         controlsPanel.innerHTML = `
           <div class="form-group">
-            <label class="form-label">PDF किंवा अनेक इमेजेस निवडा (Merge साठी)</label>
-            <input type="file" id="pdfPagesInput" accept="image/*,application/pdf" multiple class="form-input" />
+            <label class="form-label">4, 5, 6 किंवा जास्त PDFs / इमेजेस निवडा (Merge)</label>
+            <input type="file" id="mergeFiles" accept="image/*,application/pdf" multiple class="form-input" />
           </div>
           <div class="range-row">
-            <span>Size कमी / जास्त (Scale %)</span>
-            <input type="range" id="pdfScale" min="40" max="130" step="5" value="100" />
+            <span>Size कमी / जास्त (KB Quality / Scale %)</span>
+            <input type="range" id="kbSizeSlider" min="30" max="100" step="5" value="80" />
           </div>
-          <div class="sub" id="pdfCountInfo">एकूण पाने: 0</div>
+          <div class="sub" id="mergeSummary">एकूण पाने: 0 • अंदाजे Size लेव्हल: 80%</div>
         `;
-        const renderPdfPages = () => {
-          const sc = Number(document.getElementById("pdfScale").value || 100) / 100;
-          document.getElementById("pdfCountInfo").textContent = `एकूण पाने: ${pages.length} • Size: ${Math.round(sc * 100)}%`;
-          if (!pages.length) {
-            previewArea.innerHTML = `<div class="sub">Merge, Remove किंवा Size कमी-जास्त करण्यासाठी पाने निवडा.</div>`;
+        const renderMerged = () => {
+          const q = Number(document.getElementById("kbSizeSlider").value || 80);
+          document.getElementById("mergeSummary").textContent = `एकूण पाने: ${items.length} • Size लेव्हल: ${q}%`;
+          if (!items.length) {
+            previewArea.innerHTML = `<div class="sub">अनेक PDFs जोडून पाने काढण्यासाठी किंवा Size बदलण्यासाठी फाइल्स निवडा.</div>`;
             return;
           }
-          previewArea.innerHTML = pages
-            .map((p, idx) => `
-              <div style="background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:10px;width:${Math.min(100, Math.round(sc * 85))}%;max-width:460px;text-align:center;">
+          previewArea.innerHTML = items
+            .map((it, idx) => `
+              <div style="background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:10px;width:${Math.max(45, q)}%;max-width:460px;text-align:center;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:700;">
-                  <span>Page ${idx + 1} (${p.name})</span>
-                  <button class="btn-danger no-print" onclick="window.removePdfPage(${idx})">Remove</button>
+                  <span>Page ${idx + 1} — ${it.name}</span>
+                  <button class="btn-danger no-print" onclick="window.delMergedPage(${idx})">Remove</button>
                 </div>
-                ${p.isPdf
-                  ? `<embed src="${p.url}" type="application/pdf" width="100%" height="210" />`
-                  : `<img src="${p.url}" style="max-width:100%;max-height:220px;" />`}
+                <img src="${it.imgUrl}" style="max-width:100%;max-height:220px;filter:contrast(${90 + Math.round(q/5)}%);" />
               </div>
             `)
             .join("");
         };
-        window.removePdfPage = (i) => { pages.splice(i, 1); renderPdfPages(); };
-        renderPdfPages();
-        document.getElementById("pdfPagesInput").addEventListener("change", (e) => {
-          Array.from(e.target.files || []).forEach((f) => {
-            readDataUrl(f, (url) => {
-              pages.push({ name: f.name, url, isPdf: f.type === "application/pdf" });
-              renderPdfPages();
-            });
-          });
+        window.delMergedPage = (idx) => { items.splice(idx, 1); renderMerged(); };
+        renderMerged();
+        document.getElementById("mergeFiles").addEventListener("change", async (e) => {
+          for (const f of Array.from(e.target.files || [])) {
+            const imgUrl = await loadFileToImageUrl(f);
+            if (imgUrl) items.push({ name: f.name, imgUrl });
+          }
+          renderMerged();
         });
-        document.getElementById("pdfScale").addEventListener("input", renderPdfPages);
+        document.getElementById("kbSizeSlider").addEventListener("input", renderMerged);
       } else if (service.tool === "ocr") {
+        let ocrUrl = "";
         controlsPanel.innerHTML = `
           <div class="form-group">
-            <label class="form-label">JPG / PNG / इमेज निवडा (Text काढण्यासाठी)</label>
-            <input type="file" id="ocrFile" accept="image/*" class="form-input" />
+            <label class="form-label">JPG / PNG किंवा PDF फाइल निवडा</label>
+            <input type="file" id="ocrInput" accept="image/*,application/pdf" class="form-input" />
           </div>
-          <button class="btn-primary" id="runOcrBtn">मजकूर वाचा (Extract Text)</button>
-          <div class="sub" id="ocrProgress">इमेज निवडून 'मजकूर वाचा' दाबा.</div>
+          <button class="btn-primary" id="ocrGoBtn">Text Convert करा</button>
+          <div class="sub" id="ocrStatus">फाइल निवडून 'Text Convert करा' दाबा.</div>
         `;
         previewArea.innerHTML = `
-          <div style="width:100%;max-width:500px;display:flex;flex-direction:column;gap:8px;">
-            <label class="form-label">काढलेला मजकूर (कॉपी किंवा एडिट करा):</label>
-            <textarea id="ocrResultArea" rows="10" class="form-input" placeholder="येथे मजकूर येईल..."></textarea>
+          <div style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:8px;">
+            <label class="form-label">Converted Text:</label>
+            <textarea id="ocrBox" rows="10" class="form-input" placeholder="मजकूर येथे दिसेल..."></textarea>
           </div>
         `;
-        let ocrImg = "";
-        document.getElementById("ocrFile").addEventListener("change", (e) => readDataUrl(e.target.files[0], (u) => { ocrImg = u; }));
-        document.getElementById("runOcrBtn").addEventListener("click", async () => {
-          if (!ocrImg) return showStatus("प्रथम इमेज निवडा.", true);
-          const prog = document.getElementById("ocrProgress");
-          const out = document.getElementById("ocrResultArea");
-          prog.textContent = "मजकूर वाचला जात आहे...";
+        document.getElementById("ocrInput").addEventListener("change", async (e) => {
+          ocrUrl = await loadFileToImageUrl(e.target.files[0]);
+        });
+        document.getElementById("ocrGoBtn").addEventListener("click", async () => {
+          if (!ocrUrl) return showStatus("प्रथम फाइल निवडा.", true);
+          document.getElementById("ocrStatus").textContent = "मजकूर काढला जात आहे...";
           try {
-            const res = await Tesseract.recognize(ocrImg, "eng+mar");
-            out.value = (res.data && res.data.text) ? res.data.text.trim() : "";
-            currentShareText = out.value || currentShareText;
-            prog.textContent = "मजकूर तयार झाला!";
+            const out = await Tesseract.recognize(ocrUrl, "eng+mar");
+            const txt = (out.data && out.data.text) ? out.data.text.trim() : "";
+            document.getElementById("ocrBox").value = txt;
+            currentShareText = txt || currentShareText;
+            document.getElementById("ocrStatus").textContent = "Text तयार झाला!";
           } catch {
-            prog.textContent = "मजकूर वाचताना अडचण आली; स्पष्ट इमेज वापरून पुन्हा प्रयत्न करा.";
+            document.getElementById("ocrStatus").textContent = "Text काढताना अडचण आली.";
           }
         });
       } else if (service.tool === "shop-banner") {
-        let itemPhoto = "";
+        let mainImg = "", beforeImg = "", afterImg = "";
         controlsPanel.innerHTML = `
-          <div class="form-group"><label class="form-label">नवीन वस्तूचे नाव</label><input type="text" id="itemName" class="form-input" value="नवीन बियाणे / खत / उत्पादन" /></div>
-          <div class="form-group"><label class="form-label">वस्तूचे फायदे (मुख्य मुद्दे)</label><input type="text" id="itemBenefits" class="form-input" value="उच्च उत्पादन, खात्रीशीर दर्जा व कमी खर्चात अधिक फायदा!" /></div>
-          <div class="form-group"><label class="form-label">वस्तूचा फोटो</label><input type="file" id="itemPhotoInput" accept="image/*" class="form-input" /></div>
-          <div class="form-group"><label class="form-label">दुकान व संपर्क</label><input type="text" id="itemShop" class="form-input" value="नितीन कृषी केंद्र बामणपल्ली • 9421096548, 9404451722" /></div>
+          <div class="form-group"><label class="form-label">बॅनर डिझाइन निवडा</label>
+            <select id="bDesign" class="form-input">
+              <option value="promo-theme-1">डिझाइन १ (Royal Blue)</option>
+              <option value="promo-theme-2">डिझाइन २ (Emerald Green)</option>
+              <option value="promo-theme-3">डिझाइन ३ (Warm Orange)</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">नवीन वस्तूचे नाव</label><input type="text" id="bProd" class="form-input" value="नवीन कृषी / डिजिटल उत्पादन" /></div>
+          <div class="form-group"><label class="form-label">वापरल्याचे फायदे</label><input type="text" id="bPros" class="form-input" value="चांगला रिझल्ट, वेळ व पैशांची बचत" /></div>
+          <div class="form-group"><label class="form-label">वापर न केल्यास / चुकीच्या वापराचे नुकसान</label><input type="text" id="bCons" class="form-input" value="उत्पादनात घट व कामाचा विलंब होऊ शकतो" /></div>
+          <div class="form-group"><label class="form-label">वस्तूचा फोटो</label><input type="file" id="bMainImg" accept="image/*" class="form-input" /></div>
+          <div class="form-group"><label class="form-label">वापरण्यापूर्वीचा फोटो</label><input type="file" id="bBeforeImg" accept="image/*" class="form-input" /></div>
+          <div class="form-group"><label class="form-label">वापरल्यानंतरचा फोटो</label><input type="file" id="bAfterImg" accept="image/*" class="form-input" /></div>
         `;
-        const renderBanner = () => {
-          const iName = document.getElementById("itemName").value;
-          const iBen = document.getElementById("itemBenefits").value;
-          const iShop = document.getElementById("itemShop").value;
-          currentShareText = `${iName} — ${iBen} (${iShop})`;
+        const renderPromo = () => {
+          const theme = document.getElementById("bDesign").value;
+          const prod = document.getElementById("bProd").value;
+          const pros = document.getElementById("bPros").value;
+          const cons = document.getElementById("bCons").value;
+          currentShareText = `${prod} | फायदे: ${pros} | नुकसान: ${cons} | नितीन कृषी केंद्र बामणपल्ली (9421096548, 9404451722)`;
           previewArea.innerHTML = `
-            <div class="promo-banner">
-              <div class="promo-top">
-                <div class="promo-img-box">${itemPhoto ? `<img src="${itemPhoto}" alt="Item"/>` : "वस्तू फोटो"}</div>
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  <span style="background:#facc15;color:#111827;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;align-self:flex-start;">नवीन वस्तू व फायदे</span>
-                  <div style="font-size:17px;font-weight:700;">${iName}</div>
-                  <div style="font-size:12.5px;color:#e0e7ff;">${iBen}</div>
+            <div class="promo-card ${theme}">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div style="width:76px;height:76px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">
+                  ${mainImg ? `<img src="${mainImg}" style="width:100%;height:100%;object-fit:cover;"/>` : "वस्तू फोटो"}
+                </div>
+                <div>
+                  <div style="font-size:16px;font-weight:700;">${prod}</div>
+                  <div style="font-size:11.5px;margin-top:3px;"><strong>फायदे:</strong> ${pros}</div>
+                  <div style="font-size:11.5px;margin-top:2px;color:#fde047;"><strong>नुकसान:</strong> ${cons}</div>
                 </div>
               </div>
-              <div style="font-size:12px;border-top:1px solid rgba(255,255,255,0.2);padding-top:8px;color:#fde047;font-weight:600;">${iShop}</div>
+              <div class="compare-grid">
+                <div class="cmp-box">${beforeImg ? `<img src="${beforeImg}"/>` : ""}<div>पूर्वीचा फोटो</div></div>
+                <div class="cmp-box">${afterImg ? `<img src="${afterImg}"/>` : ""}<div>वापरानंतरचा फोटो</div></div>
+                <div class="cmp-box" style="display:flex;flex-direction:column;justify-content:center;">
+                  <strong>नितीन कृषी केंद्र</strong>
+                  <span>9421096548</span>
+                  <span>9404451722</span>
+                </div>
+              </div>
             </div>
           `;
         };
-        renderBanner();
-        ["itemName", "itemBenefits", "itemShop"].forEach((id) => document.getElementById(id).addEventListener("input", renderBanner));
-        document.getElementById("itemPhotoInput").addEventListener("change", (e) => readDataUrl(e.target.files[0], (u) => { itemPhoto = u; renderBanner(); }));
+        renderPromo();
+        ["bDesign", "bProd", "bPros", "bCons"].forEach((id) => document.getElementById(id).addEventListener("input", renderPromo));
+        document.getElementById("bMainImg").addEventListener("change", (e) => readDataUrl(e.target.files[0], (u) => { mainImg = u; renderPromo(); }));
+        document.getElementById("bBeforeImg").addEventListener("change", (e) => readDataUrl(e.target.files[0], (u) => { beforeImg = u; renderPromo(); }));
+        document.getElementById("bAfterImg").addEventListener("change", (e) => readDataUrl(e.target.files[0], (u) => { afterImg = u; renderPromo(); }));
       } else {
-        let couplePhoto = "";
+        let brideImg = "", groomImg = "";
         controlsPanel.innerHTML = `
-          <div class="form-group"><label class="form-label">वधू-वर नावे</label><input type="text" id="wCouple" class="form-input" value="चि. वर 💕 चि. सौ. का. वधू" /></div>
-          <div class="form-group"><label class="form-label">लग्नाची तारीख व वेळ</label><input type="text" id="wDate" class="form-input" value="शुभ विवाह सोहळा • लवकरच" /></div>
-          <div class="form-group"><label class="form-label">स्थळ</label><input type="text" id="wVenue" class="form-input" value="मु बामणपल्ली ता भामरागड जि गडचिरोली" /></div>
-          <div class="form-group"><label class="form-label">फोटो (ऐच्छिक)</label><input type="file" id="wPhotoInput" accept="image/*" class="form-input" /></div>
+          <div class="form-group"><label class="form-label">व्हिडिओ डिझाइन निवडा</label>
+            <select id="wDesign" class="form-input">
+              <option value="wed-theme-1">डिझाइन १ (Royal Rose & Gold)</option>
+              <option value="wed-theme-2">डिझाइन २ (Royal Violet & Pink)</option>
+              <option value="wed-theme-3">डिझाइन ३ (Emerald & Gold)</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">वरचे नाव</label><input type="text" id="groomName" class="form-input" value="चि. वर" /></div>
+          <div class="form-group"><label class="form-label">वधूचे नाव</label><input type="text" id="brideName" class="form-input" value="चि. सौ. का. वधू" /></div>
+          <div class="form-group"><label class="form-label">तारीख व स्थळ</label><input type="text" id="wedPlace" class="form-input" value="शुभ विवाह • मु बामणपल्ली ता भामरागड जि गडचिरोली" /></div>
+          <div class="form-group"><label class="form-label">वधूचा फोटो</label><input type="file" id="bridePhotoInput" accept="image/*" class="form-input" /></div>
+          <div class="form-group"><label class="form-label">वराचा फोटो</label><input type="file" id="groomPhotoInput" accept="image/*" class="form-input" /></div>
         `;
-        const renderWedding = () => {
-          const c = document.getElementById("wCouple").value;
-          const d = document.getElementById("wDate").value;
-          const v = document.getElementById("wVenue").value;
-          currentShareText = `💍 शुभ विवाह निमंत्रण: ${c} | ${d} | स्थळ: ${v}`;
+        const renderWed = () => {
+          const th = document.getElementById("wDesign").value;
+          const g = document.getElementById("groomName").value;
+          const b = document.getElementById("brideName").value;
+          const pl = document.getElementById("wedPlace").value;
+          currentShareText = `💍 शुभ विवाह निमंत्रण: ${g} ❤️ ${b} | ${pl}`;
           previewArea.innerHTML = `
-            <div class="wedding-video-card pulse-anim">
-              <div style="font-size:12px;letter-spacing:1px;background:rgba(0,0,0,0.22);padding:3px 10px;border-radius:999px;">🎬 SHORT VIDEO INVITATION</div>
-              ${couplePhoto ? `<img src="${couplePhoto}" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #fde047;" alt="Couple"/>` : ""}
-              <div style="font-size:20px;font-weight:700;">${c}</div>
-              <div style="font-size:13.5px;color:#fef08a;font-weight:600;">${d}</div>
-              <div style="font-size:12.5px;">📍 ${v}</div>
-              <div style="font-size:11px;opacity:0.9;">स्क्रिन रेकॉर्डर वापरून हा अ‍ॅनिमेटेड Video Invitation थेट WhatsApp / Instagram वर पाठवा.</div>
+            <div class="wedding-stage ${th}">
+              <div style="font-size:11.5px;background:rgba(0,0,0,0.22);padding:3px 10px;border-radius:999px;">🎬 WEDDING VIDEO INVITATION</div>
+              <div style="display:flex;gap:14px;align-items:center;justify-content:center;margin-top:4px;">
+                <div style="text-align:center;">
+                  <div style="width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid #fde047;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:10px;">
+                    ${g ? `<img src="${groomImg || ""}" style="${groomImg ? "width:100%;height:100%;object-fit:cover;" : "display:none;"}"/><span style="${groomImg ? "display:none;" : ""}">वर फोटो</span>` : ""}
+                  </div>
+                  <div style="font-size:12px;font-weight:700;margin-top:4px;">${g}</div>
+                </div>
+                <div style="font-size:20px;">💞</div>
+                <div style="text-align:center;">
+                  <div style="width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid #fde047;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:10px;">
+                    ${b ? `<img src="${brideImg || ""}" style="${brideImg ? "width:100%;height:100%;object-fit:cover;" : "display:none;"}"/><span style="${brideImg ? "display:none;" : ""}">वधू फोटो</span>` : ""}
+                  </div>
+                  <div style="font-size:12px;font-weight:700;margin-top:4px;">${b}</div>
+                </div>
+              </div>
+              <div style="font-size:12.5px;color:#fef08a;font-weight:600;margin-top:4px;">${pl}</div>
+              <div style="font-size:11px;opacity:0.9;">स्क्रीन रेकॉर्डरने हा Video Invitation रेकॉर्ड करून WhatsApp/Instagram वर शेअर करा.</div>
             </div>
           `;
         };
-        renderWedding();
-        ["wCouple", "wDate", "wVenue"].forEach((id) => document.getElementById(id).addEventListener("input", renderWedding));
-        document.getElementById("wPhotoInput").addEventListener("change", (e) => readDataUrl(e.target.files[0], (u) => { couplePhoto = u; renderWedding(); }));
+        renderWed();
+        ["wDesign", "groomName", "brideName", "wedPlace"].forEach((id) => document.getElementById(id).addEventListener("input", renderWed));
+        document.getElementById("bridePhotoInput").addEventListener("change", (e) => readDataUrl(e.target.files[0], (u) => { brideImg = u; renderWed(); }));
+        document.getElementById("groomPhotoInput").addEventListener("change", (e) => readDataUrl(e.target.files[0], (u) => { groomImg = u; renderWed(); }));
       }
 
       studioModal.classList.add("open");
