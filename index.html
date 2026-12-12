@@ -343,6 +343,17 @@
       align-self: flex-start;
     }
 
+    .wallet-list {
+      font-size: 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -434,7 +445,7 @@
 
           <div class="form-group">
             <label class="form-label" for="authEmail">ईमेल आयडी</label>
-            <input type="email" id="authEmail" class="form-input" placeholder="raghupati789@gmail.com" />
+            <input type="email" id="authEmail" class="form-input" placeholder="raghupati789@gmail.com" value="raghupati789@gmail.com" />
           </div>
 
           <div class="form-group">
@@ -454,13 +465,14 @@
             <span class="badge-admin">ADMIN WALLET MANAGER</span>
             <div class="form-group">
               <label class="form-label" for="targetUserEmail">वापरकर्त्याचा ईमेल</label>
-              <input type="email" id="targetUserEmail" class="form-input" placeholder="retailer@example.com" />
+              <input type="email" id="targetUserEmail" class="form-input" placeholder="raghupati789@gmail.com" />
             </div>
             <div class="form-group">
               <label class="form-label" for="walletAmount">रक्कम (₹)</label>
-              <input type="number" id="walletAmount" class="form-input" placeholder="100" min="1" />
+              <input type="number" id="walletAmount" class="form-input" placeholder="500" min="1" />
             </div>
             <button class="btn-success" id="creditWalletBtn">वॉलेटमध्ये रक्कम जमा करा</button>
+            <div class="wallet-list" id="walletSummaryList"></div>
           </div>
         </aside>
       </div>
@@ -480,39 +492,10 @@
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      increment
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDaxBj4dHCMZgGMBGk5etInnImF9NLTM",
-      authDomain: "smart-digital-print.firebaseapp.com",
-      projectId: "smart-digital-print",
-      storageBucket: "smart-digital-print.firebasestorage.app",
-      messagingSenderId: "877544776255",
-      appId: "1:877544776255:web:e8da258e7c4175a2b98e8a",
-      measurementId: "G-EJN0FKD8FX"
-    };
-
+  <script>
     const ADMIN_EMAIL = "raghupati789@gmail.com";
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    const STORAGE_KEY_SESSION = "sdp_active_user_v1";
+    const STORAGE_KEY_WALLETS = "sdp_wallets_v1";
 
     const services = [
       { id: 1, cat: "Aadhaar", name: "Aadhaar PVC Instant", desc: "PVC कार्ड प्रिंट व लेआउट तयार करा.", fee: 20 },
@@ -526,7 +509,7 @@
     ];
 
     let activeCategory = "ALL";
-    let currentUser = null;
+    let currentUserEmail = localStorage.getItem(STORAGE_KEY_SESSION) || "";
 
     const servicesGrid = document.getElementById("servicesGrid");
     const searchInput = document.getElementById("serviceSearchInput");
@@ -534,6 +517,32 @@
     const adminPanel = document.getElementById("adminPanel");
     const walletBadge = document.getElementById("walletBadge");
     const userChip = document.getElementById("userChip");
+    const walletSummaryList = document.getElementById("walletSummaryList");
+
+    function getWallets() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_WALLETS) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveWallets(wallets) {
+      localStorage.setItem(STORAGE_KEY_WALLETS, JSON.stringify(wallets));
+    }
+
+    function getBalance(email) {
+      if (!email) return 0;
+      const wallets = getWallets();
+      return Number(wallets[email.toLowerCase()] || 0);
+    }
+
+    function setBalance(email, newAmount) {
+      if (!email) return;
+      const wallets = getWallets();
+      wallets[email.toLowerCase()] = Math.max(0, Number(newAmount) || 0);
+      saveWallets(wallets);
+    }
 
     function showStatus(message, isError = false) {
       authStatus.textContent = message;
@@ -547,6 +556,105 @@
     }
     setInterval(updateClock, 1000);
     updateClock();
+
+    function renderWalletSummary() {
+      const wallets = getWallets();
+      const entries = Object.entries(wallets);
+      if (!entries.length) {
+        walletSummaryList.textContent = "अजून कोणत्याही खात्यात रक्कम जमा केलेली नाही.";
+        return;
+      }
+      walletSummaryList.innerHTML = entries
+        .map(([em, bal]) => `<div>• <strong>${em}</strong>: ₹${bal}</div>`)
+        .join("");
+    }
+
+    function syncSessionUI() {
+      if (currentUserEmail) {
+        const cleanEmail = currentUserEmail.toLowerCase();
+        userChip.textContent = cleanEmail.split("@")[0];
+        walletBadge.textContent = `💰 वॉलेट: ₹${getBalance(cleanEmail)}`;
+        document.getElementById("logoutBtn").style.display = "block";
+        const isAdmin = cleanEmail === ADMIN_EMAIL.toLowerCase();
+        adminPanel.classList.toggle("visible", isAdmin);
+        if (isAdmin) {
+          renderWalletSummary();
+        }
+      } else {
+        userChip.textContent = "लॉगिन नाही";
+        walletBadge.textContent = "💰 वॉलेट: ₹0";
+        document.getElementById("logoutBtn").style.display = "none";
+        adminPanel.classList.remove("visible");
+      }
+    }
+
+    function handleAuthAction(modeLabel) {
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPassword").value;
+
+      if (!email || !email.includes("@")) {
+        showStatus("कृपया वैध ईमेल आयडी टाका.", true);
+        return;
+      }
+      if (!pass || pass.length < 6) {
+        showStatus("कृपया किमान ६ अक्षरांचा पासवर्ड टाका.", true);
+        return;
+      }
+
+      if (getWallets()[email] === undefined) {
+        setBalance(email, 0);
+      }
+
+      currentUserEmail = email;
+      localStorage.setItem(STORAGE_KEY_SESSION, currentUserEmail);
+      syncSessionUI();
+      showStatus(`${modeLabel} यशस्वी झाले (${currentUserEmail}).`);
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => handleAuthAction("लॉगिन"));
+    document.getElementById("signupBtn").addEventListener("click", () => handleAuthAction("नवीन खाते तयार करणे"));
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentUserEmail = "";
+      localStorage.removeItem(STORAGE_KEY_SESSION);
+      syncSessionUI();
+      showStatus("लॉगआउट झाले.");
+    });
+
+    document.getElementById("creditWalletBtn").addEventListener("click", () => {
+      if (!currentUserEmail || currentUserEmail.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+        showStatus("फक्त अ‍ॅडमिन वॉलेट जमा करू शकतो.", true);
+        return;
+      }
+      const targetEmail = (document.getElementById("targetUserEmail").value.trim() || currentUserEmail).toLowerCase();
+      const amount = Number(document.getElementById("walletAmount").value);
+
+      if (!targetEmail || !targetEmail.includes("@") || !amount || amount <= 0) {
+        showStatus("कृपया वैध ईमेल आणि ₹ मध्ये रक्कम टाका.", true);
+        return;
+      }
+
+      const updatedBal = getBalance(targetEmail) + amount;
+      setBalance(targetEmail, updatedBal);
+      syncSessionUI();
+      showStatus(`${targetEmail} यांच्या वॉलेटमध्ये ₹${amount} जमा केले (नवीन बॅलन्स: ₹${updatedBal}).`);
+    });
+
+    window.useService = function (serviceName, fee) {
+      if (!currentUserEmail) {
+        showStatus("सेवा वापरण्यासाठी प्रथम लॉगिन करा.", true);
+        return;
+      }
+      const bal = getBalance(currentUserEmail);
+      if (bal < fee) {
+        showStatus(`अपुरे बॅलन्स (सध्या ₹${bal}). '${serviceName}' साठी ₹${fee} आवश्यक आहेत.`, true);
+        return;
+      }
+      const remaining = bal - fee;
+      setBalance(currentUserEmail, remaining);
+      syncSessionUI();
+      showStatus(`'${serviceName}' सेवा सुरू झाली (₹${fee} वजा केले, शिल्लक: ₹${remaining}).`);
+    };
 
     function renderServices() {
       const q = searchInput.value.trim().toLowerCase();
@@ -583,26 +691,6 @@
         )
         .join("");
     }
-
-    window.useService = async function (serviceName, fee) {
-      if (!currentUser) {
-        showStatus("सेवा वापरण्यासाठी प्रथम लॉगिन करा.", true);
-        return;
-      }
-      const userRef = doc(db, "wallets", currentUser.uid);
-      const snap = await getDoc(userRef);
-      const balance = snap.exists() ? snap.data().balance || 0 : 0;
-
-      if (balance < fee) {
-        showStatus(`अपुरे बॅलन्स (सध्या ₹${balance}). '${serviceName}' साठी ₹${fee} आवश्यक आहेत.`, true);
-        return;
-      }
-
-      await updateDoc(userRef, { balance: increment(-fee) });
-      const updated = await getDoc(userRef);
-      walletBadge.textContent = `💰 वॉलेट: ₹${updated.data().balance || 0}`;
-      showStatus(`'${serviceName}' सेवा सुरू झाली (₹${fee} वजा केले).`);
-    };
 
     function setCategory(cat) {
       activeCategory = cat;
@@ -647,83 +735,8 @@
       notepadModal.classList.remove("open");
     });
 
-    document.getElementById("loginBtn").addEventListener("click", async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPassword").value;
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        showStatus("यशस्वी लॉगिन झाले!");
-      } catch (err) {
-        showStatus("लॉगिन अयशस्वी: " + err.message, true);
-      }
-    });
-
-    document.getElementById("signupBtn").addEventListener("click", async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPassword").value;
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        await setDoc(doc(db, "wallets", cred.user.uid), { email: cred.user.email, balance: 0 });
-        showStatus("नवीन खाते यशस्वीरीत्या तयार झाले!");
-      } catch (err) {
-        showStatus("खाते तयार झाले नाही: " + err.message, true);
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await signOut(auth);
-      showStatus("लॉगआउट झाले.");
-    });
-
-    document.getElementById("creditWalletBtn").addEventListener("click", async () => {
-      if (!currentUser || currentUser.email !== ADMIN_EMAIL) {
-        showStatus("फक्त अ‍ॅडमिन वॉलेट जमा करू शकतो.", true);
-        return;
-      }
-      const targetEmail = document.getElementById("targetUserEmail").value.trim();
-      const amount = Number(document.getElementById("walletAmount").value);
-      if (!targetEmail || !amount || amount <= 0) {
-        showStatus("कृपया वैध ईमेल आणि रक्कम टाका.", true);
-        return;
-      }
-      const docId = encodeURIComponent(targetEmail.toLowerCase());
-      const ref = doc(db, "admin_credits", docId);
-      await setDoc(ref, { email: targetEmail.toLowerCase(), totalAdded: increment(amount) }, { merge: true });
-
-      if (targetEmail.toLowerCase() === currentUser.email.toLowerCase()) {
-        const myRef = doc(db, "wallets", currentUser.uid);
-        await setDoc(myRef, { email: currentUser.email, balance: increment(amount) }, { merge: true });
-        const snap = await getDoc(myRef);
-        walletBadge.textContent = `💰 वॉलेट: ₹${snap.data().balance || 0}`;
-      }
-      showStatus(`${targetEmail} यांच्या वॉलेटमध्ये ₹${amount} जमा केले.`);
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      if (user) {
-        userChip.textContent = user.email.split("@")[0];
-        document.getElementById("logoutBtn").style.display = "block";
-        const isAdmin = user.email && user.email.toLowerCase() === ADMIN_EMAIL;
-        adminPanel.classList.toggle("visible", isAdmin);
-
-        const walletRef = doc(db, "wallets", user.uid);
-        const snap = await getDoc(walletRef);
-        if (!snap.exists()) {
-          await setDoc(walletRef, { email: user.email, balance: 0 });
-          walletBadge.textContent = "💰 वॉलेट: ₹0";
-        } else {
-          walletBadge.textContent = `💰 वॉलेट: ₹${snap.data().balance || 0}`;
-        }
-      } else {
-        userChip.textContent = "लॉगिन नाही";
-        walletBadge.textContent = "💰 वॉलेट: ₹0";
-        document.getElementById("logoutBtn").style.display = "none";
-        adminPanel.classList.remove("visible");
-      }
-    });
-
     renderServices();
+    syncSessionUI();
   </script>
 </body>
 </html>
