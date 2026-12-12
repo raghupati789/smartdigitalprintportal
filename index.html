@@ -225,7 +225,7 @@
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 13.5px;
@@ -354,25 +354,138 @@
       gap: 4px;
     }
 
+    /* Studio Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.5);
+      background: rgba(17, 24, 39, 0.58);
       display: none;
       place-items: center;
       z-index: 60;
       padding: 16px;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open { display: grid; }
-    .modal-card { background: #fff; border-radius: 14px; width: 100%; max-width: 480px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 780px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .studio-preview {
+      border: 1.5px dashed #c7d2fe;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 250px;
+    }
+
+    .pvc-pair { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .pvc-card-box {
+      width: 324px;
+      height: 204px;
+      border: 1.5px solid #374151;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .pvc-card-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .passport-sheet {
+      display: grid;
+      grid-template-columns: repeat(4, 78px);
+      gap: 8px;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+    }
+
+    .passport-slot {
+      width: 78px;
+      height: 98px;
+      border: 1px solid #9ca3af;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .passport-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+    .banner-preview {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(135deg, #1e1b4b, #4338ca);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(30, 27, 75, 0.2);
+    }
+
+    .banner-highlight {
+      background: #facc15;
+      color: #111827;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      align-self: center;
+    }
+
     textarea.notepad-area { width: 100%; min-height: 170px; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; font-size: 13px; resize: vertical; }
 
-    @media (max-width: 960px) { .workspace-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .studio-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 768px) {
       .menu-toggle { display: inline-block; }
       .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 14px;
+      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
@@ -392,11 +505,11 @@
       <button class="nav-btn" id="navAddWallet"><span class="nav-left">💳 Add Wallet</span><span class="pill-instant">Instant</span></button>
 
       <div class="nav-section-title">SERVICES</div>
-      <button class="nav-btn" data-category="Aadhaar"><span class="nav-left">🆔 Aadhaar Services</span></button>
-      <button class="nav-btn" data-category="PAN"><span class="nav-left">💳 Pan Card Services</span></button>
-      <button class="nav-btn" data-category="Vehicle"><span class="nav-left">🚗 Vehicle / RC Services</span></button>
+      <button class="nav-btn" data-category="PVC"><span class="nav-left">🪪 PVC Card Studio</span></button>
+      <button class="nav-btn" data-category="Photo"><span class="nav-left">📸 Pass Photo & PDF</span></button>
+      <button class="nav-btn" data-category="Banner"><span class="nav-left">📢 Banner & Ads</span></button>
       <button class="nav-btn" data-category="Voter"><span class="nav-left">🗳️ Voter Services</span></button>
-      <button class="nav-btn" data-category="Ration"><span class="nav-left">🌾 Ration Services</span></button>
+      <button class="nav-btn" data-category="Vehicle"><span class="nav-left">🚗 Vehicle / RC</span></button>
       <button class="nav-btn" data-category="Farmer"><span class="nav-left">🌱 Farmer Services</span></button>
     </div>
   </aside>
@@ -417,23 +530,23 @@
 
     <main class="content">
       <section class="search-card">
-        <div class="search-title">Find Your Service — Instant Search</div>
-        <div class="search-sub">PAN, Aadhaar, Voter, RC, DL, Farmer, Ration आणि सर्व Dashboard Services झटपट शोधा</div>
+        <div class="search-title">Find Your Service — Smart Print & Card Studio</div>
+        <div class="search-sub">PVC Card Size (Aadhaar, PAN, Voter, RC, Farmer), Pass Photo Maker, PDF Maker आणि दुकान Banner / Ads झटपट तयार करा</div>
 
         <div class="search-bar-row">
-          <input type="text" id="serviceSearchInput" class="search-input" placeholder="सेवेचे नाव शोधा (उदा. Aadhaar PVC, Voter Mobile Link, PAN)..." />
+          <input type="text" id="serviceSearchInput" class="search-input" placeholder="सेवा शोधा (उदा. PVC Card, Pass Photo, PDF Maker, Banner, Voter, RC, Farmer)..." />
           <button class="btn-primary" id="clearSearchBtn">सर्व पहा</button>
         </div>
 
         <div class="quick-tags" id="quickTags">
           <span>Popular:</span>
           <button class="tag-btn active" data-tag="ALL">All</button>
-          <button class="tag-btn" data-tag="PAN">PAN</button>
-          <button class="tag-btn" data-tag="Aadhaar">Aadhaar</button>
+          <button class="tag-btn" data-tag="PVC">PVC Cards</button>
+          <button class="tag-btn" data-tag="Photo">Photo & PDF</button>
+          <button class="tag-btn" data-tag="Banner">Banner & Ads</button>
           <button class="tag-btn" data-tag="Voter">Voter</button>
           <button class="tag-btn" data-tag="Vehicle">RC / DL</button>
           <button class="tag-btn" data-tag="Farmer">Farmer</button>
-          <button class="tag-btn" data-tag="Ration">Ration</button>
         </div>
       </section>
 
@@ -479,8 +592,32 @@
     </main>
   </div>
 
-  <div class="modal-backdrop" id="notepadModal">
+  <!-- Service Studio Modal -->
+  <div class="modal-backdrop" id="studioModal">
     <div class="modal-card">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <div>
+          <strong id="studioTitle">Service Studio</strong>
+          <div style="font-size:12px; color:var(--text-muted);" id="studioSubtitle"></div>
+        </div>
+        <button class="btn-secondary" id="closeStudioBtn">बंद करा</button>
+      </div>
+
+      <div class="studio-grid no-print" id="studioControls"></div>
+
+      <div id="printArea" class="studio-preview">
+        <div id="studioPreviewContent" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:10px;"></div>
+      </div>
+
+      <div class="no-print" style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+        <button class="btn-primary" id="printStudioBtn">🖨️ प्रिंट / PDF सेव्ह करा (Ctrl+P)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notepad Modal -->
+  <div class="modal-backdrop" id="notepadModal">
+    <div class="modal-card" style="max-width:480px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <strong>📝 Temporary Notepad</strong>
         <button class="btn-secondary" id="closeNotepadBtn">बंद करा</button>
@@ -498,18 +635,21 @@
     const STORAGE_KEY_WALLETS = "sdp_wallets_v1";
 
     const services = [
-      { id: 1, cat: "Aadhaar", name: "Aadhaar PVC Instant", desc: "PVC कार्ड प्रिंट व लेआउट तयार करा.", fee: 20 },
-      { id: 2, cat: "Aadhaar", name: "Aadhaar No to Aadhaar PDF Instant", desc: "आधार क्रमांकावरून PDF प्रिंटिंग लेआउट.", fee: 15 },
-      { id: 3, cat: "Voter", name: "Voter Mobile Link", desc: "मतदार ओळखपत्राशी मोबाइल लिंक माहिती व प्रिंट.", fee: 15 },
-      { id: 4, cat: "Voter", name: "Voter Mobile OTP Link", desc: "OTP द्वारे मतदार सेवा तपासा व प्रिंट करा.", fee: 15 },
-      { id: 5, cat: "PAN", name: "PAN Card Instant Print", desc: "ई-पॅन कार्ड प्रिंट व कार्ड साइज सेटअप.", fee: 20 },
-      { id: 6, cat: "Vehicle", name: "Vehicle RC & DL Studio", desc: "RC व Driving Licence कार्ड प्रिंटिंग टेम्प्लेट.", fee: 20 },
-      { id: 7, cat: "Ration", name: "Ration Card Digital Print", desc: "रेशन कार्ड प्रिंट व माहिती तपासणी.", fee: 15 },
-      { id: 8, cat: "Farmer", name: "Farmer ID & Agri Services", desc: "शेतकरी कार्ड व संबंधित सेवा प्रिंटिंग.", fee: 15 }
+      { id: 1, cat: "PVC", tool: "pvc", cardType: "Aadhaar PVC Card", name: "Aadhaar PVC Card Size", desc: "Front व Back इमेज टाकून अचूक PVC कार्ड साइज (85.6x54mm) प्रिंट लेआउट तयार करा.", fee: 20 },
+      { id: 2, cat: "PVC", tool: "pvc", cardType: "PAN PVC Card", name: "PAN Card PVC Size", desc: "ई-पॅनचे Front/Back लेआउट PVC कार्ड साइजमध्ये सेट करून प्रिंट काढा.", fee: 20 },
+      { id: 3, cat: "Voter", tool: "pvc", cardType: "Voter PVC Card", name: "Voter ID PVC Card Size", desc: "मतदार ओळखपत्र PVC कार्ड साइजमध्ये तयार करा व प्रिंट घ्या.", fee: 15 },
+      { id: 4, cat: "Vehicle", tool: "pvc", cardType: "Vehicle RC / DL PVC Card", name: "Vehicle RC & DL PVC Card", desc: "RC व Driving Licence कार्ड PVC साइज लेआउटमध्ये बसवा.", fee: 20 },
+      { id: 5, cat: "Farmer", tool: "pvc", cardType: "Farmer ID PVC Card", name: "Farmer Card PVC Size", desc: "शेतकरी ओळखपत्र / कार्ड PVC साइजमध्ये प्रिंटसाठी तयार करा.", fee: 15 },
+      { id: 6, cat: "Photo", tool: "passport", cardType: "Passport Photo Sheet", name: "Passport Photo Maker", desc: "ग्राहकाचा फोटो अपलोड करून A4 शीटवर पासपोर्ट साइज फोटो लेआउट बनवा.", fee: 15 },
+      { id: 7, cat: "Photo", tool: "pdf", cardType: "Multi-Image PDF / Print Sheet", name: "PDF Maker (Multi-Page/Photo)", desc: "एक किंवा अधिक कागदपत्रे/फोटो निवडून एकत्र प्रिंट / PDF साठी तयार करा.", fee: 10 },
+      { id: 8, cat: "Banner", tool: "banner", cardType: "दुकान प्रचार Banner & Ads", name: "दुकान प्रचार Banner & Ads Maker", desc: "दुकानाचे नाव, पत्ता, संपर्क क्रमांक व ऑफर टाकून प्रचार बॅनर / जाहिरात तयार करा.", fee: 25 }
     ];
 
     let activeCategory = "ALL";
     let currentUserEmail = localStorage.getItem(STORAGE_KEY_SESSION) || "";
+    let frontImgUrl = "";
+    let backImgUrl = "";
+    let multiImgUrls = [];
 
     const servicesGrid = document.getElementById("servicesGrid");
     const searchInput = document.getElementById("serviceSearchInput");
@@ -518,6 +658,9 @@
     const walletBadge = document.getElementById("walletBadge");
     const userChip = document.getElementById("userChip");
     const walletSummaryList = document.getElementById("walletSummaryList");
+    const studioModal = document.getElementById("studioModal");
+    const studioControls = document.getElementById("studioControls");
+    const studioPreviewContent = document.getElementById("studioPreviewContent");
 
     function getWallets() {
       try {
@@ -640,21 +783,171 @@
       showStatus(`${targetEmail} यांच्या वॉलेटमध्ये ₹${amount} जमा केले (नवीन बॅलन्स: ₹${updatedBal}).`);
     });
 
-    window.useService = function (serviceName, fee) {
+    function readFileAsDataUrl(file, cb) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => cb(e.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    function openServiceStudio(service) {
+      frontImgUrl = "";
+      backImgUrl = "";
+      multiImgUrls = [];
+
+      document.getElementById("studioTitle").textContent = service.name;
+      document.getElementById("studioSubtitle").textContent = `${service.cardType} • शुल्क: ₹${service.fee}`;
+
+      if (service.tool === "pvc") {
+        studioControls.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">Front इमेज निवडा</label>
+            <input type="file" id="pvcFrontInput" accept="image/*" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Back इमेज निवडा</label>
+            <input type="file" id="pvcBackInput" accept="image/*" class="form-input" />
+          </div>
+        `;
+        const renderPvcPreview = () => {
+          studioPreviewContent.innerHTML = `
+            <div style="font-size:12px; font-weight:700; color:#1e1b4b;">${service.cardType} — PVC Card Size (85.6mm × 54mm)</div>
+            <div class="pvc-pair">
+              <div class="pvc-card-box">${frontImgUrl ? `<img src="${frontImgUrl}" alt="Front" />` : "FRONT CARD PREVIEW"}</div>
+              <div class="pvc-card-box">${backImgUrl ? `<img src="${backImgUrl}" alt="Back" />` : "BACK CARD PREVIEW"}</div>
+            </div>
+          `;
+        };
+        renderPvcPreview();
+        document.getElementById("pvcFrontInput").addEventListener("change", (e) => {
+          readFileAsDataUrl(e.target.files[0], (url) => { frontImgUrl = url; renderPvcPreview(); });
+        });
+        document.getElementById("pvcBackInput").addEventListener("change", (e) => {
+          readFileAsDataUrl(e.target.files[0], (url) => { backImgUrl = url; renderPvcPreview(); });
+        });
+      } else if (service.tool === "passport") {
+        studioControls.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">ग्राहकाचा फोटो निवडा</label>
+            <input type="file" id="passPhotoInput" accept="image/*" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">फोटोची संख्या</label>
+            <select id="passCountSelect" class="form-input">
+              <option value="4">4 Photos</option>
+              <option value="8" selected>8 Photos</option>
+              <option value="12">12 Photos</option>
+            </select>
+          </div>
+        `;
+        const renderPassPreview = () => {
+          const count = Number(document.getElementById("passCountSelect").value || 8);
+          const slots = Array.from({ length: count })
+            .map(() => `<div class="passport-slot">${frontImgUrl ? `<img src="${frontImgUrl}" alt="Photo" />` : "PHOTO"}</div>`)
+            .join("");
+          studioPreviewContent.innerHTML = `
+            <div style="font-size:12px; font-weight:700; color:#1e1b4b;">Passport Size Photo Sheet (${count} Copies)</div>
+            <div class="passport-sheet">${slots}</div>
+          `;
+        };
+        renderPassPreview();
+        document.getElementById("passPhotoInput").addEventListener("change", (e) => {
+          readFileAsDataUrl(e.target.files[0], (url) => { frontImgUrl = url; renderPassPreview(); });
+        });
+        document.getElementById("passCountSelect").addEventListener("change", renderPassPreview);
+      } else if (service.tool === "pdf") {
+        studioControls.innerHTML = `
+          <div class="form-group" style="grid-column:1 / -1;">
+            <label class="form-label">एक किंवा अधिक इमेजेस / कागदपत्रे निवडा</label>
+            <input type="file" id="multiPdfInput" accept="image/*" multiple class="form-input" />
+          </div>
+        `;
+        const renderPdfPreview = () => {
+          if (!multiImgUrls.length) {
+            studioPreviewContent.innerHTML = `<div style="font-size:12.5px; color:#6b7280;">PDF / Print शीट तयार करण्यासाठी वरून इमेजेस निवडा.</div>`;
+            return;
+          }
+          studioPreviewContent.innerHTML = `
+            <div style="font-size:12px; font-weight:700; color:#1e1b4b;">PDF / Print Document (${multiImgUrls.length} Pages)</div>
+            ${multiImgUrls.map((u, idx) => `<div style="background:#fff; padding:8px; border:1px solid #d1d5db; border-radius:8px; width:100%; max-width:420px; text-align:center;"><div style="font-size:11px; margin-bottom:4px;">Page ${idx + 1}</div><img src="${u}" style="max-width:100%; max-height:220px;" /></div>`).join("")}
+          `;
+        };
+        renderPdfPreview();
+        document.getElementById("multiPdfInput").addEventListener("change", (e) => {
+          multiImgUrls = [];
+          const files = Array.from(e.target.files || []);
+          files.forEach((f) => {
+            readFileAsDataUrl(f, (url) => {
+              multiImgUrls.push(url);
+              renderPdfPreview();
+            });
+          });
+        });
+      } else {
+        studioControls.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">दुकानाचे नाव</label>
+            <input type="text" id="bannerShopName" class="form-input" value="नितीन कृषी केंद्र बामणपल्ली" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">मुख्य ऑफर / जाहिरात मथळा</label>
+            <input type="text" id="bannerOffer" class="form-input" value="सर्व डिजिटल व प्रिंटिंग सेवा एकाच छताखाली!" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">पत्ता</label>
+            <input type="text" id="bannerAddress" class="form-input" value="मु बामणपल्ली ता भामरागड जि गडचिरोली" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">संपर्क क्रमांक</label>
+            <input type="text" id="bannerPhone" class="form-input" value="9421096548, 9404451722" />
+          </div>
+        `;
+        const renderBannerPreview = () => {
+          const shop = document.getElementById("bannerShopName").value;
+          const offer = document.getElementById("bannerOffer").value;
+          const addr = document.getElementById("bannerAddress").value;
+          const phone = document.getElementById("bannerPhone").value;
+          studioPreviewContent.innerHTML = `
+            <div class="banner-preview">
+              <span class="banner-highlight">प्रचार बॅनर व जाहिरात</span>
+              <div style="font-size:20px; font-weight:700;">${shop}</div>
+              <div style="font-size:13.5px; color:#e0e7ff;">${offer}</div>
+              <div style="font-size:12px; margin-top:6px;">📍 ${addr}</div>
+              <div style="font-size:13px; font-weight:700; color:#fde047;">📞 संपर्क: ${phone}</div>
+            </div>
+          `;
+        };
+        renderBannerPreview();
+        ["bannerShopName", "bannerOffer", "bannerAddress", "bannerPhone"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", renderBannerPreview);
+        });
+      }
+
+      studioModal.classList.add("open");
+    }
+
+    window.useService = function (serviceId) {
+      const service = services.find((s) => s.id === serviceId);
+      if (!service) return;
+
       if (!currentUserEmail) {
         showStatus("सेवा वापरण्यासाठी प्रथम लॉगिन करा.", true);
         return;
       }
       const bal = getBalance(currentUserEmail);
-      if (bal < fee) {
-        showStatus(`अपुरे बॅलन्स (सध्या ₹${bal}). '${serviceName}' साठी ₹${fee} आवश्यक आहेत.`, true);
+      if (bal < service.fee) {
+        showStatus(`अपुरे बॅलन्स (सध्या ₹${bal}). '${service.name}' साठी ₹${service.fee} आवश्यक आहेत.`, true);
         return;
       }
-      const remaining = bal - fee;
+      const remaining = bal - service.fee;
       setBalance(currentUserEmail, remaining);
       syncSessionUI();
-      showStatus(`'${serviceName}' सेवा सुरू झाली (₹${fee} वजा केले, शिल्लक: ₹${remaining}).`);
+      showStatus(`'${service.name}' सुरू झाले (₹${service.fee} वजा केले, शिल्लक: ₹${remaining}).`);
+      openServiceStudio(service);
     };
+
+    document.getElementById("closeStudioBtn").addEventListener("click", () => studioModal.classList.remove("open"));
+    document.getElementById("printStudioBtn").addEventListener("click", () => window.print());
 
     function renderServices() {
       const q = searchInput.value.trim().toLowerCase();
@@ -684,7 +977,7 @@
             </div>
             <div class="service-footer">
               <span class="service-fee">शुल्क: ₹${s.fee}</span>
-              <button class="btn-primary" onclick="window.useService('${s.name}', ${s.fee})">उघडा</button>
+              <button class="btn-primary" onclick="window.useService(${s.id})">उघडा</button>
             </div>
           </article>
         `
