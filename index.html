@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Digital Print — Multi-Utility & Card Studio</title>
+  <title>Smart Digital Print — All-in-One Card & Print Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sidebar-bg: #24194d;
-      --sidebar-hover: #322469;
-      --sidebar-active: #43308a;
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --bg-main: #f3f4f8;
@@ -23,950 +20,459 @@
       --danger: #dc2626;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+    body { background: var(--bg-main); color: var(--text-dark); min-height: 100vh; padding: 16px; }
 
-    body {
-      background: var(--bg-main);
-      color: var(--text-dark);
-      min-height: 100vh;
-      display: flex;
-    }
+    .container { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 
-    .sidebar {
-      width: 245px;
-      background: linear-gradient(180deg, #271b54 0%, #1c123d 100%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      transition: transform 0.25s ease;
-      z-index: 40;
-    }
-
-    .sidebar-header {
-      padding: 18px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #6366f1, #a855f7);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .nav-group {
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav-section-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: rgba(255, 255, 255, 0.55);
-      padding: 10px 10px 4px;
-      font-weight: 600;
-    }
-
-    .nav-btn {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: rgba(255, 255, 255, 0.88);
-      padding: 10px 12px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      font-size: 13.5px;
-      text-align: left;
-    }
-
-    .nav-btn:hover { background: var(--sidebar-hover); }
-    .nav-btn.active { background: var(--sidebar-active); color: #fff; font-weight: 600; }
-
-    .nav-left { display: flex; align-items: center; gap: 10px; }
-
-    .pill-instant {
-      background: #10b981;
-      color: #fff;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-
-    .topbar {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-
-    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-    .menu-toggle {
-      display: none;
-      background: #f3f4f6;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .notepad-btn {
-      background: #eef2ff;
-      color: #3730a3;
-      border: 1px solid #c7d2fe;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .clock-chip {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #374151;
-    }
-
-    .wallet-chip {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .user-chip {
-      background: #24194d;
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    .content {
-      padding: 20px;
-      max-width: 1320px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .search-card {
+    .card-panel {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
+      padding: 16px 18px;
       box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
     }
 
-    .search-title { font-size: 20px; font-weight: 700; color: #1e1b4b; margin-bottom: 4px; }
-    .search-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
-    .search-bar-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .title { font-size: 20px; font-weight: 700; color: #1e1b4b; }
+    .sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
-    .search-input {
-      flex: 1;
-      padding: 12px 14px;
-      border: 1.5px solid #c7d2fe;
-      border-radius: 10px;
-      font-size: 14px;
-      outline: none;
-    }
+    .chips { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .wallet-chip { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; }
+    .admin-chip { background: #24194d; color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
 
-    .search-input:focus { border-color: var(--primary); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-secondary {
-      background: #f3f4f6;
-      color: var(--text-dark);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .quick-tags {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .tag-btn {
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .tab-btn {
       background: #f3f4f6;
       border: 1px solid var(--border);
       color: #374151;
-      padding: 4px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
+    .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .tag-btn.active, .tag-btn:hover { background: #4f46e5; color: #fff; border-color: #4f46e5; }
-
-    .workspace-grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
     .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-
     .service-card {
-      background: var(--card-bg);
+      background: #fff;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
     }
-
-    .service-cat {
-      font-size: 11px;
-      font-weight: 700;
-      color: #4f46e5;
-      background: #eef2ff;
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .service-name { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .service-cat { font-size: 11px; font-weight: 700; color: #4f46e5; background: #eef2ff; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 6px; }
+    .service-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .service-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
-    .service-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f3f4f6; padding-top: 10px; }
-    .service-fee { font-size: 13px; font-weight: 700; color: #065f46; }
+    .service-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f3f4f6; padding-top: 10px; }
+    .fee { font-size: 13px; font-weight: 700; color: #065f46; }
 
-    .side-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
-    }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-secondary { background: #f3f4f6; color: var(--text-dark); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
 
-    .side-title { font-size: 15px; font-weight: 700; color: #1e1b4b; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-label { font-size: 12px; font-weight: 600; color: #374151; }
-    .form-input { padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; outline: none; }
-    .form-input:focus { border-color: var(--primary); }
-    .auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    .status-box { font-size: 12px; padding: 9px 11px; border-radius: 8px; line-height: 1.4; display: none; }
+    .status-box { font-size: 12.5px; padding: 9px 12px; border-radius: 8px; margin-top: 10px; display: none; }
     .status-box.error { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
     .status-box.success { display: block; background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
 
-    .admin-box { border-top: 1px dashed #d1d5db; padding-top: 12px; display: none; flex-direction: column; gap: 10px; }
-    .admin-box.visible { display: flex; }
-
-    .badge-admin {
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      align-self: flex-start;
-    }
-
-    .wallet-list {
-      font-size: 12px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
     /* Studio Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.58);
-      display: none;
-      place-items: center;
-      z-index: 60;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.62); display: none; place-items: center; z-index: 60; padding: 14px; }
     .modal-backdrop.open { display: grid; }
-    .modal-card {
-      background: #fff;
-      border-radius: 14px;
-      width: 100%;
-      max-width: 780px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
+    .modal-card { background: #fff; border-radius: 14px; width: 100%; max-width: 920px; padding: 18px; display: flex; flex-direction: column; gap: 14px; max-height: 94vh; overflow-y: auto; }
 
-    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .studio-preview {
-      border: 1.5px dashed #c7d2fe;
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 250px;
-    }
+    .studio-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+    .controls-panel { background: #f9fafb; border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-label { font-size: 12px; font-weight: 600; color: #374151; }
+    .form-input { padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 12.5px; background: #fff; }
+    .range-row { display: flex; flex-direction: column; gap: 2px; font-size: 12px; font-weight: 600; }
 
-    .pvc-pair { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-    .pvc-card-box {
+    .preview-panel { border: 1.5px dashed #c7d2fe; background: #f8fafc; border-radius: 12px; padding: 14px; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+
+    .pvc-stack { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .pvc-frame {
       width: 324px;
       height: 204px;
-      border: 1.5px solid #374151;
+      border: 1.5px solid #111827;
       border-radius: 10px;
       background: #fff;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       position: relative;
-      font-size: 12px;
-      color: #6b7280;
-    }
-
-    .pvc-card-box img { width: 100%; height: 100%; object-fit: cover; }
-
-    .passport-sheet {
-      display: grid;
-      grid-template-columns: repeat(4, 78px);
-      gap: 8px;
-      background: #fff;
-      padding: 10px;
-      border: 1px solid #d1d5db;
-    }
-
-    .passport-slot {
-      width: 78px;
-      height: 98px;
-      border: 1px solid #9ca3af;
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
-      color: #6b7280;
     }
-
-    .passport-slot img { width: 100%; height: 100%; object-fit: cover; }
-
-    .banner-preview {
+    .pvc-media-wrap {
       width: 100%;
-      max-width: 380px;
-      background: linear-gradient(135deg, #1e1b4b, #4338ca);
-      color: #fff;
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
+      height: 100%;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 6px 18px rgba(30, 27, 75, 0.2);
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+    }
+    .pvc-media-wrap img, .pvc-media-wrap iframe, .pvc-media-wrap canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border: none;
     }
 
-    .banner-highlight {
-      background: #facc15;
-      color: #111827;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      align-self: center;
-    }
+    .pass-sheet { display: grid; grid-template-columns: repeat(4, 78px); gap: 8px; background: #fff; padding: 10px; border: 1px solid #d1d5db; }
+    .pass-cell { width: 78px; height: 98px; border: 1px solid #9ca3af; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #6b7280; background: #fff; }
+    .pass-cell img { width: 100%; height: 100%; object-fit: cover; }
 
-    textarea.notepad-area { width: 100%; min-height: 170px; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; font-size: 13px; resize: vertical; }
+    .joint-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 320px; background: #fff; padding: 10px; border: 1px solid #9ca3af; border-radius: 8px; }
+    .joint-slot { height: 130px; border: 1px solid #cbd5e1; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #6b7280; }
+    .joint-slot img { width: 100%; height: 100%; object-fit: cover; }
 
-    @media (max-width: 960px) {
-      .workspace-grid { grid-template-columns: 1fr; }
-      .studio-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 768px) {
-      .menu-toggle { display: inline-block; }
-      .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-    }
+    .banner-card { width: 100%; max-width: 400px; background: linear-gradient(135deg, #1e1b4b, #4338ca); color: #fff; border-radius: 12px; padding: 18px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+    .banner-pill { background: #facc15; color: #111827; font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 999px; align-self: center; }
 
+    @media (max-width: 820px) { .studio-layout { grid-template-columns: 1fr; } }
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
-      #printArea {
-        position: fixed;
-        inset: 0;
-        background: #fff;
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 14px;
-      }
+      #printArea { position: fixed; inset: 0; background: #fff; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
       .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
-
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div class="brand">
-        <div class="brand-badge">SDP</div>
-        <span>SMART DIGITAL</span>
+  <div class="container">
+    <header class="card-panel topbar">
+      <div>
+        <div class="title">Smart Digital Print — All-in-One Studio</div>
+        <div class="sub">PVC Card (PDF/JPG Front-Back Adjust), Passport Photo (Clean & Brightness) आणि इतर सर्व सेवा एकाच टॅबमध्ये</div>
       </div>
-    </div>
-
-    <div class="nav-group">
-      <button class="nav-btn active" data-category="ALL"><span class="nav-left">📊 Dashboard</span></button>
-      <button class="nav-btn" id="navUserMgmt"><span class="nav-left">👤 User Management</span></button>
-      <button class="nav-btn" id="navAddWallet"><span class="nav-left">💳 Add Wallet</span><span class="pill-instant">Instant</span></button>
-
-      <div class="nav-section-title">SERVICES</div>
-      <button class="nav-btn" data-category="PVC"><span class="nav-left">🪪 PVC Card Studio</span></button>
-      <button class="nav-btn" data-category="Photo"><span class="nav-left">📸 Pass Photo & PDF</span></button>
-      <button class="nav-btn" data-category="Banner"><span class="nav-left">📢 Banner & Ads</span></button>
-      <button class="nav-btn" data-category="Voter"><span class="nav-left">🗳️ Voter Services</span></button>
-      <button class="nav-btn" data-category="Vehicle"><span class="nav-left">🚗 Vehicle / RC</span></button>
-      <button class="nav-btn" data-category="Farmer"><span class="nav-left">🌱 Farmer Services</span></button>
-    </div>
-  </aside>
-
-  <div class="main-wrap">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="menu-toggle" id="menuToggle">☰</button>
-        <button class="notepad-btn" id="openNotepadBtn">📝 Temporary Notepad...</button>
-        <div class="clock-chip" id="liveClock">लोड होत आहे...</div>
-      </div>
-
-      <div class="topbar-right">
-        <div class="wallet-chip" id="walletBadge">💰 वॉलेट: ₹0</div>
-        <div class="user-chip" id="userChip">लॉगिन नाही</div>
+      <div class="chips">
+        <input type="number" id="walletAddInput" class="form-input" style="width:105px;" value="500" min="1" />
+        <button class="btn-success" id="walletAddBtn">+ वॉलेट</button>
+        <div class="wallet-chip" id="walletBadge">💰 वॉलेट: ₹500</div>
+        <div class="admin-chip">raghupati789</div>
       </div>
     </header>
 
-    <main class="content">
-      <section class="search-card">
-        <div class="search-title">Find Your Service — Smart Print & Card Studio</div>
-        <div class="search-sub">PVC Card Size (Aadhaar, PAN, Voter, RC, Farmer), Pass Photo Maker, PDF Maker आणि दुकान Banner / Ads झटपट तयार करा</div>
-
-        <div class="search-bar-row">
-          <input type="text" id="serviceSearchInput" class="search-input" placeholder="सेवा शोधा (उदा. PVC Card, Pass Photo, PDF Maker, Banner, Voter, RC, Farmer)..." />
-          <button class="btn-primary" id="clearSearchBtn">सर्व पहा</button>
-        </div>
-
-        <div class="quick-tags" id="quickTags">
-          <span>Popular:</span>
-          <button class="tag-btn active" data-tag="ALL">All</button>
-          <button class="tag-btn" data-tag="PVC">PVC Cards</button>
-          <button class="tag-btn" data-tag="Photo">Photo & PDF</button>
-          <button class="tag-btn" data-tag="Banner">Banner & Ads</button>
-          <button class="tag-btn" data-tag="Voter">Voter</button>
-          <button class="tag-btn" data-tag="Vehicle">RC / DL</button>
-          <button class="tag-btn" data-tag="Farmer">Farmer</button>
-        </div>
-      </section>
-
-      <div class="workspace-grid">
-        <section class="services-grid" id="servicesGrid"></section>
-
-        <aside class="side-card" id="authCard">
-          <div class="side-title">रिटेलर / अ‍ॅडमिन लॉगिन</div>
-
-          <div class="form-group">
-            <label class="form-label" for="authEmail">ईमेल आयडी</label>
-            <input type="email" id="authEmail" class="form-input" placeholder="raghupati789@gmail.com" value="raghupati789@gmail.com" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="authPassword">पासवर्ड (किमान ६ अक्षरे)</label>
-            <input type="password" id="authPassword" class="form-input" placeholder="••••••••" />
-          </div>
-
-          <div class="auth-actions">
-            <button class="btn-primary" id="loginBtn">लॉगिन</button>
-            <button class="btn-success" id="signupBtn">नवीन खाते</button>
-          </div>
-
-          <button class="btn-secondary" id="logoutBtn" style="display:none;">लॉगआउट</button>
-          <div class="status-box" id="authStatus"></div>
-
-          <div class="admin-box" id="adminPanel">
-            <span class="badge-admin">ADMIN WALLET MANAGER</span>
-            <div class="form-group">
-              <label class="form-label" for="targetUserEmail">वापरकर्त्याचा ईमेल</label>
-              <input type="email" id="targetUserEmail" class="form-input" placeholder="raghupati789@gmail.com" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="walletAmount">रक्कम (₹)</label>
-              <input type="number" id="walletAmount" class="form-input" placeholder="500" min="1" />
-            </div>
-            <button class="btn-success" id="creditWalletBtn">वॉलेटमध्ये रक्कम जमा करा</button>
-            <div class="wallet-list" id="walletSummaryList"></div>
-          </div>
-        </aside>
+    <section class="card-panel">
+      <div class="filter-row" id="categoryTabs">
+        <button class="tab-btn active" data-cat="ALL">सर्व सेवा</button>
+        <button class="tab-btn" data-cat="PVC">PVC Card (All)</button>
+        <button class="tab-btn" data-cat="Photo">Passport & Joint Photo</button>
+        <button class="tab-btn" data-cat="Utility">e-PAN / RC / Ayushman</button>
+        <button class="tab-btn" data-cat="Banner">दुकान Banner & Tools</button>
       </div>
-    </main>
+      <div class="status-box" id="statusBox"></div>
+    </section>
+
+    <section class="services-grid" id="servicesGrid"></section>
   </div>
 
-  <!-- Service Studio Modal -->
   <div class="modal-backdrop" id="studioModal">
     <div class="modal-card">
       <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px;">
         <div>
-          <strong id="studioTitle">Service Studio</strong>
-          <div style="font-size:12px; color:var(--text-muted);" id="studioSubtitle"></div>
+          <strong id="studioTitle">Studio</strong>
+          <div class="sub" id="studioSub"></div>
         </div>
         <button class="btn-secondary" id="closeStudioBtn">बंद करा</button>
       </div>
 
-      <div class="studio-grid no-print" id="studioControls"></div>
-
-      <div id="printArea" class="studio-preview">
-        <div id="studioPreviewContent" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:10px;"></div>
+      <div class="studio-layout">
+        <div class="controls-panel no-print" id="controlsPanel"></div>
+        <div id="printArea" class="preview-panel">
+          <div id="previewArea" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:12px;"></div>
+        </div>
       </div>
 
-      <div class="no-print" style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
-        <button class="btn-primary" id="printStudioBtn">🖨️ प्रिंट / PDF सेव्ह करा (Ctrl+P)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Notepad Modal -->
-  <div class="modal-backdrop" id="notepadModal">
-    <div class="modal-card" style="max-width:480px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>📝 Temporary Notepad</strong>
-        <button class="btn-secondary" id="closeNotepadBtn">बंद करा</button>
-      </div>
-      <textarea class="notepad-area" id="notepadArea" placeholder="तात्पुरत्या नोंदी येथे लिहा..."></textarea>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn-primary" id="saveNotepadBtn">नोंद सेव्ह करा</button>
+      <div class="no-print" style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn-primary" id="printNowBtn">🖨️ प्रिंट / PDF सेव्ह करा (Ctrl+P)</button>
       </div>
     </div>
   </div>
 
   <script>
-    const ADMIN_EMAIL = "raghupati789@gmail.com";
-    const STORAGE_KEY_SESSION = "sdp_active_user_v1";
-    const STORAGE_KEY_WALLETS = "sdp_wallets_v1";
+    const WALLET_KEY = "sdp_all_in_one_wallet_v1";
+    let wallet = Number(localStorage.getItem(WALLET_KEY) ?? 500);
+    let activeCat = "ALL";
 
     const services = [
-      { id: 1, cat: "PVC", tool: "pvc", cardType: "Aadhaar PVC Card", name: "Aadhaar PVC Card Size", desc: "Front व Back इमेज टाकून अचूक PVC कार्ड साइज (85.6x54mm) प्रिंट लेआउट तयार करा.", fee: 20 },
-      { id: 2, cat: "PVC", tool: "pvc", cardType: "PAN PVC Card", name: "PAN Card PVC Size", desc: "ई-पॅनचे Front/Back लेआउट PVC कार्ड साइजमध्ये सेट करून प्रिंट काढा.", fee: 20 },
-      { id: 3, cat: "Voter", tool: "pvc", cardType: "Voter PVC Card", name: "Voter ID PVC Card Size", desc: "मतदार ओळखपत्र PVC कार्ड साइजमध्ये तयार करा व प्रिंट घ्या.", fee: 15 },
-      { id: 4, cat: "Vehicle", tool: "pvc", cardType: "Vehicle RC / DL PVC Card", name: "Vehicle RC & DL PVC Card", desc: "RC व Driving Licence कार्ड PVC साइज लेआउटमध्ये बसवा.", fee: 20 },
-      { id: 5, cat: "Farmer", tool: "pvc", cardType: "Farmer ID PVC Card", name: "Farmer Card PVC Size", desc: "शेतकरी ओळखपत्र / कार्ड PVC साइजमध्ये प्रिंटसाठी तयार करा.", fee: 15 },
-      { id: 6, cat: "Photo", tool: "passport", cardType: "Passport Photo Sheet", name: "Passport Photo Maker", desc: "ग्राहकाचा फोटो अपलोड करून A4 शीटवर पासपोर्ट साइज फोटो लेआउट बनवा.", fee: 15 },
-      { id: 7, cat: "Photo", tool: "pdf", cardType: "Multi-Image PDF / Print Sheet", name: "PDF Maker (Multi-Page/Photo)", desc: "एक किंवा अधिक कागदपत्रे/फोटो निवडून एकत्र प्रिंट / PDF साठी तयार करा.", fee: 10 },
-      { id: 8, cat: "Banner", tool: "banner", cardType: "दुकान प्रचार Banner & Ads", name: "दुकान प्रचार Banner & Ads Maker", desc: "दुकानाचे नाव, पत्ता, संपर्क क्रमांक व ऑफर टाकून प्रचार बॅनर / जाहिरात तयार करा.", fee: 25 }
+      { id: 1, cat: "PVC", type: "pvc-all", name: "All-in-One PVC Card Print", desc: "Aadhaar, PAN, Voter, RC, Farmer या सर्व कार्ड्ससाठी PDF/JPG Front-Back लेआउट व Adjust.", fee: 20 },
+      { id: 2, cat: "Utility", type: "pvc-all", name: "Print e-PAN Card", desc: "ई-पॅन PDF किंवा JPG चे Front-Back कार्ड साइजमध्ये अचूक सेटअप व प्रिंट.", fee: 20 },
+      { id: 3, cat: "Utility", type: "pvc-all", name: "RC Print (Vehicle)", desc: "वाहन RC कार्ड Front/Back लेआउट व साइज Adjust करून प्रिंट काढा.", fee: 20 },
+      { id: 4, cat: "Utility", type: "pvc-all", name: "Ayushman Card Print", desc: "आयुष्मान कार्ड PDF/इमेज PVC साइजमध्ये बसवून प्रिंट तयार करा.", fee: 15 },
+      { id: 5, cat: "Photo", type: "passport", name: "Passport Photo Maker", desc: "पासपोर्ट साइज फोटो शीट (4/8/12) + Clean, Sharpness व Brightness कंट्रोल.", fee: 15 },
+      { id: 6, cat: "Photo", type: "joint", name: "Joint Photo Maker", desc: "दोन फोटो एकत्र Joint Photo लेआउटमध्ये सेट करून Brightness अ‍ॅडजस्ट करा.", fee: 15 },
+      { id: 7, cat: "Banner", type: "banner", name: "दुकान प्रचार Banner & Ads", desc: "नितीन कृषी केंद्र बामणपल्ली साठी प्रचार बॅनर व जाहिरात तयार करा.", fee: 25 },
+      { id: 8, cat: "Banner", type: "qr", name: "QR Code & Cash Counter", desc: "UPI / लिंक QR कोड व दुकानातील रोजच्या हिशेबाची तात्पुरती नोंद.", fee: 10 }
     ];
 
-    let activeCategory = "ALL";
-    let currentUserEmail = localStorage.getItem(STORAGE_KEY_SESSION) || "";
-    let frontImgUrl = "";
-    let backImgUrl = "";
-    let multiImgUrls = [];
-
-    const servicesGrid = document.getElementById("servicesGrid");
-    const searchInput = document.getElementById("serviceSearchInput");
-    const authStatus = document.getElementById("authStatus");
-    const adminPanel = document.getElementById("adminPanel");
     const walletBadge = document.getElementById("walletBadge");
-    const userChip = document.getElementById("userChip");
-    const walletSummaryList = document.getElementById("walletSummaryList");
+    const statusBox = document.getElementById("statusBox");
+    const servicesGrid = document.getElementById("servicesGrid");
     const studioModal = document.getElementById("studioModal");
-    const studioControls = document.getElementById("studioControls");
-    const studioPreviewContent = document.getElementById("studioPreviewContent");
+    const controlsPanel = document.getElementById("controlsPanel");
+    const previewArea = document.getElementById("previewArea");
 
-    function getWallets() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY_WALLETS) || "{}");
-      } catch {
-        return {};
-      }
+    function updateWallet() {
+      localStorage.setItem(WALLET_KEY, String(wallet));
+      walletBadge.textContent = `💰 वॉलेट: ₹${wallet}`;
     }
 
-    function saveWallets(wallets) {
-      localStorage.setItem(STORAGE_KEY_WALLETS, JSON.stringify(wallets));
+    function showStatus(msg, isErr = false) {
+      statusBox.textContent = msg;
+      statusBox.className = `status-box ${isErr ? "error" : "success"}`;
     }
 
-    function getBalance(email) {
-      if (!email) return 0;
-      const wallets = getWallets();
-      return Number(wallets[email.toLowerCase()] || 0);
-    }
-
-    function setBalance(email, newAmount) {
-      if (!email) return;
-      const wallets = getWallets();
-      wallets[email.toLowerCase()] = Math.max(0, Number(newAmount) || 0);
-      saveWallets(wallets);
-    }
-
-    function showStatus(message, isError = false) {
-      authStatus.textContent = message;
-      authStatus.className = `status-box ${isError ? "error" : "success"}`;
-    }
-
-    function updateClock() {
-      const now = new Date();
-      document.getElementById("liveClock").textContent =
-        now.toLocaleDateString("en-IN") + " • " + now.toLocaleTimeString("en-IN");
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function renderWalletSummary() {
-      const wallets = getWallets();
-      const entries = Object.entries(wallets);
-      if (!entries.length) {
-        walletSummaryList.textContent = "अजून कोणत्याही खात्यात रक्कम जमा केलेली नाही.";
-        return;
-      }
-      walletSummaryList.innerHTML = entries
-        .map(([em, bal]) => `<div>• <strong>${em}</strong>: ₹${bal}</div>`)
-        .join("");
-    }
-
-    function syncSessionUI() {
-      if (currentUserEmail) {
-        const cleanEmail = currentUserEmail.toLowerCase();
-        userChip.textContent = cleanEmail.split("@")[0];
-        walletBadge.textContent = `💰 वॉलेट: ₹${getBalance(cleanEmail)}`;
-        document.getElementById("logoutBtn").style.display = "block";
-        const isAdmin = cleanEmail === ADMIN_EMAIL.toLowerCase();
-        adminPanel.classList.toggle("visible", isAdmin);
-        if (isAdmin) {
-          renderWalletSummary();
-        }
-      } else {
-        userChip.textContent = "लॉगिन नाही";
-        walletBadge.textContent = "💰 वॉलेट: ₹0";
-        document.getElementById("logoutBtn").style.display = "none";
-        adminPanel.classList.remove("visible");
-      }
-    }
-
-    function handleAuthAction(modeLabel) {
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("authPassword").value;
-
-      if (!email || !email.includes("@")) {
-        showStatus("कृपया वैध ईमेल आयडी टाका.", true);
-        return;
-      }
-      if (!pass || pass.length < 6) {
-        showStatus("कृपया किमान ६ अक्षरांचा पासवर्ड टाका.", true);
-        return;
-      }
-
-      if (getWallets()[email] === undefined) {
-        setBalance(email, 0);
-      }
-
-      currentUserEmail = email;
-      localStorage.setItem(STORAGE_KEY_SESSION, currentUserEmail);
-      syncSessionUI();
-      showStatus(`${modeLabel} यशस्वी झाले (${currentUserEmail}).`);
-    }
-
-    document.getElementById("loginBtn").addEventListener("click", () => handleAuthAction("लॉगिन"));
-    document.getElementById("signupBtn").addEventListener("click", () => handleAuthAction("नवीन खाते तयार करणे"));
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      currentUserEmail = "";
-      localStorage.removeItem(STORAGE_KEY_SESSION);
-      syncSessionUI();
-      showStatus("लॉगआउट झाले.");
+    document.getElementById("walletAddBtn").addEventListener("click", () => {
+      const amt = Number(document.getElementById("walletAddInput").value);
+      if (!amt || amt <= 0) return showStatus("कृपया वैध रक्कम टाका.", true);
+      wallet += amt;
+      updateWallet();
+      showStatus(`वॉलेटमध्ये ₹${amt} जमा झाले. शिल्लक: ₹${wallet}.`);
     });
 
-    document.getElementById("creditWalletBtn").addEventListener("click", () => {
-      if (!currentUserEmail || currentUserEmail.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        showStatus("फक्त अ‍ॅडमिन वॉलेट जमा करू शकतो.", true);
-        return;
-      }
-      const targetEmail = (document.getElementById("targetUserEmail").value.trim() || currentUserEmail).toLowerCase();
-      const amount = Number(document.getElementById("walletAmount").value);
-
-      if (!targetEmail || !targetEmail.includes("@") || !amount || amount <= 0) {
-        showStatus("कृपया वैध ईमेल आणि ₹ मध्ये रक्कम टाका.", true);
-        return;
-      }
-
-      const updatedBal = getBalance(targetEmail) + amount;
-      setBalance(targetEmail, updatedBal);
-      syncSessionUI();
-      showStatus(`${targetEmail} यांच्या वॉलेटमध्ये ₹${amount} जमा केले (नवीन बॅलन्स: ₹${updatedBal}).`);
-    });
-
-    function readFileAsDataUrl(file, cb) {
+    function fileToDataUrl(file, cb) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => cb(e.target.result);
       reader.readAsDataURL(file);
     }
 
-    function openServiceStudio(service) {
-      frontImgUrl = "";
-      backImgUrl = "";
-      multiImgUrls = [];
+    function renderMediaElement(src, isPdf, filterCss, transformCss, placeholderText) {
+      if (!src) return `<span style="font-size:11px; color:#6b7280;">${placeholderText}</span>`;
+      if (isPdf) {
+        return `<div class="pvc-media-wrap" style="transform:${transformCss}; filter:${filterCss};"><embed src="${src}" type="application/pdf" width="100%" height="100%" /></div>`;
+      }
+      return `<div class="pvc-media-wrap" style="transform:${transformCss}; filter:${filterCss};"><img src="${src}" alt="Card" /></div>`;
+    }
 
+    function openStudio(service) {
       document.getElementById("studioTitle").textContent = service.name;
-      document.getElementById("studioSubtitle").textContent = `${service.cardType} • शुल्क: ₹${service.fee}`;
+      document.getElementById("studioSub").textContent = `${service.cat} • शुल्क: ₹${service.fee}`;
 
-      if (service.tool === "pvc") {
-        studioControls.innerHTML = `
+      if (service.type === "pvc-all") {
+        let frontSrc = "", frontIsPdf = false, backSrc = "", backIsPdf = false;
+        controlsPanel.innerHTML = `
           <div class="form-group">
-            <label class="form-label">Front इमेज निवडा</label>
-            <input type="file" id="pvcFrontInput" accept="image/*" class="form-input" />
+            <label class="form-label">कार्ड प्रकार</label>
+            <select id="cardSelect" class="form-input">
+              <option>Aadhaar PVC Card</option>
+              <option>PAN PVC Card</option>
+              <option>Voter ID PVC Card</option>
+              <option>Vehicle RC PVC Card</option>
+              <option>Ayushman PVC Card</option>
+              <option>Farmer Card PVC</option>
+            </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Back इमेज निवडा</label>
-            <input type="file" id="pvcBackInput" accept="image/*" class="form-input" />
+            <label class="form-label">Front (PDF किंवा JPG/PNG)</label>
+            <input type="file" id="frontFile" accept="image/*,application/pdf" class="form-input" />
           </div>
+          <div class="form-group">
+            <label class="form-label">Back (PDF किंवा JPG/PNG)</label>
+            <input type="file" id="backFile" accept="image/*,application/pdf" class="form-input" />
+          </div>
+          <div class="range-row">
+            <span>Zoom / साइज Adjust</span>
+            <input type="range" id="cardScale" min="0.5" max="2" step="0.05" value="1" />
+          </div>
+          <div class="range-row">
+            <span>डावे / उजवे (X Adjust)</span>
+            <input type="range" id="cardX" min="-80" max="80" step="1" value="0" />
+          </div>
+          <div class="range-row">
+            <span>वर / खाली (Y Adjust)</span>
+            <input type="range" id="cardY" min="-60" max="60" step="1" value="0" />
+          </div>
+          <div class="range-row">
+            <span>Brightness / Clean</span>
+            <input type="range" id="cardBright" min="70" max="150" step="2" value="105" />
+          </div>
+          <button class="btn-secondary" id="resetAdjustBtn">Reset Adjust</button>
         `;
-        const renderPvcPreview = () => {
-          studioPreviewContent.innerHTML = `
-            <div style="font-size:12px; font-weight:700; color:#1e1b4b;">${service.cardType} — PVC Card Size (85.6mm × 54mm)</div>
-            <div class="pvc-pair">
-              <div class="pvc-card-box">${frontImgUrl ? `<img src="${frontImgUrl}" alt="Front" />` : "FRONT CARD PREVIEW"}</div>
-              <div class="pvc-card-box">${backImgUrl ? `<img src="${backImgUrl}" alt="Back" />` : "BACK CARD PREVIEW"}</div>
+
+        const redraw = () => {
+          const cType = document.getElementById("cardSelect").value;
+          const sc = document.getElementById("cardScale").value;
+          const x = document.getElementById("cardX").value;
+          const y = document.getElementById("cardY").value;
+          const br = document.getElementById("cardBright").value;
+          const transformCss = `translate(${x}px, ${y}px) scale(${sc})`;
+          const filterCss = `brightness(${br}%) contrast(108%)`;
+
+          previewArea.innerHTML = `
+            <div style="font-size:12px; font-weight:700; color:#1e1b4b;">${cType} — PVC Card Size (85.6×54mm)</div>
+            <div class="pvc-stack">
+              <div class="pvc-frame">${renderMediaElement(frontSrc, frontIsPdf, filterCss, transformCss, "FRONT (PDF / JPG)")}</div>
+              <div class="pvc-frame">${renderMediaElement(backSrc, backIsPdf, filterCss, transformCss, "BACK (PDF / JPG)")}</div>
             </div>
           `;
         };
-        renderPvcPreview();
-        document.getElementById("pvcFrontInput").addEventListener("change", (e) => {
-          readFileAsDataUrl(e.target.files[0], (url) => { frontImgUrl = url; renderPvcPreview(); });
+
+        redraw();
+        ["cardSelect", "cardScale", "cardX", "cardY", "cardBright"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", redraw);
         });
-        document.getElementById("pvcBackInput").addEventListener("change", (e) => {
-          readFileAsDataUrl(e.target.files[0], (url) => { backImgUrl = url; renderPvcPreview(); });
+        document.getElementById("resetAdjustBtn").addEventListener("click", () => {
+          document.getElementById("cardScale").value = 1;
+          document.getElementById("cardX").value = 0;
+          document.getElementById("cardY").value = 0;
+          document.getElementById("cardBright").value = 105;
+          redraw();
         });
-      } else if (service.tool === "passport") {
-        studioControls.innerHTML = `
+        document.getElementById("frontFile").addEventListener("change", (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          frontIsPdf = f.type === "application/pdf";
+          fileToDataUrl(f, (url) => { frontSrc = url; redraw(); });
+        });
+        document.getElementById("backFile").addEventListener("change", (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          backIsPdf = f.type === "application/pdf";
+          fileToDataUrl(f, (url) => { backSrc = url; redraw(); });
+        });
+      } else if (service.type === "passport") {
+        let pSrc = "";
+        controlsPanel.innerHTML = `
           <div class="form-group">
-            <label class="form-label">ग्राहकाचा फोटो निवडा</label>
-            <input type="file" id="passPhotoInput" accept="image/*" class="form-input" />
+            <label class="form-label">फोटो निवडा</label>
+            <input type="file" id="pFile" accept="image/*" class="form-input" />
           </div>
           <div class="form-group">
-            <label class="form-label">फोटोची संख्या</label>
-            <select id="passCountSelect" class="form-input">
+            <label class="form-label">कॉपीज संख्या</label>
+            <select id="pCount" class="form-input">
               <option value="4">4 Photos</option>
               <option value="8" selected>8 Photos</option>
               <option value="12">12 Photos</option>
             </select>
           </div>
+          <div class="range-row">
+            <span>Brightness (उजेड)</span>
+            <input type="range" id="pBright" min="80" max="145" value="108" />
+          </div>
+          <div class="range-row">
+            <span>Clean / Contrast (स्पष्टता)</span>
+            <input type="range" id="pContrast" min="85" max="145" value="112" />
+          </div>
         `;
-        const renderPassPreview = () => {
-          const count = Number(document.getElementById("passCountSelect").value || 8);
-          const slots = Array.from({ length: count })
-            .map(() => `<div class="passport-slot">${frontImgUrl ? `<img src="${frontImgUrl}" alt="Photo" />` : "PHOTO"}</div>`)
+        const redrawPass = () => {
+          const cnt = Number(document.getElementById("pCount").value || 8);
+          const br = document.getElementById("pBright").value;
+          const ct = document.getElementById("pContrast").value;
+          const cells = Array.from({ length: cnt })
+            .map(() => `<div class="pass-cell">${pSrc ? `<img src="${pSrc}" style="filter:brightness(${br}%) contrast(${ct}%);" alt="Pass" />` : "PHOTO"}</div>`)
             .join("");
-          studioPreviewContent.innerHTML = `
-            <div style="font-size:12px; font-weight:700; color:#1e1b4b;">Passport Size Photo Sheet (${count} Copies)</div>
-            <div class="passport-sheet">${slots}</div>
-          `;
+          previewArea.innerHTML = `<div class="pass-sheet">${cells}</div>`;
         };
-        renderPassPreview();
-        document.getElementById("passPhotoInput").addEventListener("change", (e) => {
-          readFileAsDataUrl(e.target.files[0], (url) => { frontImgUrl = url; renderPassPreview(); });
-        });
-        document.getElementById("passCountSelect").addEventListener("change", renderPassPreview);
-      } else if (service.tool === "pdf") {
-        studioControls.innerHTML = `
-          <div class="form-group" style="grid-column:1 / -1;">
-            <label class="form-label">एक किंवा अधिक इमेजेस / कागदपत्रे निवडा</label>
-            <input type="file" id="multiPdfInput" accept="image/*" multiple class="form-input" />
+        redrawPass();
+        document.getElementById("pFile").addEventListener("change", (e) => fileToDataUrl(e.target.files[0], (u) => { pSrc = u; redrawPass(); }));
+        ["pCount", "pBright", "pContrast"].forEach((id) => document.getElementById(id).addEventListener("input", redrawPass));
+      } else if (service.type === "joint") {
+        let j1 = "", j2 = "";
+        controlsPanel.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">पहिला फोटो</label>
+            <input type="file" id="jFile1" accept="image/*" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">दुसरा फोटो</label>
+            <input type="file" id="jFile2" accept="image/*" class="form-input" />
+          </div>
+          <div class="range-row">
+            <span>Brightness</span>
+            <input type="range" id="jBright" min="80" max="140" value="106" />
           </div>
         `;
-        const renderPdfPreview = () => {
-          if (!multiImgUrls.length) {
-            studioPreviewContent.innerHTML = `<div style="font-size:12.5px; color:#6b7280;">PDF / Print शीट तयार करण्यासाठी वरून इमेजेस निवडा.</div>`;
-            return;
-          }
-          studioPreviewContent.innerHTML = `
-            <div style="font-size:12px; font-weight:700; color:#1e1b4b;">PDF / Print Document (${multiImgUrls.length} Pages)</div>
-            ${multiImgUrls.map((u, idx) => `<div style="background:#fff; padding:8px; border:1px solid #d1d5db; border-radius:8px; width:100%; max-width:420px; text-align:center;"><div style="font-size:11px; margin-bottom:4px;">Page ${idx + 1}</div><img src="${u}" style="max-width:100%; max-height:220px;" /></div>`).join("")}
-          `;
-        };
-        renderPdfPreview();
-        document.getElementById("multiPdfInput").addEventListener("change", (e) => {
-          multiImgUrls = [];
-          const files = Array.from(e.target.files || []);
-          files.forEach((f) => {
-            readFileAsDataUrl(f, (url) => {
-              multiImgUrls.push(url);
-              renderPdfPreview();
-            });
-          });
-        });
-      } else {
-        studioControls.innerHTML = `
-          <div class="form-group">
-            <label class="form-label">दुकानाचे नाव</label>
-            <input type="text" id="bannerShopName" class="form-input" value="नितीन कृषी केंद्र बामणपल्ली" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">मुख्य ऑफर / जाहिरात मथळा</label>
-            <input type="text" id="bannerOffer" class="form-input" value="सर्व डिजिटल व प्रिंटिंग सेवा एकाच छताखाली!" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">पत्ता</label>
-            <input type="text" id="bannerAddress" class="form-input" value="मु बामणपल्ली ता भामरागड जि गडचिरोली" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">संपर्क क्रमांक</label>
-            <input type="text" id="bannerPhone" class="form-input" value="9421096548, 9404451722" />
-          </div>
-        `;
-        const renderBannerPreview = () => {
-          const shop = document.getElementById("bannerShopName").value;
-          const offer = document.getElementById("bannerOffer").value;
-          const addr = document.getElementById("bannerAddress").value;
-          const phone = document.getElementById("bannerPhone").value;
-          studioPreviewContent.innerHTML = `
-            <div class="banner-preview">
-              <span class="banner-highlight">प्रचार बॅनर व जाहिरात</span>
-              <div style="font-size:20px; font-weight:700;">${shop}</div>
-              <div style="font-size:13.5px; color:#e0e7ff;">${offer}</div>
-              <div style="font-size:12px; margin-top:6px;">📍 ${addr}</div>
-              <div style="font-size:13px; font-weight:700; color:#fde047;">📞 संपर्क: ${phone}</div>
+        const redrawJoint = () => {
+          const br = document.getElementById("jBright").value;
+          previewArea.innerHTML = `
+            <div class="joint-box">
+              <div class="joint-slot">${j1 ? `<img src="${j1}" style="filter:brightness(${br}%);" />` : "PHOTO 1"}</div>
+              <div class="joint-slot">${j2 ? `<img src="${j2}" style="filter:brightness(${br}%);" />` : "PHOTO 2"}</div>
             </div>
           `;
         };
-        renderBannerPreview();
-        ["bannerShopName", "bannerOffer", "bannerAddress", "bannerPhone"].forEach((id) => {
-          document.getElementById(id).addEventListener("input", renderBannerPreview);
-        });
+        redrawJoint();
+        document.getElementById("jFile1").addEventListener("change", (e) => fileToDataUrl(e.target.files[0], (u) => { j1 = u; redrawJoint(); }));
+        document.getElementById("jFile2").addEventListener("change", (e) => fileToDataUrl(e.target.files[0], (u) => { j2 = u; redrawJoint(); }));
+        document.getElementById("jBright").addEventListener("input", redrawJoint);
+      } else if (service.type === "banner") {
+        controlsPanel.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">दुकानाचे नाव</label>
+            <input type="text" id="bShop" class="form-input" value="नितीन कृषी केंद्र बामणपल्ली" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">जाहिरात / ऑफर</label>
+            <input type="text" id="bOffer" class="form-input" value="PVC कार्ड, पासपोर्ट फोटो व डिजिटल सेवा" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">पत्ता व संपर्क</label>
+            <input type="text" id="bContact" class="form-input" value="मु बामणपल्ली ता भामरागड जि गडचिरोली • 9421096548, 9404451722" />
+          </div>
+        `;
+        const redrawBanner = () => {
+          previewArea.innerHTML = `
+            <div class="banner-card">
+              <span class="banner-pill">दुकान प्रचार बॅनर</span>
+              <div style="font-size:19px; font-weight:700;">${document.getElementById("bShop").value}</div>
+              <div style="font-size:13px;">${document.getElementById("bOffer").value}</div>
+              <div style="font-size:12px; color:#fde047;">${document.getElementById("bContact").value}</div>
+            </div>
+          `;
+        };
+        redrawBanner();
+        ["bShop", "bOffer", "bContact"].forEach((id) => document.getElementById(id).addEventListener("input", redrawBanner));
+      } else {
+        controlsPanel.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">QR मजकूर / UPI / लिंक</label>
+            <input type="text" id="qrText" class="form-input" value="नितीन कृषी केंद्र बामणपल्ली - 9421096548" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cash Counter नोंद (₹)</label>
+            <input type="text" id="cashNote" class="form-input" placeholder="उदा. आजची एकूण जमा: ₹1250" />
+          </div>
+        `;
+        const redrawQr = () => {
+          const txt = encodeURIComponent(document.getElementById("qrText").value || "SDP");
+          const cNote = document.getElementById("cashNote").value;
+          previewArea.innerHTML = `
+            <div style="background:#fff; padding:16px; border:1px solid #d1d5db; border-radius:12px; text-align:center;">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${txt}" alt="QR" />
+              <div style="font-size:12px; margin-top:8px; font-weight:600;">${document.getElementById("qrText").value}</div>
+              ${cNote ? `<div style="font-size:12px; margin-top:6px; color:#065f46; font-weight:700;">${cNote}</div>` : ""}
+            </div>
+          `;
+        };
+        redrawQr();
+        ["qrText", "cashNote"].forEach((id) => document.getElementById(id).addEventListener("input", redrawQr));
       }
 
       studioModal.classList.add("open");
     }
 
-    window.useService = function (serviceId) {
-      const service = services.find((s) => s.id === serviceId);
-      if (!service) return;
-
-      if (!currentUserEmail) {
-        showStatus("सेवा वापरण्यासाठी प्रथम लॉगिन करा.", true);
-        return;
-      }
-      const bal = getBalance(currentUserEmail);
-      if (bal < service.fee) {
-        showStatus(`अपुरे बॅलन्स (सध्या ₹${bal}). '${service.name}' साठी ₹${service.fee} आवश्यक आहेत.`, true);
-        return;
-      }
-      const remaining = bal - service.fee;
-      setBalance(currentUserEmail, remaining);
-      syncSessionUI();
-      showStatus(`'${service.name}' सुरू झाले (₹${service.fee} वजा केले, शिल्लक: ₹${remaining}).`);
-      openServiceStudio(service);
+    window.launchService = function (id) {
+      const s = services.find((x) => x.id === id);
+      if (!s) return;
+      if (wallet < s.fee) return showStatus(`अपुरे बॅलन्स (₹${wallet}). '${s.name}' साठी ₹${s.fee} आवश्यक आहेत.`, true);
+      wallet -= s.fee;
+      updateWallet();
+      showStatus(`'${s.name}' सुरू झाले (₹${s.fee} वजा, शिल्लक: ₹${wallet}).`);
+      openStudio(s);
     };
 
     document.getElementById("closeStudioBtn").addEventListener("click", () => studioModal.classList.remove("open"));
-    document.getElementById("printStudioBtn").addEventListener("click", () => window.print());
+    document.getElementById("printNowBtn").addEventListener("click", () => window.print());
 
-    function renderServices() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = services.filter((item) => {
-        const matchesCat = activeCategory === "ALL" || item.cat === activeCategory;
-        const matchesQuery =
-          !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q) ||
-          item.cat.toLowerCase().includes(q);
-        return matchesCat && matchesQuery;
-      });
-
-      if (!filtered.length) {
-        servicesGrid.innerHTML = `<div class="service-card"><div class="service-name">कोणतीही सेवा आढळली नाही.</div></div>`;
-        return;
-      }
-
-      servicesGrid.innerHTML = filtered
+    function renderGrid() {
+      const list = activeCat === "ALL" ? services : services.filter((x) => x.cat === activeCat);
+      servicesGrid.innerHTML = list
         .map(
           (s) => `
           <article class="service-card">
@@ -975,9 +481,9 @@
               <h3 class="service-name">${s.name}</h3>
               <p class="service-desc">${s.desc}</p>
             </div>
-            <div class="service-footer">
-              <span class="service-fee">शुल्क: ₹${s.fee}</span>
-              <button class="btn-primary" onclick="window.useService(${s.id})">उघडा</button>
+            <div class="service-foot">
+              <span class="fee">शुल्क: ₹${s.fee}</span>
+              <button class="btn-primary" onclick="window.launchService(${s.id})">उघडा</button>
             </div>
           </article>
         `
@@ -985,51 +491,16 @@
         .join("");
     }
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      document.querySelectorAll("[data-category]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.category === cat);
-      });
-      document.querySelectorAll("[data-tag]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tag === cat);
-      });
-      renderServices();
-    }
-
-    document.querySelectorAll("[data-category]").forEach((btn) => {
+    document.querySelectorAll("#categoryTabs .tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        setCategory(btn.dataset.category);
-        document.getElementById("sidebar").classList.remove("open");
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll("#categoryTabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderGrid();
       });
     });
 
-    document.querySelectorAll("[data-tag]").forEach((btn) => {
-      btn.addEventListener("click", () => setCategory(btn.dataset.tag));
-    });
-
-    searchInput.addEventListener("input", renderServices);
-    document.getElementById("clearSearchBtn").addEventListener("click", () => {
-      searchInput.value = "";
-      setCategory("ALL");
-    });
-
-    document.getElementById("menuToggle").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("open");
-    });
-
-    const notepadModal = document.getElementById("notepadModal");
-    const notepadArea = document.getElementById("notepadArea");
-    notepadArea.value = localStorage.getItem("sdp_temp_note") || "";
-
-    document.getElementById("openNotepadBtn").addEventListener("click", () => notepadModal.classList.add("open"));
-    document.getElementById("closeNotepadBtn").addEventListener("click", () => notepadModal.classList.remove("open"));
-    document.getElementById("saveNotepadBtn").addEventListener("click", () => {
-      localStorage.setItem("sdp_temp_note", notepadArea.value);
-      notepadModal.classList.remove("open");
-    });
-
-    renderServices();
-    syncSessionUI();
+    updateWallet();
+    renderGrid();
   </script>
 </body>
 </html>
