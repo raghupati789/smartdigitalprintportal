@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Digital Print — All-in-One Studio Portal (v11)</title>
+  <title>Smart Digital Print — All-in-One Studio Portal (v12)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -116,7 +117,7 @@
     .status-box.err { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
     .status-box.ok { display: block; background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
 
-    /* NEW 7 SERVICES GRID */
+    /* SERVICES GRID */
     .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
     .svc-card {
       background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 15px;
@@ -133,10 +134,10 @@
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.68); display: none; place-items: center; z-index: 60; padding: 12px; }
     .modal-bg.open { display: grid; }
     .modal-box {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 920px;
+      background: #fff; border-radius: 16px; width: 100%; max-width: 940px;
       padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 93vh; overflow-y: auto;
     }
-    .studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
     .st-label { font-size: 11.5px; font-weight: 700; display: block; margin-bottom: 4px; color: #334155; }
     .st-inp, .st-sel, .st-area { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; background: #fff; }
     .st-area { min-height: 70px; resize: vertical; }
@@ -146,21 +147,20 @@
       padding: 14px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
     }
 
-    /* PVC Multi-Card on A4 */
-    .a4-pvc-grid { display: grid; grid-template-columns: repeat(2, 85.6mm); gap: 8mm; justify-content: center; background: #fff; padding: 8mm; }
-    .pvc-item-box { display: flex; flex-direction: column; gap: 2mm; border: 1px dashed #334155; padding: 2mm; border-radius: 3mm; }
+    /* PVC Exact 85.6mm x 54mm on A4 */
+    .a4-pvc-grid { display: grid; grid-template-columns: repeat(2, 85.6mm); gap: 6mm 8mm; justify-content: center; background: #fff; padding: 6mm; }
+    .pvc-item-box { display: flex; flex-direction: column; gap: 1.5mm; border: 1px dashed #0f172a; padding: 1.5mm; border-radius: 2mm; background: #fff; }
     .pvc-sides { display: flex; gap: 2mm; }
-    .pvc-side { width: 85.6mm; height: 54mm; border: 1px solid #cbd5e1; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #64748b; }
-    .pvc-side img { width: 100%; height: 100%; object-fit: fill; }
+    .pvc-side { width: 85.6mm; height: 54mm; border: 0.3mm solid #94a3b8; border-radius: 2.5mm; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #64748b; background: #fff; }
+    .pvc-side img { width: 85.6mm; height: 54mm; object-fit: fill; display: block; }
 
     /* Passport Photo Multi-Person Sheet */
     .pass-sheet { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; background: #fff; padding: 10px; border: 1px solid #cbd5e1; }
     .pass-slot { width: 35mm; height: 45mm; border: 1px solid #475569; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #64748b; }
     .pass-slot img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Couple / Invitation / Promo Canvas */
     .design-canvas {
-      width: 100%; max-width: 680px; border-radius: 14px; padding: 20px; text-align: center;
+      width: 100%; max-width: 700px; border-radius: 14px; padding: 20px; text-align: center;
       box-shadow: 0 10px 25px rgba(15,23,42,0.12);
     }
 
@@ -175,9 +175,10 @@
     }
 
     @media print {
+      @page { size: A4 portrait; margin: 0; }
       body * { visibility: hidden; }
       #printTarget, #printTarget * { visibility: visible; }
-      #printTarget { position: fixed; inset: 0; background: #fff; padding: 6mm; border: none; }
+      #printTarget { position: fixed; inset: 0; background: #fff; padding: 4mm; border: none; display: block; }
       .no-print { display: none !important; }
     }
   </style>
@@ -190,10 +191,10 @@
       <h1 class="brand-heading">
         Welcome to
         <span>SMART DIGITAL PRINT</span>
-        ALL-IN-ONE STUDIO PORTAL (v11)
+        ALL-IN-ONE STUDIO PORTAL (v12)
       </h1>
       <p class="brand-sub">
-        PVC/ID कार्ड A4 शीट, पासपोर्ट फोटो स्टुडिओ, वेडिंग कपल मेकर, PDF टूल्स, OCR/ऑडिओ कन्व्हर्टर, इन्व्हिटेशन व शॉप प्रमोशन व्हिडिओ अ‍ॅड — सर्व एकाच ठिकाणी.
+        PVC/ID कार्ड (85.6×54 mm), पासपोर्ट फोटो स्टुडिओ, वेडिंग कपल मेकर, PDF टूल्स, OCR/ऑडिओ कन्व्हर्टर, इन्व्हिटेशन व शॉप प्रमोशन व्हिडिओ अ‍ॅड — सर्व एकाच ठिकाणी.
       </p>
     </div>
 
@@ -229,7 +230,7 @@
         <div class="side-logo">SDP</div>
         <div>
           <div style="font-size:13.5px;font-weight:800;">Smart Digital Print</div>
-          <div style="font-size:10.5px;color:#c4b5fd;">Studio Suite v11</div>
+          <div style="font-size:10.5px;color:#c4b5fd;">Studio Suite v12</div>
         </div>
       </div>
 
@@ -252,7 +253,7 @@
         <div style="display:flex;align-items:center;gap:10px;">
           <button class="mobile-menu-btn" id="menuBtn">☰</button>
           <div>
-            <div style="font-size:16.5px;font-weight:800;">Smart Digital Print — Studio Dashboard (v11)</div>
+            <div style="font-size:16.5px;font-weight:800;">Smart Digital Print — Studio Dashboard (v12)</div>
             <div style="font-size:11.5px;color:var(--muted);">नितीन कृषी केंद्र • बामणपल्ली, भामरागड</div>
           </div>
         </div>
@@ -264,7 +265,6 @@
       </header>
 
       <div class="content-wrap">
-        <!-- WALLET & REFERRAL -->
         <div class="wallet-referral-grid">
           <div class="panel-card">
             <div class="card-sec-title">💳 Self Add Wallet</div>
@@ -291,7 +291,6 @@
           </div>
         </div>
 
-        <!-- ADMIN CREDIT -->
         <div class="admin-strip" id="adminStrip">
           <strong style="font-size:13px;color:#92400e;">⚡ ADMIN WALLET CREDIT</strong>
           <div class="inline-form-row">
@@ -303,7 +302,6 @@
 
         <div class="status-box" id="dashStatus"></div>
 
-        <!-- ONLY THE 7 REQUESTED SERVICES -->
         <section class="services-grid" id="servicesGrid"></section>
       </div>
     </div>
@@ -331,6 +329,10 @@
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
     const firebaseConfig = {
       apiKey: "AIzaSyAnY0clML4hLCPuHDEzHifrNTzgq_NbLRI",
       authDomain: "smart-digital-print.firebaseapp.com",
@@ -348,13 +350,13 @@
     const db = getFirestore(app);
 
     const newServices = [
-      { id: 1, name: "ID Card / PVC Card (A4)", fee: 20, desc: "ID Card व PVC Card एकाच टॅबमध्ये; A4 पेपरवर 1, 2, 3 किंवा 4 कार्डे एकाच वेळी प्रिंट करा." },
-      { id: 2, name: "Passport Photo Studio", fee: 15, desc: "Brightness, Clean, Background रंग बदल आणि एकाच शीटवर 1, 2 किंवा 3 जणांचे फोटो." },
-      { id: 3, name: "Wedding Couple Photo Maker", fee: 25, desc: "वधू-वर (Couple) फोटो, रोमँटिक बॅकग्राउंड आणि फ्रेमसह सुंदर वेडिंग फोटो तयार करा." },
-      { id: 4, name: "PDF Tools (KB / Merge / Remove)", fee: 15, desc: "PDF साइज ~100/200 KB कमी-जास्त करा, PDF Merge करा आणि हवे ते पेज काढून टाका." },
-      { id: 5, name: "PDF / Image / Audio to Text", fee: 15, desc: "Image/PDF मधून Text काढा (OCR) आणि Audio/Speech मधून Text तयार करा." },
-      { id: 6, name: "Invitation Card & Video Maker", fee: 25, desc: "वधू-वर फोटो व मजकुरासह सोशल मीडियासाठी डिझाइन कार्ड व व्हिडिओ इन्व्हिटेशन तयार करा." },
-      { id: 7, name: "Shop Product Promo & Video Ad", fee: 25, desc: "नवीन वस्तूचे फायदे, वापर, Before/After फोटो व आवाज देऊन लहान प्रमोशन व्हिडिओ तयार करा." }
+      { id: 1, name: "ID Card / PVC Card (A4)", fee: 20, desc: "अचूक 85.6×54 mm PVC कार्ड साइज; A4 वर 1-4 कार्डे व Mirror Back पर्यायासह प्रिंट." },
+      { id: 2, name: "Passport Photo Studio", fee: 15, desc: "Brightness, Contrast, Clean, Background रंग बदल आणि 1, 2 किंवा 3 जणांचे फोटो." },
+      { id: 3, name: "Wedding Couple Photo Maker", fee: 25, desc: "वधू-वर (Couple) फोटो, रोमँटिक बॅकग्राउंड, फ्रेम आणि PNG/प्रिंट तयार करा." },
+      { id: 4, name: "PDF Tools (KB / Merge / Remove)", fee: 15, desc: "PDF साइज (~100/200 KB) कमी करा, PDF Merge करा आणि पेज काढून टाका." },
+      { id: 5, name: "PDF / Image / Audio to Text", fee: 15, desc: "Image/PDF मधून Text (OCR), Voice-to-Text, Text-to-Speech आणि TXT डाउनलोड." },
+      { id: 6, name: "Invitation Card & Video Maker", fee: 25, desc: "वधू-वर फोटो व मजकुरासह सोशल मीडिया कार्ड व आवाजासह व्हिडिओ तयार करा." },
+      { id: 7, name: "Shop Product Promo & Video Ad", fee: 25, desc: "नवीन वस्तूचे फायदे, वापर, Before/After फोटो व आवाज देऊन लहान व्हिडिओ तयार करा." }
     ];
 
     let currentUser = null;
@@ -443,7 +445,6 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
     window.setSelfAmt = (v) => { document.getElementById("selfAmtInp").value = v; };
 
     document.getElementById("selfAddBtn").addEventListener("click", async () => {
@@ -494,7 +495,6 @@
       } catch (err) { showStatus(dashStatus, err.message, true); }
     });
 
-    /* ================= RENDER 7 SERVICES ================= */
     function renderServiceCards(filterId = "all") {
       const list = filterId === "all" ? newServices : newServices.filter((s) => String(s.id) === String(filterId));
       document.getElementById("servicesGrid").innerHTML = list
@@ -531,12 +531,19 @@
     document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
     document.getElementById("closeStudioBtn").addEventListener("click", () => document.getElementById("studioModal").classList.remove("open"));
 
-    /* ================= STUDIO TOOLS LOGIC (1 TO 7) ================= */
     function readImg(file, cb) {
       if (!file) return;
       const r = new FileReader();
       r.onload = (ev) => cb(ev.target.result);
       r.readAsDataURL(file);
+    }
+
+    function speakMarathi(text) {
+      if (!text) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "mr-IN";
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
     }
 
     window.openStudio = async function (id) {
@@ -560,30 +567,37 @@
       out.innerHTML = "";
 
       if (id === 1) {
-        // 1. ID / PVC Card (1,2,3,4 cards on A4)
+        // 1. ID / PVC Card (85.6 x 54 mm, 1-4 cards on A4 + Mirror Back)
         let fUrl = "", bUrl = "";
         ctrl.innerHTML = `
           <div class="studio-grid">
-            <div><label class="st-label">Front Image</label><input type="file" id="pvcF" accept="image/*" class="st-inp" /></div>
-            <div><label class="st-label">Back Image</label><input type="file" id="pvcB" accept="image/*" class="st-inp" /></div>
-            <div><label class="st-label">A4 वर किती कार्डे?</label>
+            <div><label class="st-label">Front Image (85.6×54 mm)</label><input type="file" id="pvcF" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">Back Image (85.6×54 mm)</label><input type="file" id="pvcB" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">A4 वर कार्ड संख्या</label>
               <select id="pvcCnt" class="st-sel">
-                <option value="1">1 Card</option>
-                <option value="2" selected>2 Cards</option>
+                <option value="1" selected>1 Card (Front + Back)</option>
+                <option value="2">2 Cards</option>
                 <option value="3">3 Cards</option>
                 <option value="4">4 Cards</option>
+              </select>
+            </div>
+            <div><label class="st-label">Back Flip / Mirror</label>
+              <select id="pvcFlip" class="st-sel">
+                <option value="none" selected>Normal</option>
+                <option value="scaleX(-1)">Horizontal Flip</option>
               </select>
             </div>
           </div>
         `;
         const draw = () => {
           const n = Number(document.getElementById("pvcCnt").value);
+          const flip = document.getElementById("pvcFlip").value;
           out.innerHTML = `<div class="a4-pvc-grid">` + Array.from({ length: n }).map((_, idx) => `
             <div class="pvc-item-box">
-              <div style="font-size:10px;font-weight:700;">Card #${idx + 1} (85.6 × 54 mm)</div>
+              <div class="no-print" style="font-size:10px;font-weight:700;color:#334155;">PVC Card #${idx + 1} • 85.6 × 54 mm</div>
               <div class="pvc-sides">
-                <div class="pvc-side">${fUrl ? `<img src="${fUrl}"/>` : "FRONT"}</div>
-                <div class="pvc-side">${bUrl ? `<img src="${bUrl}"/>` : "BACK"}</div>
+                <div class="pvc-side">${fUrl ? `<img src="${fUrl}"/>` : "FRONT (85.6×54mm)"}</div>
+                <div class="pvc-side">${bUrl ? `<img src="${bUrl}" style="transform:${flip};"/>` : "BACK (85.6×54mm)"}</div>
               </div>
             </div>
           `).join("") + `</div>`;
@@ -591,17 +605,19 @@
         document.getElementById("pvcF").onchange = (e) => readImg(e.target.files[0], (u) => { fUrl = u; draw(); });
         document.getElementById("pvcB").onchange = (e) => readImg(e.target.files[0], (u) => { bUrl = u; draw(); });
         document.getElementById("pvcCnt").onchange = draw;
+        document.getElementById("pvcFlip").onchange = draw;
         draw();
       } else if (id === 2) {
-        // 2. Passport Photo Studio (1,2,3 people + brightness/clean/bg)
+        // 2. Passport Photo Studio (1,2,3 people + brightness/contrast/clean/bg)
         const people = ["", "", ""];
         ctrl.innerHTML = `
           <div class="studio-grid">
             <div><label class="st-label">व्यक्ती 1 फोटो</label><input type="file" id="ph1" accept="image/*" class="st-inp" /></div>
-            <div><label class="st-label">व्यक्ती 2 फोटो (पर्यायी)</label><input type="file" id="ph2" accept="image/*" class="st-inp" /></div>
-            <div><label class="st-label">व्यक्ती 3 फोटो (पर्यायी)</label><input type="file" id="ph3" accept="image/*" class="st-inp" /></div>
-            <div><label class="st-label">Brightness (%)</label><input type="range" id="phBr" min="70" max="140" value="105" class="st-inp" /></div>
-            <div><label class="st-label">Clean / Smooth</label><input type="range" id="phCl" min="0" max="3" step="0.5" value="0.5" class="st-inp" /></div>
+            <div><label class="st-label">व्यक्ती 2 फोटो</label><input type="file" id="ph2" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">व्यक्ती 3 फोटो</label><input type="file" id="ph3" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">Brightness (%)</label><input type="range" id="phBr" min="75" max="135" value="106" class="st-inp" /></div>
+            <div><label class="st-label">Contrast (%)</label><input type="range" id="phCt" min="80" max="130" value="105" class="st-inp" /></div>
+            <div><label class="st-label">Clean / Smooth</label><input type="range" id="phCl" min="0" max="2.5" step="0.5" value="0.5" class="st-inp" /></div>
             <div><label class="st-label">Background रंग</label>
               <select id="phBg" class="st-sel">
                 <option value="#ffffff">White (पांढरा)</option>
@@ -614,6 +630,7 @@
         `;
         const draw = () => {
           const br = document.getElementById("phBr").value;
+          const ct = document.getElementById("phCt").value;
           const cl = document.getElementById("phCl").value;
           const bg = document.getElementById("phBg").value;
           const active = people.filter(Boolean);
@@ -622,7 +639,7 @@
           let tiles = "";
           list.forEach((src, i) => {
             for (let k = 0; k < copiesPerPerson; k++) {
-              tiles += `<div class="pass-slot" style="background:${bg};">${src ? `<img src="${src}" style="filter:brightness(${br}%) blur(${cl}px);"/>` : `Person ${i + 1}`}</div>`;
+              tiles += `<div class="pass-slot" style="background:${bg};">${src ? `<img src="${src}" style="filter:brightness(${br}%) contrast(${ct}%) blur(${cl}px);"/>` : `Person ${i + 1}`}</div>`;
             }
           });
           out.innerHTML = `<div class="pass-sheet">${tiles}</div>`;
@@ -630,7 +647,7 @@
         ["ph1", "ph2", "ph3"].forEach((idInp, idx) => {
           document.getElementById(idInp).onchange = (e) => readImg(e.target.files[0], (u) => { people[idx] = u; draw(); });
         });
-        ["phBr", "phCl", "phBg"].forEach((idC) => { document.getElementById(idC).oninput = draw; });
+        ["phBr", "phCt", "phCl", "phBg"].forEach((idC) => { document.getElementById(idC).oninput = draw; });
         draw();
       } else if (id === 3) {
         // 3. Wedding Couple Photo Maker
@@ -646,76 +663,99 @@
                 <option value="linear-gradient(135deg,#e0e7ff,#fae8ff)">Dreamy Pastel</option>
               </select>
             </div>
+            <div><label class="st-label">Photo Shape</label>
+              <select id="cpShape" class="st-sel">
+                <option value="14px">Rounded Frame</option>
+                <option value="999px">Circle / Oval</option>
+                <option value="0px">Classic Square</option>
+              </select>
+            </div>
           </div>
         `;
         const draw = () => {
           const names = document.getElementById("cpNames").value || "शुभ विवाह • Couple Portrait";
           const bg = document.getElementById("cpTheme").value;
+          const rad = document.getElementById("cpShape").value;
           out.innerHTML = `
             <div class="design-canvas" style="background:${bg};border:3px solid #be185d;">
-              <div style="font-size:18px;font-weight:800;color:#831843;margin-bottom:10px;">${names}</div>
-              ${cUrl ? `<img src="${cUrl}" style="max-height:240px;max-width:100%;border-radius:12px;border:4px solid #fff;" />` : `<div style="padding:50px;background:rgba(255,255,255,0.7);border-radius:10px;">कपल फोटो निवडा</div>`}
+              <div style="font-size:19px;font-weight:800;color:#831843;margin-bottom:10px;">${names}</div>
+              ${cUrl ? `<img src="${cUrl}" style="max-height:240px;max-width:100%;border-radius:${rad};border:4px solid #fff;" />` : `<div style="padding:50px;background:rgba(255,255,255,0.75);border-radius:10px;">कपल फोटो निवडा</div>`}
             </div>
           `;
         };
         document.getElementById("cpImg").onchange = (e) => readImg(e.target.files[0], (u) => { cUrl = u; draw(); });
-        document.getElementById("cpNames").oninput = draw;
-        document.getElementById("cpTheme").onchange = draw;
+        ["cpNames", "cpTheme", "cpShape"].forEach((k) => { document.getElementById(k).oninput = draw; });
         draw();
       } else if (id === 4) {
-        // 4. PDF Tools (KB target, Merge, Remove Page)
+        // 4. PDF Tools (Actual KB Size Control via JPEG Page Render + Merge + Remove Page)
         ctrl.innerHTML = `
           <div class="studio-grid">
-            <div><label class="st-label">PDF निवडा (1 किंवा जास्त Merge साठी)</label><input type="file" id="pdfFiles" accept="application/pdf" multiple class="st-inp" /></div>
-            <div><label class="st-label">काढायची Page क्रमांक (उदा. 2)</label><input type="number" id="delPageNo" min="1" class="st-inp" placeholder="पर्यायी" /></div>
-            <div><label class="st-label">लक्ष्य साइज (अंदाजे KB)</label>
+            <div><label class="st-label">PDF निवडा (1 किंवा जास्त)</label><input type="file" id="pdfFiles" accept="application/pdf" multiple class="st-inp" /></div>
+            <div><label class="st-label">काढायची Page क्रमांक</label><input type="number" id="delPageNo" min="1" class="st-inp" placeholder="पर्यायी (उदा. 2)" /></div>
+            <div><label class="st-label">लक्ष्य साइज (KB)</label>
               <select id="targetKb" class="st-sel">
                 <option value="100">~100 KB</option>
                 <option value="200" selected>~200 KB</option>
-                <option value="500">~500 KB</option>
+                <option value="350">~350 KB</option>
               </select>
             </div>
           </div>
           <div style="margin-top:8px;"><button type="button" class="btn-green" id="processPdfBtn">PDF तयार करा व डाउनलोड करा</button></div>
         `;
-        out.innerHTML = `<div id="pdfInfo" style="font-size:13px;color:#334155;">PDF फाईल निवडून Merge / Page Remove / KB साइज प्रक्रिया करा.</div>`;
+        out.innerHTML = `<div id="pdfInfo" style="font-size:13px;color:#334155;">PDF फाईल निवडून Merge, Page Remove आणि ~100/200 KB साइजमध्ये PDF तयार करा.</div>`;
         document.getElementById("processPdfBtn").onclick = async () => {
           const files = Array.from(document.getElementById("pdfFiles").files || []);
           if (!files.length) return alert("कृपया किमान एक PDF निवडा.");
+          const targetKb = Number(document.getElementById("targetKb").value);
+          const delPage = Number(document.getElementById("delPageNo").value);
           const { PDFDocument } = window.PDFLib;
-          const merged = await PDFDocument.create();
+          const outPdf = await PDFDocument.create();
+
+          const quality = targetKb <= 100 ? 0.42 : targetKb <= 200 ? 0.62 : 0.78;
+          const scale = targetKb <= 100 ? 1.0 : targetKb <= 200 ? 1.25 : 1.5;
+
+          let pageCounter = 0;
           for (const f of files) {
             const bytes = await f.arrayBuffer();
-            const src = await PDFDocument.load(bytes);
-            const pages = await merged.copyPages(src, src.getPageIndices());
-            pages.forEach((p) => merged.addPage(p));
+            if (window.pdfjsLib) {
+              const pdfDoc = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+              for (let p = 1; p <= pdfDoc.numPages; p++) {
+                pageCounter++;
+                if (delPage && pageCounter === delPage) continue;
+                const page = await pdfDoc.getPage(p);
+                const vp = page.getViewport({ scale });
+                const c = document.createElement("canvas");
+                c.width = vp.width; c.height = vp.height;
+                await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+                const jpgDataUrl = c.toDataURL("image/jpeg", quality);
+                const jpgBytes = await fetch(jpgDataUrl).then((r) => r.arrayBuffer());
+                const embImg = await outPdf.embedJpg(jpgBytes);
+                const newP = outPdf.addPage([vp.width, vp.height]);
+                newP.drawImage(embImg, { x: 0, y: 0, width: vp.width, height: vp.height });
+              }
+            }
           }
-          const delIdx = Number(document.getElementById("delPageNo").value) - 1;
-          if (delIdx >= 0 && delIdx < merged.getPageCount()) {
-            merged.removePage(delIdx);
-          }
-          const saved = await merged.save();
-          const kb = Math.round(saved.byteLength / 1024);
-          const blob = new Blob([saved], { type: "application/pdf" });
-          const url = URL.createObjectURL(blob);
+
+          const finalBytes = await outPdf.save();
+          const actualKb = Math.round(finalBytes.byteLength / 1024);
+          const blob = new Blob([finalBytes], { type: "application/pdf" });
           const a = document.createElement("a");
-          a.href = url; a.download = `sdp-processed-${document.getElementById("targetKb").value}kb.pdf`; a.click();
-          document.getElementById("pdfInfo").innerHTML = `PDF तयार झाली! एकूण Pages: <strong>${merged.getPageCount()}</strong> | सद्य साइज: <strong>~${kb} KB</strong>`;
+          a.href = URL.createObjectURL(blob);
+          a.download = `sdp-${actualKb}kb.pdf`;
+          a.click();
+          document.getElementById("pdfInfo").innerHTML = `PDF तयार झाली! Pages: <strong>${outPdf.getPageCount()}</strong> | तयार साइज: <strong>~${actualKb} KB</strong> (Target ~${targetKb} KB)`;
         };
       } else if (id === 5) {
-        // 5. PDF / Image / Audio to Text
+        // 5. PDF / Image / Audio to Text + TXT Download
         ctrl.innerHTML = `
           <div class="studio-grid">
             <div><label class="st-label">Image (OCR Text)</label><input type="file" id="ocrImg" accept="image/*" class="st-inp" /></div>
-            <div><label class="st-label">Voice / Audio → Text (Mic)</label>
-              <button type="button" class="btn-purple" id="micBtn" style="width:100%;">🎤 बोलून Text लिहा</button>
-            </div>
-            <div><label class="st-label">Text → बोलून ऐका (Audio)</label>
-              <button type="button" class="btn-green" id="speakBtn" style="width:100%;">🔊 Text वाचून दाखवा</button>
-            </div>
+            <div><label class="st-label">Voice → Text</label><button type="button" class="btn-purple" id="micBtn" style="width:100%;">🎤 बोलून Text लिहा</button></div>
+            <div><label class="st-label">Text → Audio</label><button type="button" class="btn-green" id="speakBtn" style="width:100%;">🔊 Text वाचून दाखवा</button></div>
+            <div><label class="st-label">Save Text</label><button type="button" class="btn-blue" id="dlTxtBtn" style="width:100%;">⬇️ TXT डाउनलोड</button></div>
           </div>
         `;
-        out.innerHTML = `<textarea id="ocrResult" class="st-area" style="min-height:170px;" placeholder="येथे Image मधून काढलेला किंवा बोललेला Text दिसेल..."></textarea>`;
+        out.innerHTML = `<textarea id="ocrResult" class="st-area" style="min-height:175px;" placeholder="येथे Image मधून काढलेला किंवा बोललेला Text दिसेल..."></textarea>`;
         document.getElementById("ocrImg").onchange = async (e) => {
           const f = e.target.files[0];
           if (!f) return;
@@ -735,12 +775,12 @@
           };
           rec.start();
         };
-        document.getElementById("speakBtn").onclick = () => {
-          const txt = document.getElementById("ocrResult").value;
-          if (!txt) return;
-          const u = new SpeechSynthesisUtterance(txt);
-          u.lang = "mr-IN";
-          speechSynthesis.speak(u);
+        document.getElementById("speakBtn").onclick = () => speakMarathi(document.getElementById("ocrResult").value);
+        document.getElementById("dlTxtBtn").onclick = () => {
+          const txt = document.getElementById("ocrResult").value || "";
+          const b = new Blob([txt], { type: "text/plain;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(b); a.download = "converted-text.txt"; a.click();
         };
       } else if (id === 6) {
         // 6. Invitation Card & Video Invitation Maker
@@ -751,7 +791,10 @@
             <div><label class="st-label">निमंत्रण शीर्षक / नावे</label><input type="text" id="invTitle" class="st-inp" value="शुभ विवाह सोहळा" /></div>
             <div><label class="st-label">तारीख व स्थळ</label><input type="text" id="invVenue" class="st-inp" placeholder="तारीख व गाव/स्थळ" /></div>
           </div>
-          <div style="margin-top:8px;"><button type="button" class="btn-purple" id="recInvBtn">🎬 Video Invitation डाउनलोड करा</button></div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-green" id="voiceInvBtn">🔊 आवाजासह वाचन</button>
+            <button type="button" class="btn-purple" id="recInvBtn">🎬 Video Invitation डाउनलोड</button>
+          </div>
         `;
         const draw = () => {
           out.innerHTML = `
@@ -764,7 +807,11 @@
         };
         document.getElementById("invImg").onchange = (e) => readImg(e.target.files[0], (u) => { invUrl = u; draw(); });
         ["invTitle", "invVenue"].forEach((k) => { document.getElementById(k).oninput = draw; });
-        document.getElementById("recInvBtn").onclick = () => recordCanvasVideo(document.getElementById("invTitle").value, document.getElementById("invVenue").value, invUrl, "invitation-video.webm");
+        document.getElementById("voiceInvBtn").onclick = () => speakMarathi(`${document.getElementById("invTitle").value}. ${document.getElementById("invVenue").value}`);
+        document.getElementById("recInvBtn").onclick = () => {
+          speakMarathi(`${document.getElementById("invTitle").value}. ${document.getElementById("invVenue").value}`);
+          recordCanvasVideo(document.getElementById("invTitle").value, document.getElementById("invVenue").value, invUrl, "invitation-video.webm");
+        };
         draw();
       } else if (id === 7) {
         // 7. Shop Product Promo & Short Video Ad with Voice
@@ -778,7 +825,7 @@
           </div>
           <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn-green" id="voiceAdBtn">🔊 आवाजासह Promo बोला</button>
-            <button type="button" class="btn-purple" id="recAdBtn">🎥 Short Video Ad डाउनलोड करा</button>
+            <button type="button" class="btn-purple" id="recAdBtn">🎥 Short Video Ad डाउनलोड</button>
           </div>
         `;
         const draw = () => {
@@ -804,12 +851,7 @@
         document.getElementById("prBefore").onchange = (e) => readImg(e.target.files[0], (u) => { beforeUrl = u; draw(); });
         document.getElementById("prAfter").onchange = (e) => readImg(e.target.files[0], (u) => { afterUrl = u; draw(); });
         ["prName", "prBen"].forEach((k) => { document.getElementById(k).oninput = draw; });
-        const speakPromo = () => {
-          const txt = `${document.getElementById("prName").value || "नवीन वस्तू"}. ${document.getElementById("prBen").value || "संपर्क नितीन कृषी केंद्र बामणपल्ली"}.`;
-          const u = new SpeechSynthesisUtterance(txt);
-          u.lang = "mr-IN";
-          speechSynthesis.speak(u);
-        };
+        const speakPromo = () => speakMarathi(`${document.getElementById("prName").value || "नवीन वस्तू"}. ${document.getElementById("prBen").value || "नितीन कृषी केंद्र बामणपल्ली"}.`);
         document.getElementById("voiceAdBtn").onclick = speakPromo;
         document.getElementById("recAdBtn").onclick = () => {
           speakPromo();
@@ -836,10 +878,8 @@
         a.download = filename;
         a.click();
       };
-
       const img = new Image();
       if (imgSrc) img.src = imgSrc;
-
       let frame = 0;
       rec.start();
       const timer = setInterval(() => {
@@ -847,14 +887,14 @@
         ctx.fillStyle = frame % 2 === 0 ? "#1e1b4b" : "#312e81";
         ctx.fillRect(0, 0, c.width, c.height);
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 32px Inter, sans-serif";
+        ctx.font = "bold 30px Inter, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(titleText || "Smart Digital Print", 360, 80);
-        ctx.font = "20px Inter, sans-serif";
+        ctx.fillText(titleText || "Smart Digital Print", 360, 75);
+        ctx.font = "19px Inter, sans-serif";
         ctx.fillStyle = "#fde68a";
-        ctx.fillText(subText || "", 360, 125);
+        ctx.fillText(subText || "", 360, 120);
         if (img.complete && img.naturalWidth) {
-          ctx.drawImage(img, 235, 160, 250, 250);
+          ctx.drawImage(img, 240, 155, 240, 240);
         }
         if (frame >= 60) {
           clearInterval(timer);
