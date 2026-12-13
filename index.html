@@ -49,7 +49,7 @@
     .btn-success { background: var(--success); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
     .btn-sec { background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 12.5px; cursor: pointer; width: 100%; margin-top: 6px; }
 
-    .status-box { font-size: 12px; padding: 9px 11px; border-radius: 8px; margin-top: 10px; display: none; line-height: 1.4; }
+    .status-box { font-size: 12px; padding: 9px 11px; border-radius: 8px; margin-top: 10px; display: none; line-height: 1.45; word-break: break-word; }
     .status-box.err { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
     .status-box.ok { display: block; background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
 
@@ -75,8 +75,8 @@
   <div class="container">
     <header class="card topbar">
       <div>
-        <div class="title">Smart Digital Print — Multi-Retailer Portal</div>
-        <div class="sub">रिटेलर्ससाठी मोबाइल व लॅपटॉपवरून लॉगिन आणि ऑनलाइन वॉलेट सुविधा</div>
+        <div class="title">Smart Digital Print — Multi-Retailer Portal (v2)</div>
+        <div class="sub">प्रोजेक्ट: smart-digital-print • रिटेलर लॉगिन व ऑनलाइन वॉलेट</div>
       </div>
       <div class="chips">
         <div class="wallet-chip" id="walletChip">💰 वॉलेट: ₹0</div>
@@ -94,7 +94,7 @@
 
         <div class="form-group">
           <label class="label" for="emailInput">ईमेल आयडी</label>
-          <input type="email" id="emailInput" class="input" placeholder="retailer@example.com" />
+          <input type="email" id="emailInput" class="input" placeholder="raghupati789@gmail.com" />
         </div>
         <div class="form-group">
           <label class="label" for="passInput">पासवर्ड (किमान ६ अक्षरे)</label>
@@ -192,6 +192,15 @@
     const userChip = document.getElementById("userChip");
     const adminBox = document.getElementById("adminBox");
 
+    function showErr(err) {
+      const code = err?.code || "";
+      if (code === "auth/api-key-not-valid") {
+        setMsg("API Key अवैध आहे. GitHub मधील index.html अपडेट झाला का आणि Render वर नवीन डिप्लॉय पूर्ण झाले का ते तपासा.", true);
+        return;
+      }
+      setMsg(err?.message || String(err), true);
+    }
+
     function setMsg(text, isErr = false) {
       statusBox.textContent = text;
       statusBox.className = `status-box ${isErr ? "err" : "ok"}`;
@@ -215,7 +224,11 @@
         userChip.textContent = user.email.split("@")[0];
         document.getElementById("logoutBtn").style.display = "block";
         adminBox.classList.toggle("show", user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
-        await loadUserWallet(user);
+        try {
+          await loadUserWallet(user);
+        } catch (e) {
+          showErr(e);
+        }
       } else {
         currentBalance = 0;
         userChip.textContent = "लॉगिन नाही";
@@ -228,17 +241,19 @@
     document.getElementById("loginBtn").addEventListener("click", async () => {
       const em = document.getElementById("emailInput").value.trim();
       const pw = document.getElementById("passInput").value;
+      if (!em || !pw) return setMsg("ईमेल आणि पासवर्ड भरा.", true);
       try {
         await signInWithEmailAndPassword(auth, em, pw);
         setMsg("लॉगिन यशस्वी झाले.");
       } catch (e) {
-        setMsg(e.message, true);
+        showErr(e);
       }
     });
 
     document.getElementById("signupBtn").addEventListener("click", async () => {
       const em = document.getElementById("emailInput").value.trim();
       const pw = document.getElementById("passInput").value;
+      if (!em || pw.length < 6) return setMsg("वैध ईमेल आणि किमान ६ अक्षरांचा पासवर्ड टाका.", true);
       try {
         const cred = await createUserWithEmailAndPassword(auth, em, pw);
         await setDoc(doc(db, "wallets", cred.user.email.toLowerCase()), {
@@ -247,7 +262,7 @@
         });
         setMsg("नवीन रिटेलर ID तयार झाला.");
       } catch (e) {
-        setMsg(e.message, true);
+        showErr(e);
       }
     });
 
@@ -264,17 +279,21 @@
       const amt = Number(document.getElementById("retAmt").value);
       if (!target || !amt || amt <= 0) return setMsg("वैध रिटेलर ईमेल आणि रक्कम टाका.", true);
 
-      const ref = doc(db, "wallets", target);
-      const snap = await getDoc(ref);
-      if (!snap.exists()) {
-        await setDoc(ref, { email: target, balance: amt });
-      } else {
-        await updateDoc(ref, { balance: increment(amt) });
+      try {
+        const ref = doc(db, "wallets", target);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          await setDoc(ref, { email: target, balance: amt });
+        } else {
+          await updateDoc(ref, { balance: increment(amt) });
+        }
+        if (target === currentUser.email.toLowerCase()) {
+          await loadUserWallet(currentUser);
+        }
+        setMsg(`${target} यांच्या वॉलेटमध्ये ₹${amt} जमा केले.`);
+      } catch (e) {
+        showErr(e);
       }
-      if (target === currentUser.email.toLowerCase()) {
-        await loadUserWallet(currentUser);
-      }
-      setMsg(`${target} यांच्या वॉलेटमध्ये ₹${amt} जमा केले.`);
     });
 
     window.openService = async function (id) {
@@ -283,14 +302,18 @@
       if (!currentUser) return setMsg("सेवा वापरण्यासाठी प्रथम लॉगिन करा.", true);
       if (currentBalance < svc.fee) return setMsg(`अपुरे बॅलन्स (₹${currentBalance}). '${svc.name}' साठी ₹${svc.fee} हवेत.`, true);
 
-      const ref = doc(db, "wallets", currentUser.email.toLowerCase());
-      await updateDoc(ref, { balance: increment(-svc.fee) });
-      await loadUserWallet(currentUser);
+      try {
+        const ref = doc(db, "wallets", currentUser.email.toLowerCase());
+        await updateDoc(ref, { balance: increment(-svc.fee) });
+        await loadUserWallet(currentUser);
 
-      document.getElementById("workTitle").textContent = `${svc.name} (₹${svc.fee})`;
-      document.getElementById("workPreview").textContent = "इमेज निवडून प्रिंट तयार करा";
-      document.getElementById("workModal").classList.add("open");
-      setMsg(`'${svc.name}' सुरू झाले (₹${svc.fee} वजा).`);
+        document.getElementById("workTitle").textContent = `${svc.name} (₹${svc.fee})`;
+        document.getElementById("workPreview").textContent = "इमेज निवडून प्रिंट तयार करा";
+        document.getElementById("workModal").classList.add("open");
+        setMsg(`'${svc.name}' सुरू झाले (₹${svc.fee} वजा).`);
+      } catch (e) {
+        showErr(e);
+      }
     };
 
     document.getElementById("workFile").addEventListener("change", (e) => {
