@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Digital Print — Top Print Portal Dashboard</title>
+  <title>Smart Digital Print — Top Print Portal Dashboard (v8)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -84,7 +84,6 @@
     .portal-shell { display: none; min-height: 100vh; }
     .portal-shell.active { display: grid; grid-template-columns: 248px 1fr; }
 
-    /* LEFT SIDEBAR */
     .sidebar {
       background: var(--sidebar-bg);
       color: #ffffff;
@@ -139,7 +138,6 @@
       padding: 2px 7px; border-radius: 999px;
     }
 
-    /* RIGHT MAIN CONTENT */
     .main-area { display: flex; flex-direction: column; min-width: 0; }
 
     .topbar {
@@ -183,12 +181,17 @@
 
     .content-wrap { padding: 16px 18px 28px; display: flex; flex-direction: column; gap: 14px; max-width: 1420px; width: 100%; }
 
-    /* SEARCH & NOTEPAD ROW */
     .top-tools-grid {
       display: grid;
       grid-template-columns: 1.55fr 0.75fr;
       gap: 14px;
       align-items: stretch;
+    }
+
+    .wallet-referral-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
     }
 
     .panel-card {
@@ -218,7 +221,29 @@
       padding: 8px 10px; font-size: 12.5px; resize: vertical; background: #fffbeb; color: #1e293b; outline: none;
     }
 
-    /* ADMIN CREDIT BAR */
+    .card-sec-title { font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+    .card-sec-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+    .quick-amt-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .amt-chip {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8;
+      padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .amt-chip:hover { background: #dbeafe; }
+
+    .inline-form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .box-input {
+      flex: 1; min-width: 140px; padding: 8px 11px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13px; outline: none;
+    }
+    .box-input:focus { border-color: var(--blue-btn); }
+
+    .ref-code-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #f5f3ff; border: 1px dashed #8b5cf6; border-radius: 9px;
+      padding: 8px 12px; margin-bottom: 10px;
+    }
+    .ref-code-text { font-size: 13.5px; font-weight: 800; color: #5b21b6; letter-spacing: 0.5px; }
+
     .admin-strip {
       display: none;
       background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px;
@@ -229,7 +254,6 @@
     .admin-inp { padding: 7px 10px; border: 1px solid #d97706; border-radius: 8px; font-size: 12.5px; background: #fff; }
     .btn-credit { background: #059669; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 
-    /* SERVICES GRID */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
@@ -264,7 +288,6 @@
     .status-box.err { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
     .status-box.ok { display: block; background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
 
-    /* WORK MODAL & A4 PVC / PRINT PREVIEW */
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; place-items: center; z-index: 60; padding: 14px; }
     .modal-bg.open { display: grid; }
     .modal-box {
@@ -281,6 +304,8 @@
     }
     .pvc-card-frame img { width: 100%; height: 100%; object-fit: contain; }
     .btn-sec { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-green { background: #059669; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-purple { background: var(--purple-btn); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .btn-print { background: var(--blue-btn); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
 
     @media (max-width: 960px) {
@@ -289,7 +314,7 @@
       .sidebar { position: fixed; left: -260px; width: 248px; z-index: 50; transition: left 0.2s; }
       .sidebar.open { left: 0; }
       .mobile-menu-btn { display: inline-block; }
-      .top-tools-grid { grid-template-columns: 1fr; }
+      .top-tools-grid, .wallet-referral-grid { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -373,7 +398,7 @@
       </div>
 
       <button class="nav-btn active" data-filter="All">🏠 Dashboard</button>
-      <button class="nav-btn" data-filter="Wallet">💰 Add Wallet <span class="wallet-badge-instant" style="margin-left:auto;">Instant</span></button>
+      <button class="nav-btn" data-filter="Wallet">💰 Add Wallet <span class="wallet-badge-instant" style="margin-left:auto;">Self</span></button>
 
       <div class="wallet-side-card">
         <span style="font-size:11.5px;font-weight:700;color:#d1fae5;">बॅलन्स</span>
@@ -396,13 +421,13 @@
         <div class="topbar-left">
           <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
           <div>
-            <div class="page-heading">Dashboard (v7)</div>
+            <div class="page-heading">Dashboard (v8)</div>
             <div class="page-sub">नितीन कृषी केंद्र व डिजिटल सेवा पोर्टल • बामणपल्ली, भामरागड</div>
           </div>
         </div>
 
         <div class="topbar-right">
-          <div class="clock-pill" id="liveClock">13-12-2026 • 09:47 PM</div>
+          <div class="clock-pill" id="liveClock">13-12-2026 • 10:06 PM</div>
           <div class="wallet-pill" id="topWalletVal">💰 वॉलेट: ₹0</div>
           <div class="user-pill" id="userChip">User</div>
           <button class="btn-logout" id="logoutBtn">लॉगआउट</button>
@@ -410,6 +435,7 @@
       </header>
 
       <div class="content-wrap">
+        <!-- SEARCH & NOTEPAD -->
         <div class="top-tools-grid">
           <div class="panel-card">
             <div class="search-title">🔍 Find Your Service — Instant Search</div>
@@ -433,6 +459,40 @@
               <button class="btn-sec" id="clearNoteBtn" style="padding:3px 8px;font-size:11px;">Clear</button>
             </div>
             <textarea id="tempNotepad" class="notepad-area" placeholder="ग्राहकाचा संदर्भ क्रमांक, मोबाईल किंवा तात्पुरती नोंद येथे लिहा..."></textarea>
+          </div>
+        </div>
+
+        <!-- SELF WALLET TOP-UP & REFERRAL CODE -->
+        <div class="wallet-referral-grid" id="walletReferralSection">
+          <div class="panel-card">
+            <div class="card-sec-title">💳 स्वतःच्या वॉलेटमध्ये रक्कम भरा (Self Add Wallet)</div>
+            <div class="card-sec-sub">रक्कम निवडा किंवा टाका आणि <strong>Add to My Wallet</strong> दाबा.</div>
+            <div class="quick-amt-row">
+              <button type="button" class="amt-chip" data-amt="50">+ ₹50</button>
+              <button type="button" class="amt-chip" data-amt="100">+ ₹100</button>
+              <button type="button" class="amt-chip" data-amt="200">+ ₹200</button>
+              <button type="button" class="amt-chip" data-amt="500">+ ₹500</button>
+            </div>
+            <div class="inline-form-row">
+              <input type="number" id="selfAddAmt" class="box-input" placeholder="रक्कम ₹ (उदा. 100)" min="1" />
+              <button type="button" class="btn-green" id="selfAddBtn">Add to My Wallet</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="card-sec-title">🎁 रेफरल कोड (Referral Code &amp; Bonus)</div>
+            <div class="card-sec-sub">तुमचा स्वतःचा रेफरल कोड इतरांना शेअर करा किंवा इतरांचा कोड वापरून ₹25 बोनस मिळवा (एकदाच).</div>
+            <div class="ref-code-box">
+              <div>
+                <span style="font-size:11px;color:#5b21b6;font-weight:700;display:block;">तुमचा रेफरल कोड:</span>
+                <span class="ref-code-text" id="myReferralCode">SDP-LOADING</span>
+              </div>
+              <button type="button" class="btn-sec" id="copyRefBtn" style="padding:5px 10px;font-size:11.5px;">Copy</button>
+            </div>
+            <div class="inline-form-row">
+              <input type="text" id="applyRefInput" class="box-input" placeholder="रेफरल कोड टाका (उदा. SDP-RAGHUP)" />
+              <button type="button" class="btn-purple" id="applyRefBtn">Apply Code</button>
+            </div>
           </div>
         </div>
 
@@ -505,7 +565,11 @@
       getDoc,
       setDoc,
       updateDoc,
-      increment
+      increment,
+      collection,
+      query,
+      where,
+      getDocs
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -519,6 +583,7 @@
     };
 
     const ADMIN_EMAIL = "raghupati789@gmail.com";
+    const REFERRAL_BONUS = 25;
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -538,6 +603,8 @@
 
     let currentUser = null;
     let currentBalance = 0;
+    let currentReferralCode = "";
+    let referralUsed = false;
     let isSignupMode = false;
     let activeCategory = "All";
 
@@ -561,7 +628,6 @@
     updateClock();
     setInterval(updateClock, 30000);
 
-    // Notepad persistence
     const noteArea = document.getElementById("tempNotepad");
     noteArea.value = localStorage.getItem("sdp_temp_note") || "";
     noteArea.addEventListener("input", () => localStorage.setItem("sdp_temp_note", noteArea.value));
@@ -579,6 +645,42 @@
       currentBalance = Number(amount || 0);
       topWalletVal.textContent = `💰 वॉलेट: ₹${currentBalance}`;
       sideWalletVal.textContent = `₹${currentBalance}`;
+    }
+
+    function generateCodeFromEmail(email) {
+      const prefix = email.split("@")[0].replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 6) || "SDP";
+      const suffix = String(Math.abs(email.split("").reduce((a, c) => ((a << 5) - a) + c.charCodeAt(0), 0)) % 900 + 100);
+      return `SDP-${prefix}${suffix}`;
+    }
+
+    async function ensureUserWalletDoc(email) {
+      const cleanEmail = email.toLowerCase();
+      const ref = doc(db, "wallets", cleanEmail);
+      const snap = await getDoc(ref);
+      const defaultCode = generateCodeFromEmail(cleanEmail);
+
+      if (!snap.exists()) {
+        const initData = {
+          email: cleanEmail,
+          balance: 0,
+          referralCode: defaultCode,
+          referralUsed: false
+        };
+        await setDoc(ref, initData);
+        currentReferralCode = defaultCode;
+        referralUsed = false;
+        setWalletUI(0);
+      } else {
+        const data = snap.data();
+        const code = data.referralCode || defaultCode;
+        if (!data.referralCode) {
+          await updateDoc(ref, { referralCode: code, referralUsed: Boolean(data.referralUsed) });
+        }
+        currentReferralCode = code;
+        referralUsed = Boolean(data.referralUsed);
+        setWalletUI(data.balance || 0);
+      }
+      document.getElementById("myReferralCode").textContent = currentReferralCode;
     }
 
     document.getElementById("togglePass").addEventListener("click", () => {
@@ -618,10 +720,7 @@
       try {
         if (isSignupMode) {
           const cred = await createUserWithEmailAndPassword(auth, em, pw);
-          await setDoc(doc(db, "wallets", cred.user.email.toLowerCase()), {
-            email: cred.user.email.toLowerCase(),
-            balance: 0
-          });
+          await ensureUserWalletDoc(cred.user.email);
         } else {
           await signInWithEmailAndPassword(auth, em, pw);
         }
@@ -629,17 +728,6 @@
         setBoxMsg(loginStatusBox, err.message, true);
       }
     });
-
-    async function loadUserWallet(user) {
-      const ref = doc(db, "wallets", user.email.toLowerCase());
-      const snap = await getDoc(ref);
-      if (!snap.exists()) {
-        await setDoc(ref, { email: user.email.toLowerCase(), balance: 0 });
-        setWalletUI(0);
-      } else {
-        setWalletUI(snap.data().balance || 0);
-      }
-    }
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
@@ -649,12 +737,14 @@
         userChip.textContent = user.email.split("@")[0];
         adminStrip.classList.toggle("show", user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
         try {
-          await loadUserWallet(user);
+          await ensureUserWalletDoc(user.email);
         } catch (e) {
           setBoxMsg(dashStatusBox, e.message, true);
         }
       } else {
         setWalletUI(0);
+        currentReferralCode = "";
+        referralUsed = false;
         portalShell.classList.remove("active");
         loginScreen.classList.remove("hidden");
       }
@@ -665,6 +755,75 @@
       setBoxMsg(loginStatusBox, "लॉगआउट झाले.");
     });
 
+    // Quick amount chips for self top-up
+    document.querySelectorAll(".amt-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.getElementById("selfAddAmt").value = chip.dataset.amt;
+      });
+    });
+
+    // Retailer self wallet add
+    document.getElementById("selfAddBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      const amt = Number(document.getElementById("selfAddAmt").value);
+      if (!amt || amt <= 0) return setBoxMsg(dashStatusBox, "कृपया वैध रक्कम (₹) टाका.", true);
+
+      try {
+        const ref = doc(db, "wallets", currentUser.email.toLowerCase());
+        await updateDoc(ref, { balance: increment(amt) });
+        await ensureUserWalletDoc(currentUser.email);
+        document.getElementById("selfAddAmt").value = "";
+        setBoxMsg(dashStatusBox, `तुमच्या वॉलेटमध्ये ₹${amt} जमा झाले! नवीन बॅलन्स: ₹${currentBalance}.`);
+      } catch (e) {
+        setBoxMsg(dashStatusBox, e.message, true);
+      }
+    });
+
+    // Copy own referral code
+    document.getElementById("copyRefBtn").addEventListener("click", async () => {
+      if (!currentReferralCode) return;
+      try {
+        await navigator.clipboard.writeText(currentReferralCode);
+        setBoxMsg(dashStatusBox, `रेफरल कोड '${currentReferralCode}' कॉपी केला.`);
+      } catch {
+        setBoxMsg(dashStatusBox, `तुमचा रेफरल कोड: ${currentReferralCode}`);
+      }
+    });
+
+    // Apply referral code
+    document.getElementById("applyRefBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      if (referralUsed) {
+        return setBoxMsg(dashStatusBox, "तुम्ही आधीच एका रेफरल कोडचा लाभ घेतला आहे.", true);
+      }
+      const codeInput = document.getElementById("applyRefInput").value.trim().toUpperCase();
+      if (!codeInput) return setBoxMsg(dashStatusBox, "कृपया रेफरल कोड टाका.", true);
+      if (codeInput === currentReferralCode) {
+        return setBoxMsg(dashStatusBox, "तुम्ही स्वतःचा रेफरल कोड वापरू शकत नाही.", true);
+      }
+
+      try {
+        const q = query(collection(db, "wallets"), where("referralCode", "==", codeInput));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          return setBoxMsg(dashStatusBox, "हा रेफरल कोड आढळला नाही.", true);
+        }
+
+        const referrerDoc = snap.docs[0];
+        const myRef = doc(db, "wallets", currentUser.email.toLowerCase());
+
+        await updateDoc(referrerDoc.ref, { balance: increment(REFERRAL_BONUS) });
+        await updateDoc(myRef, { balance: increment(REFERRAL_BONUS), referralUsed: true });
+
+        await ensureUserWalletDoc(currentUser.email);
+        document.getElementById("applyRefInput").value = "";
+        setBoxMsg(dashStatusBox, `कोड '${codeInput}' लागू झाला! तुम्हाला आणि रेफररला प्रत्येकी ₹${REFERRAL_BONUS} बोनस मिळाला.`);
+      } catch (e) {
+        setBoxMsg(dashStatusBox, e.message, true);
+      }
+    });
+
+    // Admin wallet credit
     document.getElementById("creditBtn").addEventListener("click", async () => {
       if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
         return setBoxMsg(dashStatusBox, "फक्त अ‍ॅडमिन वॉलेट जमा करू शकतो.", true);
@@ -674,15 +833,11 @@
       if (!target || !amt || amt <= 0) return setBoxMsg(dashStatusBox, "वैध रिटेलर ईमेल आणि रक्कम टाका.", true);
 
       try {
+        await ensureUserWalletDoc(target);
         const ref = doc(db, "wallets", target);
-        const snap = await getDoc(ref);
-        if (!snap.exists()) {
-          await setDoc(ref, { email: target, balance: amt });
-        } else {
-          await updateDoc(ref, { balance: increment(amt) });
-        }
+        await updateDoc(ref, { balance: increment(amt) });
         if (target === currentUser.email.toLowerCase()) {
-          await loadUserWallet(currentUser);
+          await ensureUserWalletDoc(currentUser.email);
         }
         setBoxMsg(dashStatusBox, `${target} यांच्या वॉलेटमध्ये ₹${amt} जमा केले.`);
       } catch (e) {
@@ -700,7 +855,7 @@
       try {
         const ref = doc(db, "wallets", currentUser.email.toLowerCase());
         await updateDoc(ref, { balance: increment(-svc.fee) });
-        await loadUserWallet(currentUser);
+        await ensureUserWalletDoc(currentUser.email);
 
         document.getElementById("workTitle").textContent = `${svc.name} (₹${svc.fee})`;
         document.getElementById("workPreview").innerHTML = "इमेज निवडून प्रिंट लेआउट तपासा";
@@ -737,7 +892,6 @@
       document.getElementById("workModal").classList.remove("open");
     });
 
-    // Filtering & Search
     function renderServices() {
       const q = document.getElementById("serviceSearch").value.trim().toLowerCase();
       const filtered = services.filter((s) => {
@@ -773,7 +927,7 @@
         btn.classList.add("active");
         const f = btn.dataset.filter;
         if (f === "Wallet") {
-          document.getElementById("retEmail").focus();
+          document.getElementById("selfAddAmt").focus();
           return;
         }
         activeCategory = f;
