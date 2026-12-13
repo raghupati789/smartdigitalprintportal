@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Digital Print — Top Print Portal Dashboard (v9)</title>
+  <title>Smart Digital Print — Top Print Portal Dashboard (v10)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -225,7 +225,7 @@
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; place-items: center; z-index: 60; padding: 14px; }
     .modal-bg.open { display: grid; }
     .modal-box {
-      background: #fff; border-radius: 14px; width: 100%; max-width: 820px;
+      background: #fff; border-radius: 14px; width: 100%; max-width: 840px;
       padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto;
     }
     .svc-banner {
@@ -241,29 +241,29 @@
       border-radius: 8px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
     }
 
-    /* PVC Layout */
-    .pvc-pair { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+    /* PVC Layout (Exact 85.6mm x 54mm with cut border for A4 260 GSM Lamination) */
+    .pvc-pair { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; }
     .pvc-card {
-      width: 324px; height: 204px; border: 1.5px solid #1e293b; border-radius: 10px;
-      background: #f8fafc; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+      width: 85.6mm; height: 54mm; border: 1px dashed #0f172a; border-radius: 3mm;
+      background: #ffffff; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative;
     }
-    .pvc-card img { width: 100%; height: 100%; object-fit: contain; }
+    .pvc-card img { width: 100%; height: 100%; object-fit: fill; }
     .pvc-caption {
-      font-size: 10px; font-weight: 700; background: rgba(15,23,42,0.75); color: #fff;
+      font-size: 9px; font-weight: 700; background: rgba(15,23,42,0.8); color: #fff;
       padding: 2px 6px; text-align: center;
     }
 
     /* Passport Photo Grid */
-    .photo-grid { display: grid; gap: 8px; justify-content: center; }
+    .photo-grid { display: grid; gap: 6px; justify-content: center; }
     .photo-tile {
-      width: 82px; height: 102px; border: 1px solid #334155; background: #f8fafc;
+      width: 35mm; height: 45mm; border: 1px solid #334155; background: #f8fafc;
       overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #64748b;
     }
     .photo-tile img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Slip / Document Layout */
     .slip-box {
-      width: 100%; max-width: 540px; border: 1.5px solid #0f172a; border-radius: 8px;
+      width: 100%; max-width: 560px; border: 1.5px solid #0f172a; border-radius: 8px;
       padding: 14px 16px; text-align: left; background: #fff;
     }
     .slip-head { font-size: 14px; font-weight: 800; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; margin-bottom: 8px; }
@@ -286,7 +286,7 @@
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
-      #printArea { position: fixed; inset: 0; background: #fff; padding: 16px; border: none; }
+      #printArea { position: fixed; inset: 0; background: #fff; padding: 10mm; border: none; justify-content: flex-start; }
       .no-print { display: none !important; }
     }
   </style>
@@ -387,13 +387,13 @@
         <div class="topbar-left">
           <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
           <div>
-            <div class="page-heading">Dashboard (v9)</div>
+            <div class="page-heading">Dashboard (v10)</div>
             <div class="page-sub">नितीन कृषी केंद्र व डिजिटल सेवा पोर्टल • बामणपल्ली, भामरागड</div>
           </div>
         </div>
 
         <div class="topbar-right">
-          <div class="clock-pill" id="liveClock">13-12-2026 • 10:16 PM</div>
+          <div class="clock-pill" id="liveClock">13-12-2026 • 11:17 PM</div>
           <div class="wallet-pill" id="topWalletVal">💰 वॉलेट: ₹0</div>
           <div class="user-pill" id="userChip">User</div>
           <button class="btn-logout" id="logoutBtn">लॉगआउट</button>
@@ -488,15 +488,11 @@
       </div>
 
       <div class="no-print svc-banner" id="svcBanner"></div>
-
-      <!-- Dynamic Controls per Service Mode -->
       <div class="no-print controls-grid" id="dynamicControls"></div>
-
-      <!-- Print Preview Area -->
       <div id="printArea" class="print-sheet"></div>
 
       <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;">
-        <button class="btn-print" onclick="window.print()">🖨️ प्रिंट करा</button>
+        <button class="btn-print" onclick="window.print()">🖨️ प्रिंट करा (A4 / Epson)</button>
       </div>
     </div>
   </div>
@@ -540,21 +536,18 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    /*
-     * नवीन सेवा जोडण्यासाठी फक्त या 'services' अ‍ॅरेमध्ये एक नवीन ऑब्जेक्ट जोडा:
-     * mode पर्याय: "pvc" (Front+Back PVC कार्ड), "photo" (Passport Photo Sheet), "slip" (अर्ज/पावती/दस्तऐवज)
-     */
     const services = [
-      { id: 1, cat: "Aadhaar", badge: "Aadhaar", mode: "pvc", name: "Aadhaar PVC Instant", desc: "आधार कार्ड Front व Back PVC आकारात प्रिंट करा.", fee: 20, hint: "आधार कार्डाची समोरची आणि मागची इमेज निवडून PVC / A4 शीटवर प्रिंट करा." },
-      { id: 2, cat: "Aadhaar", badge: "Aadhaar", mode: "slip", name: "Aadhaar No to Aadhaar PDF Instant", desc: "आधार क्रमांक / नोंदणी तपशील पावती व प्रिंट तयार करा.", fee: 15, hint: "ग्राहकाचे नाव, संदर्भ क्रमांक आणि आधार/नोंदणी तपशील भरून प्रिंट पावती तयार करा." },
+      { id: 1, cat: "Aadhaar", badge: "Aadhaar", mode: "pvc", name: "Aadhaar PVC Instant", desc: "आधार कार्ड Front व Back अचूक मापावर (85.6×54 mm) प्रिंट करा.", fee: 20, hint: "A4 260 GSM ग्लॉसी पेपरवर प्रिंट करून लॅमिनेशन व कट-मार्कनुसार कापा." },
+      { id: 2, cat: "Aadhaar", badge: "Aadhaar", mode: "slip", name: "Aadhaar No to Aadhaar PDF Instant", desc: "आधार क्रमांक / नोंदणी तपशील पावती व प्रिंट तयार करा.", fee: 15, hint: "ग्राहकाचे नाव, संदर्भ क्रमांक आणि आधार तपशील भरून पावती प्रिंट करा." },
       { id: 3, cat: "Voter", badge: "Voter", mode: "slip", name: "Voter Mobile Link Instant", desc: "मतदार ओळखपत्र व मोबाईल लिंक अर्ज/पावती तयार करा.", fee: 15, hint: "EPIC क्रमांक, मोबाईल क्रमांक व मतदाराचे नाव टाकून प्रिंट स्लिप तयार करा." },
-      { id: 4, cat: "Voter", badge: "Voter", mode: "slip", name: "Voter Mobile OTP Se Link", desc: "OTP लिंक व मतदार नोंदणी प्रिंट लेआउट.", fee: 15, hint: "मतदार तपशील व संदर्भ क्रमांक नोंदवून प्रिंट तयार करा." },
-      { id: 5, cat: "Farmer", badge: "Farmer", mode: "pvc", name: "Farmer ID Card Print", desc: "अ‍ॅग्रीस्टॅक / शेतकरी ओळखपत्र PVC कार्ड प्रिंट.", fee: 15, hint: "शेतकऱ्याचे ओळखपत्र / Farmer ID कार्ड इमेज PVC मापावर प्रिंट करा." },
-      { id: 6, cat: "PAN", badge: "PAN", mode: "pvc", name: "PAN Card PVC & Print", desc: "पॅन कार्ड Front व Back PVC आकारात प्रिंट करा.", fee: 20, hint: "PAN कार्डाची Front व Back इमेज निवडून PVC कार्ड प्रिंटसाठी तयार करा." },
-      { id: 7, cat: "Ration", badge: "Ration", mode: "slip", name: "Ration Card & Slip Print", desc: "रेशन कार्ड / शिधापत्रिका तपशील व पावती प्रिंट.", fee: 10, hint: "रेशन कार्ड क्रमांक व कुटुंब प्रमुखाचे नाव टाकून प्रिंट तयार करा." },
-      { id: 8, cat: "Vehicle", badge: "RC / DL", mode: "pvc", name: "RC / Driving Licence Print", desc: "वाहन RC किंवा लायसन्स कार्ड PVC प्रिंट लेआउट.", fee: 20, hint: "RC किंवा Driving Licence कार्डची इमेज PVC मापावर प्रिंट करा." },
-      { id: 9, cat: "Print", badge: "Print", mode: "photo", name: "Passport Photo Sheet", desc: "ग्राहकाचा पासपोर्ट फोटो 4/8/12/24 कॉपी शीट तयार करा.", fee: 15, hint: "फोटो निवडून 4, 8, 12 किंवा 24 कॉपीची A4 260 GSM शीट तयार करा." },
-      { id: 10, cat: "Other", badge: "Other", mode: "slip", name: "Document / Bill Print", desc: "कृषी बिल, पावती किंवा दस्तऐवज प्रिंट तयार करा.", fee: 10, hint: "बिल/दस्तऐवज क्रमांक, नाव आणि इमेज/तपशील टाकून प्रिंट तयार करा." }
+      { id: 4, cat: "Voter", badge: "Voter", mode: "pvc", name: "Voter EPIC PVC Card Print", desc: "मतदार ओळखपत्र (EPIC) Front + Back PVC आकारात प्रिंट.", fee: 20, hint: "Voter ID कार्डाची समोरची व मागची इमेज निवडून प्रिंट तयार करा." },
+      { id: 5, cat: "Farmer", badge: "Farmer", mode: "pvc", name: "Farmer ID Card Print", desc: "अ‍ॅग्रीस्टॅक / शेतकरी ओळखपत्र PVC कार्ड प्रिंट.", fee: 15, hint: "शेतकरी ओळखपत्र (Farmer ID) कार्ड इमेज PVC मापावर प्रिंट करा." },
+      { id: 6, cat: "Farmer", badge: "Farmer", mode: "slip", name: "महिला शेतकरी प्रमाणपत्र प्रिंट", desc: "महिला शेतकरी प्रमाणपत्र व नोंदणी पावती प्रिंट.", fee: 15, hint: "शेतकरी महिलेचे नाव व प्रमाणपत्र क्रमांक भरून प्रिंट तयार करा." },
+      { id: 7, cat: "PAN", badge: "PAN", mode: "pvc", name: "PAN Card PVC & Print", desc: "पॅन कार्ड Front व Back PVC आकारात अचूक मापावर प्रिंट करा.", fee: 20, hint: "PAN कार्डाची Front व Back इमेज निवडून प्रिंटसाठी तयार करा." },
+      { id: 8, cat: "Ration", badge: "Ration", mode: "slip", name: "Ration Card & Slip Print", desc: "रेशन कार्ड / शिधापत्रिका तपशील व पावती प्रिंट.", fee: 10, hint: "रेशन कार्ड क्रमांक व कुटुंब प्रमुखाचे नाव टाकून प्रिंट तयार करा." },
+      { id: 9, cat: "Vehicle", badge: "RC / DL", mode: "pvc", name: "RC / Driving Licence Print", desc: "वाहन RC किंवा लायसन्स कार्ड PVC प्रिंट लेआउट.", fee: 20, hint: "RC किंवा Driving Licence कार्डची इमेज PVC मापावर प्रिंट करा." },
+      { id: 10, cat: "Print", badge: "Print", mode: "photo", name: "Passport Photo Sheet", desc: "ग्राहकाचा पासपोर्ट फोटो 4/8/12/24 कॉपी शीट तयार करा.", fee: 15, hint: "फोटो निवडून 4, 8, 12 किंवा 24 कॉपीची A4 260 GSM शीट तयार करा." },
+      { id: 11, cat: "Other", badge: "Other", mode: "slip", name: "Document / Bill Print", desc: "कृषी बिल, पावती किंवा दस्तऐवज प्रिंट तयार करा.", fee: 10, hint: "बिल/दस्तऐवज क्रमांक, नाव आणि इमेज/तपशील टाकून प्रिंट तयार करा." }
     ];
 
     let currentUser = null;
@@ -564,7 +557,6 @@
     let isSignupMode = false;
     let activeCategory = "All";
 
-    // Modal state per service
     let activeService = null;
     let frontImgData = "";
     let backImgData = "";
@@ -805,7 +797,6 @@
     function renderModalControlsAndPreview() {
       if (!activeService) return;
       const ctrlBox = document.getElementById("dynamicControls");
-      const printArea = document.getElementById("printArea");
       document.getElementById("svcBanner").innerHTML = `<strong>${activeService.name} (${activeService.badge})</strong> — ${activeService.hint}`;
 
       if (activeService.mode === "pvc") {
@@ -843,10 +834,10 @@
           <div>
             <label class="ctrl-label">फोटो कॉपी संख्या</label>
             <select id="photoCountSel" class="ctrl-sel">
-              <option value="4" ${photoCountVal === 4 ? "selected" : ""}>4 Photos</option>
-              <option value="8" ${photoCountVal === 8 ? "selected" : ""}>8 Photos</option>
-              <option value="12" ${photoCountVal === 12 ? "selected" : ""}>12 Photos</option>
-              <option value="24" ${photoCountVal === 24 ? "selected" : ""}>24 Photos</option>
+              <option value="4" ${photoCountVal === 4 ? "selected" : ""}>4 Photos (35×45 mm)</option>
+              <option value="8" ${photoCountVal === 8 ? "selected" : ""}>8 Photos (35×45 mm)</option>
+              <option value="12" ${photoCountVal === 12 ? "selected" : ""}>12 Photos (35×45 mm)</option>
+              <option value="24" ${photoCountVal === 24 ? "selected" : ""}>24 Photos (35×45 mm)</option>
             </select>
           </div>
           <div>
@@ -904,20 +895,20 @@
 
       if (activeService.mode === "pvc") {
         printArea.innerHTML = `
-          <div style="font-size:12px;font-weight:700;color:#334155;">${activeService.name} — PVC Print Sheet (85.6 × 54 mm)</div>
+          <div class="no-print" style="font-size:12px;font-weight:700;color:#334155;">${activeService.name} — A4 260 GSM Cut-Size (85.6 × 54 mm)</div>
           <div class="pvc-pair">
             <div class="pvc-card">
               ${frontImgData ? `<img src="${frontImgData}" alt="Front"/>` : `<div style="margin:auto;font-size:12px;color:#64748b;">FRONT SIDE IMAGE</div>`}
-              <div class="pvc-caption">FRONT • ${holderNameVal || activeService.name}</div>
+              ${!frontImgData ? `<div class="pvc-caption">FRONT • ${holderNameVal || activeService.name}</div>` : ""}
             </div>
             <div class="pvc-card">
               ${backImgData ? `<img src="${backImgData}" alt="Back"/>` : `<div style="margin:auto;font-size:12px;color:#64748b;">BACK SIDE IMAGE</div>`}
-              <div class="pvc-caption">BACK • ${activeService.badge}</div>
+              ${!backImgData ? `<div class="pvc-caption">BACK • ${activeService.badge}</div>` : ""}
             </div>
           </div>
         `;
       } else if (activeService.mode === "photo") {
-        const cols = photoCountVal >= 12 ? "repeat(6, 82px)" : "repeat(4, 82px)";
+        const cols = photoCountVal >= 12 ? "repeat(6, 35mm)" : "repeat(4, 35mm)";
         const tiles = Array.from({ length: photoCountVal })
           .map(
             () => `
@@ -928,7 +919,7 @@
           )
           .join("");
         printArea.innerHTML = `
-          <div style="font-size:12px;font-weight:700;color:#334155;">Passport Photo Sheet (${photoCountVal} Copies) ${holderNameVal ? "• " + holderNameVal : ""}</div>
+          <div class="no-print" style="font-size:12px;font-weight:700;color:#334155;">Passport Photo Sheet (${photoCountVal} Copies) ${holderNameVal ? "• " + holderNameVal : ""}</div>
           <div class="photo-grid" style="grid-template-columns:${cols};">${tiles}</div>
         `;
       } else {
