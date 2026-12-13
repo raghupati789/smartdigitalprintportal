@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Digital Print — Top Print Portal Dashboard (v8)</title>
+  <title>Smart Digital Print — Top Print Portal Dashboard (v9)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    /* ================= FIRST PAGE: FULL-SCREEN LOGIN ================= */
+    /* ================= 1. LOGIN SCREEN ================= */
     .login-screen {
       min-height: 100vh;
       display: grid;
@@ -80,21 +80,13 @@
     .divider { height: 1px; background: #e2e8f0; margin: 14px 0 10px; }
     .switch-row { text-align: center; font-size: 12.5px; color: #475569; }
 
-    /* ================= SECOND VIEW: PORTAL SHELL ================= */
+    /* ================= 2. PORTAL SHELL ================= */
     .portal-shell { display: none; min-height: 100vh; }
     .portal-shell.active { display: grid; grid-template-columns: 248px 1fr; }
 
     .sidebar {
-      background: var(--sidebar-bg);
-      color: #ffffff;
-      padding: 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
+      background: var(--sidebar-bg); color: #ffffff; padding: 16px 12px;
+      display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
     }
     .side-brand {
       display: flex; align-items: center; gap: 10px;
@@ -112,7 +104,6 @@
       width: 100%; background: transparent; border: none; color: #f3e8ff;
       padding: 9px 11px; border-radius: 9px; font-size: 13px; font-weight: 600;
       display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left;
-      transition: background 0.15s;
     }
     .nav-btn:hover { background: var(--sidebar-hover); }
     .nav-btn.active { background: var(--sidebar-active); color: #ffffff; box-shadow: inset 3px 0 0 #38bdf8; }
@@ -123,14 +114,8 @@
     }
 
     .wallet-side-card {
-      margin-top: 4px;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(110, 231, 183, 0.35);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-top: 4px; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(110, 231, 183, 0.35);
+      border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center;
     }
     .wallet-side-val { font-size: 15px; font-weight: 800; color: #a7f3d0; }
     .wallet-badge-instant {
@@ -141,17 +126,9 @@
     .main-area { display: flex; flex-direction: column; min-width: 0; }
 
     .topbar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 25;
+      background: #ffffff; border-bottom: 1px solid var(--border); padding: 10px 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 25;
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; }
     .mobile-menu-btn {
@@ -162,44 +139,22 @@
     .page-sub { font-size: 11.5px; color: var(--muted); }
 
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .clock-pill {
-      background: #f1f5f9; border: 1px solid #cbd5e1; color: #1e293b;
-      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
-    }
-    .wallet-pill {
-      background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46;
-      padding: 5px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 800;
-    }
-    .user-pill {
-      background: #1e1b4b; color: #ffffff; padding: 5px 11px;
-      border-radius: 999px; font-size: 12px; font-weight: 600;
-    }
-    .btn-logout {
-      background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;
-      padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .clock-pill { background: #f1f5f9; border: 1px solid #cbd5e1; color: #1e293b; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .wallet-pill { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; padding: 5px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 800; }
+    .user-pill { background: #1e1b4b; color: #ffffff; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .btn-logout { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
     .content-wrap { padding: 16px 18px 28px; display: flex; flex-direction: column; gap: 14px; max-width: 1420px; width: 100%; }
 
-    .top-tools-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 0.75fr;
-      gap: 14px;
-      align-items: stretch;
-    }
-
-    .wallet-referral-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
+    .top-tools-grid { display: grid; grid-template-columns: 1.55fr 0.75fr; gap: 14px; align-items: stretch; }
+    .wallet-referral-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
     .panel-card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .search-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .search-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
     .search-input-box {
       width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1;
       border-radius: 10px; font-size: 13.5px; outline: none; margin-bottom: 10px;
@@ -228,25 +183,17 @@
       background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8;
       padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .amt-chip:hover { background: #dbeafe; }
-
     .inline-form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .box-input {
-      flex: 1; min-width: 140px; padding: 8px 11px; border: 1px solid #cbd5e1;
-      border-radius: 8px; font-size: 13px; outline: none;
-    }
-    .box-input:focus { border-color: var(--blue-btn); }
+    .box-input { flex: 1; min-width: 140px; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; }
 
     .ref-code-box {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #f5f3ff; border: 1px dashed #8b5cf6; border-radius: 9px;
-      padding: 8px 12px; margin-bottom: 10px;
+      background: #f5f3ff; border: 1px dashed #8b5cf6; border-radius: 9px; padding: 8px 12px; margin-bottom: 10px;
     }
-    .ref-code-text { font-size: 13.5px; font-weight: 800; color: #5b21b6; letter-spacing: 0.5px; }
+    .ref-code-text { font-size: 13.5px; font-weight: 800; color: #5b21b6; }
 
     .admin-strip {
-      display: none;
-      background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px;
+      display: none; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px;
       padding: 12px 16px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .admin-strip.show { display: flex; }
@@ -254,15 +201,10 @@
     .admin-inp { padding: 7px 10px; border: 1px solid #d97706; border-radius: 8px; font-size: 12.5px; background: #fff; }
     .btn-credit { background: #059669; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-      gap: 12px;
-    }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; }
     .svc-card {
       background: #ffffff; border: 1px solid var(--border); border-radius: 13px;
       padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
     .svc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .svc-badge {
@@ -271,38 +213,62 @@
     }
     .svc-name { font-size: 15px; font-weight: 800; color: #0f172a; }
     .svc-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
-    .svc-foot {
-      display: flex; justify-content: space-between; align-items: center;
-      border-top: 1px solid #f1f5f9; padding-top: 10px;
-    }
+    .svc-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 10px; }
     .fee-tag { font-size: 13px; font-weight: 800; color: #065f46; }
-    .btn-apply {
-      background: var(--purple-btn); color: #ffffff; border: none;
-      padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .btn-apply:hover { background: #5b21b6; }
+    .btn-apply { background: var(--purple-btn); color: #ffffff; border: none; padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 
-    .status-box {
-      font-size: 12.5px; padding: 9px 12px; border-radius: 9px; display: none; line-height: 1.45; word-break: break-word;
-    }
+    .status-box { font-size: 12.5px; padding: 9px 12px; border-radius: 9px; display: none; line-height: 1.45; word-break: break-word; }
     .status-box.err { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
     .status-box.ok { display: block; background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
 
+    /* ================= SERVICE-SPECIFIC MODAL ================= */
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; place-items: center; z-index: 60; padding: 14px; }
     .modal-bg.open { display: grid; }
     .modal-box {
-      background: #fff; border-radius: 14px; width: 100%; max-width: 780px;
+      background: #fff; border-radius: 14px; width: 100%; max-width: 820px;
       padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto;
     }
-    .a4-sheet {
+    .svc-banner {
+      background: #f5f3ff; border-left: 4px solid var(--purple-btn);
+      padding: 10px 12px; border-radius: 8px; font-size: 12.5px; color: #31105f;
+    }
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .ctrl-label { font-size: 11.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 4px; }
+    .ctrl-inp, .ctrl-sel { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; background: #fff; }
+
+    .print-sheet {
       width: 100%; min-height: 290px; background: #ffffff; border: 1px solid #94a3b8;
       border-radius: 8px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
     }
-    .pvc-card-frame {
-      width: 324px; height: 204px; border: 1.5px dashed #334155; border-radius: 10px;
-      background: #f8fafc; overflow: hidden; display: flex; align-items: center; justify-content: center;
+
+    /* PVC Layout */
+    .pvc-pair { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+    .pvc-card {
+      width: 324px; height: 204px; border: 1.5px solid #1e293b; border-radius: 10px;
+      background: #f8fafc; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative;
     }
-    .pvc-card-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .pvc-card img { width: 100%; height: 100%; object-fit: contain; }
+    .pvc-caption {
+      font-size: 10px; font-weight: 700; background: rgba(15,23,42,0.75); color: #fff;
+      padding: 2px 6px; text-align: center;
+    }
+
+    /* Passport Photo Grid */
+    .photo-grid { display: grid; gap: 8px; justify-content: center; }
+    .photo-tile {
+      width: 82px; height: 102px; border: 1px solid #334155; background: #f8fafc;
+      overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #64748b;
+    }
+    .photo-tile img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Slip / Document Layout */
+    .slip-box {
+      width: 100%; max-width: 540px; border: 1.5px solid #0f172a; border-radius: 8px;
+      padding: 14px 16px; text-align: left; background: #fff;
+    }
+    .slip-head { font-size: 14px; font-weight: 800; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; margin-bottom: 8px; }
+    .slip-row { font-size: 12.5px; margin-bottom: 5px; color: #1e293b; }
+
     .btn-sec { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .btn-green { background: #059669; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .btn-purple { background: var(--purple-btn); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
@@ -320,14 +286,14 @@
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
-      #printArea { position: fixed; inset: 0; background: #fff; padding: 16px; }
+      #printArea { position: fixed; inset: 0; background: #fff; padding: 16px; border: none; }
       .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= 1. FIRST PAGE: LOGIN SCREEN ================= -->
+  <!-- ================= 1. LOGIN SCREEN ================= -->
   <section class="login-screen" id="loginScreen">
     <div class="brand-side">
       <h1 class="brand-heading">
@@ -386,7 +352,7 @@
     </div>
   </section>
 
-  <!-- ================= 2. SECOND PAGE: PORTAL DASHBOARD ================= -->
+  <!-- ================= 2. PORTAL DASHBOARD ================= -->
   <div class="portal-shell" id="portalShell">
     <aside class="sidebar" id="sidebar">
       <div class="side-brand">
@@ -421,13 +387,13 @@
         <div class="topbar-left">
           <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
           <div>
-            <div class="page-heading">Dashboard (v8)</div>
+            <div class="page-heading">Dashboard (v9)</div>
             <div class="page-sub">नितीन कृषी केंद्र व डिजिटल सेवा पोर्टल • बामणपल्ली, भामरागड</div>
           </div>
         </div>
 
         <div class="topbar-right">
-          <div class="clock-pill" id="liveClock">13-12-2026 • 10:06 PM</div>
+          <div class="clock-pill" id="liveClock">13-12-2026 • 10:16 PM</div>
           <div class="wallet-pill" id="topWalletVal">💰 वॉलेट: ₹0</div>
           <div class="user-pill" id="userChip">User</div>
           <button class="btn-logout" id="logoutBtn">लॉगआउट</button>
@@ -435,7 +401,6 @@
       </header>
 
       <div class="content-wrap">
-        <!-- SEARCH & NOTEPAD -->
         <div class="top-tools-grid">
           <div class="panel-card">
             <div class="search-title">🔍 Find Your Service — Instant Search</div>
@@ -462,8 +427,7 @@
           </div>
         </div>
 
-        <!-- SELF WALLET TOP-UP & REFERRAL CODE -->
-        <div class="wallet-referral-grid" id="walletReferralSection">
+        <div class="wallet-referral-grid">
           <div class="panel-card">
             <div class="card-sec-title">💳 स्वतःच्या वॉलेटमध्ये रक्कम भरा (Self Add Wallet)</div>
             <div class="card-sec-sub">रक्कम निवडा किंवा टाका आणि <strong>Add to My Wallet</strong> दाबा.</div>
@@ -490,13 +454,12 @@
               <button type="button" class="btn-sec" id="copyRefBtn" style="padding:5px 10px;font-size:11.5px;">Copy</button>
             </div>
             <div class="inline-form-row">
-              <input type="text" id="applyRefInput" class="box-input" placeholder="रेफरल कोड टाका (उदा. SDP-RAGHUP)" />
+              <input type="text" id="applyRefInput" class="box-input" placeholder="रेफरल कोड टाका (उदा. SDP-RAGHUP898)" />
               <button type="button" class="btn-purple" id="applyRefBtn">Apply Code</button>
             </div>
           </div>
         </div>
 
-        <!-- ADMIN WALLET CREDIT STRIP -->
         <div class="admin-strip" id="adminStrip">
           <div>
             <strong style="font-size:13px;color:#92400e;">⚡ ADMIN WALLET CREDIT (User Management)</strong>
@@ -516,32 +479,21 @@
     </div>
   </div>
 
-  <!-- ================= WORK / PRINT MODAL ================= -->
+  <!-- ================= SERVICE-SPECIFIC MODAL ================= -->
   <div class="modal-bg" id="workModal">
     <div class="modal-box">
       <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;">
-        <strong id="workTitle" style="font-size:15px;">सेवा</strong>
+        <strong id="workTitle" style="font-size:15.5px;">सेवा</strong>
         <button class="btn-sec" id="closeWorkBtn">बंद करा</button>
       </div>
 
-      <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-        <div style="flex:1;min-width:220px;">
-          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">कार्ड / दस्तऐवज इमेज निवडा</label>
-          <input type="file" id="workFile" accept="image/*" style="width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;" />
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">प्रिंट लेआउट</label>
-          <select id="layoutMode" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;">
-            <option value="pvc">PVC Card (85.6 × 54 mm)</option>
-            <option value="a4-sheet">A4 260 GSM Glossy Sheet</option>
-          </select>
-        </div>
-      </div>
+      <div class="no-print svc-banner" id="svcBanner"></div>
 
-      <div id="printArea" class="a4-sheet">
-        <div class="pvc-card-frame" id="workPreview">इमेज निवडून प्रिंट लेआउट तपासा</div>
-        <div id="workNoteLine" style="font-size:12px;color:#475569;"></div>
-      </div>
+      <!-- Dynamic Controls per Service Mode -->
+      <div class="no-print controls-grid" id="dynamicControls"></div>
+
+      <!-- Print Preview Area -->
+      <div id="printArea" class="print-sheet"></div>
 
       <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;">
         <button class="btn-print" onclick="window.print()">🖨️ प्रिंट करा</button>
@@ -588,17 +540,21 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    /*
+     * नवीन सेवा जोडण्यासाठी फक्त या 'services' अ‍ॅरेमध्ये एक नवीन ऑब्जेक्ट जोडा:
+     * mode पर्याय: "pvc" (Front+Back PVC कार्ड), "photo" (Passport Photo Sheet), "slip" (अर्ज/पावती/दस्तऐवज)
+     */
     const services = [
-      { id: 1, cat: "Aadhaar", badge: "Aadhaar", name: "Aadhaar PVC Instant", desc: "आधार कार्ड PVC लेआउटमध्ये त्वरित प्रिंटसाठी तयार करा.", fee: 20 },
-      { id: 2, cat: "Aadhaar", badge: "Aadhaar", name: "Aadhaar No to Aadhaar PDF Instant", desc: "आधार क्रमांकावरून PDF / प्रिंट फॉर्मॅट तयार करा.", fee: 15 },
-      { id: 3, cat: "Voter", badge: "Voter", name: "Voter Mobile Link Instant", desc: "मतदार ओळखपत्र व मोबाईल लिंक सेवा लेआउट.", fee: 15 },
-      { id: 4, cat: "Voter", badge: "Voter", name: "Voter Mobile OTP Se Link", desc: "OTP लिंक व मतदार कार्ड प्रिंट सेवा.", fee: 15 },
-      { id: 5, cat: "Farmer", badge: "Farmer", name: "Farmer ID Card Print", desc: "अ‍ॅग्रीस्टॅक / शेतकरी ओळखपत्र PVC / A4 प्रिंट.", fee: 15 },
-      { id: 6, cat: "PAN", badge: "PAN", name: "PAN Card PVC & Print", desc: "पॅन कार्ड PVC आकारात अचूक मापावर प्रिंट करा.", fee: 20 },
-      { id: 7, cat: "Ration", badge: "Ration", name: "Ration Card & Slip Print", desc: "रेशन कार्ड / शिधापत्रिका प्रिंट लेआउट.", fee: 10 },
-      { id: 8, cat: "Vehicle", badge: "RC / DL", name: "RC / Driving Licence Print", desc: "वाहन RC किंवा लायसन्स कार्ड प्रिंट लेआउट.", fee: 20 },
-      { id: 9, cat: "Print", badge: "Print", name: "Passport Photo Sheet", desc: "ग्राहकाचा पासपोर्ट फोटो प्रिंट शीट तयार करा.", fee: 15 },
-      { id: 10, cat: "Other", badge: "Other", name: "Document / Bill Print", desc: "कृषी बिल, पावती किंवा दस्तऐवज प्रिंट तयार करा.", fee: 10 }
+      { id: 1, cat: "Aadhaar", badge: "Aadhaar", mode: "pvc", name: "Aadhaar PVC Instant", desc: "आधार कार्ड Front व Back PVC आकारात प्रिंट करा.", fee: 20, hint: "आधार कार्डाची समोरची आणि मागची इमेज निवडून PVC / A4 शीटवर प्रिंट करा." },
+      { id: 2, cat: "Aadhaar", badge: "Aadhaar", mode: "slip", name: "Aadhaar No to Aadhaar PDF Instant", desc: "आधार क्रमांक / नोंदणी तपशील पावती व प्रिंट तयार करा.", fee: 15, hint: "ग्राहकाचे नाव, संदर्भ क्रमांक आणि आधार/नोंदणी तपशील भरून प्रिंट पावती तयार करा." },
+      { id: 3, cat: "Voter", badge: "Voter", mode: "slip", name: "Voter Mobile Link Instant", desc: "मतदार ओळखपत्र व मोबाईल लिंक अर्ज/पावती तयार करा.", fee: 15, hint: "EPIC क्रमांक, मोबाईल क्रमांक व मतदाराचे नाव टाकून प्रिंट स्लिप तयार करा." },
+      { id: 4, cat: "Voter", badge: "Voter", mode: "slip", name: "Voter Mobile OTP Se Link", desc: "OTP लिंक व मतदार नोंदणी प्रिंट लेआउट.", fee: 15, hint: "मतदार तपशील व संदर्भ क्रमांक नोंदवून प्रिंट तयार करा." },
+      { id: 5, cat: "Farmer", badge: "Farmer", mode: "pvc", name: "Farmer ID Card Print", desc: "अ‍ॅग्रीस्टॅक / शेतकरी ओळखपत्र PVC कार्ड प्रिंट.", fee: 15, hint: "शेतकऱ्याचे ओळखपत्र / Farmer ID कार्ड इमेज PVC मापावर प्रिंट करा." },
+      { id: 6, cat: "PAN", badge: "PAN", mode: "pvc", name: "PAN Card PVC & Print", desc: "पॅन कार्ड Front व Back PVC आकारात प्रिंट करा.", fee: 20, hint: "PAN कार्डाची Front व Back इमेज निवडून PVC कार्ड प्रिंटसाठी तयार करा." },
+      { id: 7, cat: "Ration", badge: "Ration", mode: "slip", name: "Ration Card & Slip Print", desc: "रेशन कार्ड / शिधापत्रिका तपशील व पावती प्रिंट.", fee: 10, hint: "रेशन कार्ड क्रमांक व कुटुंब प्रमुखाचे नाव टाकून प्रिंट तयार करा." },
+      { id: 8, cat: "Vehicle", badge: "RC / DL", mode: "pvc", name: "RC / Driving Licence Print", desc: "वाहन RC किंवा लायसन्स कार्ड PVC प्रिंट लेआउट.", fee: 20, hint: "RC किंवा Driving Licence कार्डची इमेज PVC मापावर प्रिंट करा." },
+      { id: 9, cat: "Print", badge: "Print", mode: "photo", name: "Passport Photo Sheet", desc: "ग्राहकाचा पासपोर्ट फोटो 4/8/12/24 कॉपी शीट तयार करा.", fee: 15, hint: "फोटो निवडून 4, 8, 12 किंवा 24 कॉपीची A4 260 GSM शीट तयार करा." },
+      { id: 10, cat: "Other", badge: "Other", mode: "slip", name: "Document / Bill Print", desc: "कृषी बिल, पावती किंवा दस्तऐवज प्रिंट तयार करा.", fee: 10, hint: "बिल/दस्तऐवज क्रमांक, नाव आणि इमेज/तपशील टाकून प्रिंट तयार करा." }
     ];
 
     let currentUser = null;
@@ -607,6 +563,14 @@
     let referralUsed = false;
     let isSignupMode = false;
     let activeCategory = "All";
+
+    // Modal state per service
+    let activeService = null;
+    let frontImgData = "";
+    let backImgData = "";
+    let holderNameVal = "";
+    let refNoVal = "";
+    let photoCountVal = 8;
 
     const loginScreen = document.getElementById("loginScreen");
     const portalShell = document.getElementById("portalShell");
@@ -660,13 +624,7 @@
       const defaultCode = generateCodeFromEmail(cleanEmail);
 
       if (!snap.exists()) {
-        const initData = {
-          email: cleanEmail,
-          balance: 0,
-          referralCode: defaultCode,
-          referralUsed: false
-        };
-        await setDoc(ref, initData);
+        await setDoc(ref, { email: cleanEmail, balance: 0, referralCode: defaultCode, referralUsed: false });
         currentReferralCode = defaultCode;
         referralUsed = false;
         setWalletUI(0);
@@ -755,14 +713,12 @@
       setBoxMsg(loginStatusBox, "लॉगआउट झाले.");
     });
 
-    // Quick amount chips for self top-up
     document.querySelectorAll(".amt-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         document.getElementById("selfAddAmt").value = chip.dataset.amt;
       });
     });
 
-    // Retailer self wallet add
     document.getElementById("selfAddBtn").addEventListener("click", async () => {
       if (!currentUser) return;
       const amt = Number(document.getElementById("selfAddAmt").value);
@@ -779,7 +735,6 @@
       }
     });
 
-    // Copy own referral code
     document.getElementById("copyRefBtn").addEventListener("click", async () => {
       if (!currentReferralCode) return;
       try {
@@ -790,7 +745,6 @@
       }
     });
 
-    // Apply referral code
     document.getElementById("applyRefBtn").addEventListener("click", async () => {
       if (!currentUser) return;
       if (referralUsed) {
@@ -808,13 +762,10 @@
         if (snap.empty) {
           return setBoxMsg(dashStatusBox, "हा रेफरल कोड आढळला नाही.", true);
         }
-
         const referrerDoc = snap.docs[0];
         const myRef = doc(db, "wallets", currentUser.email.toLowerCase());
-
         await updateDoc(referrerDoc.ref, { balance: increment(REFERRAL_BONUS) });
         await updateDoc(myRef, { balance: increment(REFERRAL_BONUS), referralUsed: true });
-
         await ensureUserWalletDoc(currentUser.email);
         document.getElementById("applyRefInput").value = "";
         setBoxMsg(dashStatusBox, `कोड '${codeInput}' लागू झाला! तुम्हाला आणि रेफररला प्रत्येकी ₹${REFERRAL_BONUS} बोनस मिळाला.`);
@@ -823,7 +774,6 @@
       }
     });
 
-    // Admin wallet credit
     document.getElementById("creditBtn").addEventListener("click", async () => {
       if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
         return setBoxMsg(dashStatusBox, "फक्त अ‍ॅडमिन वॉलेट जमा करू शकतो.", true);
@@ -845,6 +795,156 @@
       }
     });
 
+    function readImageFile(file, cb) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = (ev) => cb(ev.target.result);
+      r.readAsDataURL(file);
+    }
+
+    function renderModalControlsAndPreview() {
+      if (!activeService) return;
+      const ctrlBox = document.getElementById("dynamicControls");
+      const printArea = document.getElementById("printArea");
+      document.getElementById("svcBanner").innerHTML = `<strong>${activeService.name} (${activeService.badge})</strong> — ${activeService.hint}`;
+
+      if (activeService.mode === "pvc") {
+        ctrlBox.innerHTML = `
+          <div>
+            <label class="ctrl-label">Front Side इमेज</label>
+            <input type="file" id="frontFileInp" accept="image/*" class="ctrl-inp" />
+          </div>
+          <div>
+            <label class="ctrl-label">Back Side इमेज</label>
+            <input type="file" id="backFileInp" accept="image/*" class="ctrl-inp" />
+          </div>
+          <div>
+            <label class="ctrl-label">नाव / ओळख नोंद</label>
+            <input type="text" id="holderNameInp" class="ctrl-inp" value="${holderNameVal}" placeholder="नाव / कार्ड संदर्भ" />
+          </div>
+        `;
+
+        document.getElementById("frontFileInp").addEventListener("change", (e) => {
+          readImageFile(e.target.files[0], (url) => { frontImgData = url; renderModalControlsAndPreview(); });
+        });
+        document.getElementById("backFileInp").addEventListener("change", (e) => {
+          readImageFile(e.target.files[0], (url) => { backImgData = url; renderModalControlsAndPreview(); });
+        });
+        document.getElementById("holderNameInp").addEventListener("input", (e) => {
+          holderNameVal = e.target.value;
+          updatePrintOnly();
+        });
+      } else if (activeService.mode === "photo") {
+        ctrlBox.innerHTML = `
+          <div>
+            <label class="ctrl-label">ग्राहकाचा फोटो निवडा</label>
+            <input type="file" id="photoFileInp" accept="image/*" class="ctrl-inp" />
+          </div>
+          <div>
+            <label class="ctrl-label">फोटो कॉपी संख्या</label>
+            <select id="photoCountSel" class="ctrl-sel">
+              <option value="4" ${photoCountVal === 4 ? "selected" : ""}>4 Photos</option>
+              <option value="8" ${photoCountVal === 8 ? "selected" : ""}>8 Photos</option>
+              <option value="12" ${photoCountVal === 12 ? "selected" : ""}>12 Photos</option>
+              <option value="24" ${photoCountVal === 24 ? "selected" : ""}>24 Photos</option>
+            </select>
+          </div>
+          <div>
+            <label class="ctrl-label">ग्राहकाचे नाव</label>
+            <input type="text" id="holderNameInp" class="ctrl-inp" value="${holderNameVal}" placeholder="ग्राहकाचे नाव" />
+          </div>
+        `;
+
+        document.getElementById("photoFileInp").addEventListener("change", (e) => {
+          readImageFile(e.target.files[0], (url) => { frontImgData = url; renderModalControlsAndPreview(); });
+        });
+        document.getElementById("photoCountSel").addEventListener("change", (e) => {
+          photoCountVal = Number(e.target.value);
+          renderModalControlsAndPreview();
+        });
+        document.getElementById("holderNameInp").addEventListener("input", (e) => {
+          holderNameVal = e.target.value;
+          updatePrintOnly();
+        });
+      } else {
+        ctrlBox.innerHTML = `
+          <div>
+            <label class="ctrl-label">ग्राहक / अर्जदाराचे नाव</label>
+            <input type="text" id="holderNameInp" class="ctrl-inp" value="${holderNameVal}" placeholder="नाव टाका" />
+          </div>
+          <div>
+            <label class="ctrl-label">संदर्भ / अर्ज / कार्ड क्रमांक</label>
+            <input type="text" id="refNoInp" class="ctrl-inp" value="${refNoVal}" placeholder="क्रमांक टाका" />
+          </div>
+          <div>
+            <label class="ctrl-label">संलग्न इमेज / पावती (पर्यायी)</label>
+            <input type="file" id="slipFileInp" accept="image/*" class="ctrl-inp" />
+          </div>
+        `;
+
+        document.getElementById("holderNameInp").addEventListener("input", (e) => {
+          holderNameVal = e.target.value;
+          updatePrintOnly();
+        });
+        document.getElementById("refNoInp").addEventListener("input", (e) => {
+          refNoVal = e.target.value;
+          updatePrintOnly();
+        });
+        document.getElementById("slipFileInp").addEventListener("change", (e) => {
+          readImageFile(e.target.files[0], (url) => { frontImgData = url; renderModalControlsAndPreview(); });
+        });
+      }
+
+      updatePrintOnly();
+    }
+
+    function updatePrintOnly() {
+      const printArea = document.getElementById("printArea");
+      if (!activeService) return;
+
+      if (activeService.mode === "pvc") {
+        printArea.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:#334155;">${activeService.name} — PVC Print Sheet (85.6 × 54 mm)</div>
+          <div class="pvc-pair">
+            <div class="pvc-card">
+              ${frontImgData ? `<img src="${frontImgData}" alt="Front"/>` : `<div style="margin:auto;font-size:12px;color:#64748b;">FRONT SIDE IMAGE</div>`}
+              <div class="pvc-caption">FRONT • ${holderNameVal || activeService.name}</div>
+            </div>
+            <div class="pvc-card">
+              ${backImgData ? `<img src="${backImgData}" alt="Back"/>` : `<div style="margin:auto;font-size:12px;color:#64748b;">BACK SIDE IMAGE</div>`}
+              <div class="pvc-caption">BACK • ${activeService.badge}</div>
+            </div>
+          </div>
+        `;
+      } else if (activeService.mode === "photo") {
+        const cols = photoCountVal >= 12 ? "repeat(6, 82px)" : "repeat(4, 82px)";
+        const tiles = Array.from({ length: photoCountVal })
+          .map(
+            () => `
+            <div class="photo-tile">
+              ${frontImgData ? `<img src="${frontImgData}" alt="Passport Photo"/>` : `<span>Photo</span>`}
+            </div>
+          `
+          )
+          .join("");
+        printArea.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:#334155;">Passport Photo Sheet (${photoCountVal} Copies) ${holderNameVal ? "• " + holderNameVal : ""}</div>
+          <div class="photo-grid" style="grid-template-columns:${cols};">${tiles}</div>
+        `;
+      } else {
+        printArea.innerHTML = `
+          <div class="slip-box">
+            <div class="slip-head">${activeService.name} — सेवा पावती / लेआउट</div>
+            <div class="slip-row"><strong>सेवा प्रकार:</strong> ${activeService.name} (${activeService.badge})</div>
+            <div class="slip-row"><strong>नाव:</strong> ${holderNameVal || "—"}</div>
+            <div class="slip-row"><strong>संदर्भ / क्रमांक:</strong> ${refNoVal || "—"}</div>
+            <div class="slip-row"><strong>ऑपरेटर:</strong> ${currentUser?.email || ""}</div>
+            ${frontImgData ? `<div style="margin-top:8px;text-align:center;"><img src="${frontImgData}" alt="Doc" style="max-width:100%;max-height:170px;object-fit:contain;"/></div>` : ""}
+          </div>
+        `;
+      }
+    }
+
     window.openService = async function (id) {
       const svc = services.find((x) => x.id === id);
       if (!svc || !currentUser) return;
@@ -857,9 +957,15 @@
         await updateDoc(ref, { balance: increment(-svc.fee) });
         await ensureUserWalletDoc(currentUser.email);
 
-        document.getElementById("workTitle").textContent = `${svc.name} (₹${svc.fee})`;
-        document.getElementById("workPreview").innerHTML = "इमेज निवडून प्रिंट लेआउट तपासा";
-        document.getElementById("workNoteLine").textContent = `सेवा: ${svc.name} • शुल्क: ₹${svc.fee}`;
+        activeService = svc;
+        frontImgData = "";
+        backImgData = "";
+        holderNameVal = "";
+        refNoVal = "";
+        photoCountVal = 8;
+
+        document.getElementById("workTitle").textContent = `${svc.name} (शुल्क: ₹${svc.fee})`;
+        renderModalControlsAndPreview();
         document.getElementById("workModal").classList.add("open");
         setBoxMsg(dashStatusBox, `'${svc.name}' सुरू झाले (₹${svc.fee} वजा).`);
       } catch (e) {
@@ -867,29 +973,9 @@
       }
     };
 
-    document.getElementById("workFile").addEventListener("change", (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        document.getElementById("workPreview").innerHTML = `<img src="${ev.target.result}" alt="Card Preview"/>`;
-      };
-      r.readAsDataURL(f);
-    });
-
-    document.getElementById("layoutMode").addEventListener("change", (e) => {
-      const frame = document.getElementById("workPreview");
-      if (e.target.value === "a4-sheet") {
-        frame.style.width = "420px";
-        frame.style.height = "250px";
-      } else {
-        frame.style.width = "324px";
-        frame.style.height = "204px";
-      }
-    });
-
     document.getElementById("closeWorkBtn").addEventListener("click", () => {
       document.getElementById("workModal").classList.remove("open");
+      activeService = null;
     });
 
     function renderServices() {
