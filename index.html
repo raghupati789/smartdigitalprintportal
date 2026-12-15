@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Digital Print — All-in-One Studio Portal (v15)</title>
+  <title>Smart Digital Print — Complete Business, Govt, Student &amp; AI Studio (v18)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -66,23 +66,23 @@
 
     /* PORTAL SHELL */
     .portal-shell { display: none; min-height: 100vh; }
-    .portal-shell.active { display: grid; grid-template-columns: 245px 1fr; }
+    .portal-shell.active { display: grid; grid-template-columns: 265px 1fr; }
     .sidebar {
       background: var(--sidebar-bg); color: #fff; padding: 14px 10px;
-      display: flex; flex-direction: column; gap: 5px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
     }
     .side-brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.14); margin-bottom: 6px; }
     .side-logo { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #38bdf8, #818cf8); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
     .nav-btn {
       width: 100%; background: transparent; border: none; color: #f3e8ff;
-      padding: 8px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+      padding: 7.5px 10px; border-radius: 9px; font-size: 12px; font-weight: 600;
       display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left;
     }
     .nav-btn:hover { background: var(--sidebar-hover); }
     .nav-btn.active { background: var(--sidebar-active); box-shadow: inset 3px 0 0 #38bdf8; }
     .wallet-side-card {
-      margin: 4px 0 8px; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(110, 231, 183, 0.35);
-      border-radius: 10px; padding: 9px 10px; display: flex; justify-content: space-between; align-items: center;
+      margin: 4px 0 6px; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(110, 231, 183, 0.35);
+      border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
     }
     .wallet-side-val { font-size: 14.5px; font-weight: 800; color: #a7f3d0; }
 
@@ -97,7 +97,7 @@
     .btn-logout { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .mobile-menu-btn { display: none; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
 
-    .content-wrap { padding: 16px 18px 28px; display: flex; flex-direction: column; gap: 14px; max-width: 1420px; width: 100%; }
+    .content-wrap { padding: 16px 18px 28px; display: flex; flex-direction: column; gap: 14px; max-width: 1440px; width: 100%; }
     .wallet-referral-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .panel-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
     .card-sec-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
@@ -118,13 +118,18 @@
     .status-box.ok { display: block; background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
 
     /* SERVICES GRID */
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
     .svc-card {
       background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 15px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
+    .svc-card.featured { border: 2px solid #7c3aed; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%); }
+    .svc-card.govt-card { border: 2px solid #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); }
+    .svc-card.biz-card { border: 2px solid #059669; background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%); }
     .svc-num { font-size: 11px; font-weight: 800; background: #ede9fe; color: #5b21b6; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 6px; }
+    .svc-card.govt-card .svc-num { background: #e0f2fe; color: #0369a1; }
+    .svc-card.biz-card .svc-num { background: #d1fae5; color: #065f46; }
     .svc-name { font-size: 15.5px; font-weight: 800; color: #0f172a; }
     .svc-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
     .svc-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 10px; }
@@ -134,16 +139,16 @@
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.68); display: none; place-items: center; z-index: 60; padding: 12px; }
     .modal-bg.open { display: grid; }
     .modal-box {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 960px;
-      padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 93vh; overflow-y: auto;
+      background: #fff; border-radius: 16px; width: 100%; max-width: 1060px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 94vh; overflow-y: auto;
     }
-    .studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
+    .studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
     .st-label { font-size: 11.5px; font-weight: 700; display: block; margin-bottom: 4px; color: #334155; }
     .st-inp, .st-sel, .st-area { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; background: #fff; }
     .st-area { min-height: 70px; resize: vertical; }
 
     .preview-stage {
-      width: 100%; min-height: 300px; border: 1.5px dashed #94a3b8; border-radius: 10px;
+      width: 100%; min-height: 310px; border: 1.5px dashed #94a3b8; border-radius: 10px;
       padding: 14px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
     }
 
@@ -154,19 +159,38 @@
     .pvc-side { width: 85.6mm; height: 54mm; border: 0.3mm solid #94a3b8; border-radius: 2.5mm; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #64748b; background: #fff; }
     .pvc-side img { width: 85.6mm; height: 54mm; object-fit: fill; display: block; }
 
-    /* Passport Photo Multi-Person Sheet */
+    /* Passport & Document Sheet */
     .pass-sheet { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; background: #fff; padding: 10px; border: 1px solid #cbd5e1; }
     .pass-slot { width: 35mm; height: 45mm; border: 1px solid #475569; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #64748b; }
     .pass-slot img { width: 100%; height: 100%; object-fit: cover; }
 
+    /* A4 2-Up / 4-Up Document Sheet */
+    .doc-sheet-2up { display: grid; grid-template-columns: 1fr; gap: 8mm; width: 190mm; max-width: 100%; background: #fff; padding: 6mm; border: 1px solid #cbd5e1; }
+    .doc-sheet-4up { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; width: 190mm; max-width: 100%; background: #fff; padding: 6mm; border: 1px solid #cbd5e1; }
+    .doc-slot { border: 1px dashed #64748b; min-height: 115mm; padding: 4mm; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; }
+    .doc-sheet-4up .doc-slot { min-height: 92mm; }
+    .doc-slot img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Resume, Cover Page, Question Paper & Bill Book A4 */
+    .a4-paper-box { width: 195mm; max-width: 100%; background: #fff; border: 1px solid #cbd5e1; padding: 10mm 12mm; color: #0f172a; }
+    .a4-cover-paper { width: 185mm; max-width: 100%; min-height: 245mm; background: #fff; border: 3px double #1e3a8a; padding: 14mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .bill-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    .bill-table th, .bill-table td { border: 1px solid #64748b; padding: 5px 7px; text-align: left; }
+    .bill-table th { background: #f1f5f9; font-weight: 800; }
+
+    /* AI Photo Studio Preset Bar */
+    .preset-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .preset-pill { background: #f3e8ff; border: 1px solid #d8b4fe; color: #5b21b6; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .preset-pill:hover { background: #ede9fe; }
+
     @media (max-width: 900px) {
       .login-screen { grid-template-columns: 1fr; padding: 20px 14px; }
       .portal-shell.active { grid-template-columns: 1fr; }
-      .sidebar { position: fixed; left: -255px; width: 245px; z-index: 50; transition: left 0.2s; }
+      .sidebar { position: fixed; left: -270px; width: 265px; z-index: 50; transition: left 0.2s; }
       .sidebar.open { left: 0; }
       .mobile-menu-btn { display: inline-block; }
       .wallet-referral-grid { grid-template-columns: 1fr; }
-      .a4-pvc-grid { grid-template-columns: 1fr; }
+      .a4-pvc-grid, .doc-sheet-4up { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -186,10 +210,10 @@
       <h1 class="brand-heading">
         Welcome to
         <span>SMART DIGITAL PRINT</span>
-        ALL-IN-ONE STUDIO PORTAL (v15)
+        ALL-IN-ONE BUSINESS, GOVT &amp; STUDENT PORTAL (v18)
       </h1>
       <p class="brand-sub">
-        PVC/ID कार्ड (85.6×54 mm), पासपोर्ट फोटो स्टुडिओ, Canva-सारखा वेडिंग/कपल फोटो व स्प्लिट पोस्टर बॅनर मेकर, PDF टूल्स, OCR/ऑडिओ कन्व्हर्टर, मल्टी-स्लाईड लग्न निमंत्रण व्हिडिओ व शॉप प्रमोशन व्हिडिओ अ‍ॅड — सर्व एकाच ठिकाणी.
+        Question Paper Builder, पत्रिका व जाहिरात बॅनर मेकर, दुकान Bill Book / पावती, Logo Creator, शासकीय Photo/Signature KB रिसायझर व 2-Up/4-Up शीट, विद्यार्थी Resume/Cover Page व File Converter, AI Photo Studio, PVC कार्ड, पासपोर्ट फोटो आणि व्हिडिओ अ‍ॅड — सर्व १५ सेवा एकाच ठिकाणी.
       </p>
     </div>
 
@@ -225,21 +249,29 @@
         <div class="side-logo">SDP</div>
         <div>
           <div style="font-size:13.5px;font-weight:800;">Smart Digital Print</div>
-          <div style="font-size:10.5px;color:#c4b5fd;">Studio Suite v15</div>
+          <div style="font-size:10.5px;color:#c4b5fd;">Complete Suite v18</div>
         </div>
       </div>
 
-      <button class="nav-btn active" data-svc="all">🏠 सर्व ७ सेवा (Dashboard)</button>
+      <button class="nav-btn active" data-svc="all">🏠 सर्व १५ सेवा (Dashboard)</button>
       <div class="wallet-side-card">
         <span style="font-size:11.5px;font-weight:700;color:#d1fae5;">वॉलेट</span>
         <span class="wallet-side-val" id="sideWallet">₹0</span>
       </div>
+      <button class="nav-btn" data-svc="11">📝 11. Question Paper Builder</button>
+      <button class="nav-btn" data-svc="12">🧾 12. Bill Book / Cash Memo</button>
+      <button class="nav-btn" data-svc="13">🎨 13. Logo Maker (PNG)</button>
+      <button class="nav-btn" data-svc="14">💌 14. पत्रिका मेकर (Invitation Card)</button>
+      <button class="nav-btn" data-svc="15">📢 15. जाहिरात बॅनर (Offer Ad)</button>
+      <button class="nav-btn" data-svc="9">🏛️ 9. Govt Photo/Sign &amp; 2-Up/4-Up</button>
+      <button class="nav-btn" data-svc="10">🎓 10. Student Resume/Cover &amp; Convert</button>
+      <button class="nav-btn" data-svc="8">✨ 8. AI Photo Studio Pro</button>
       <button class="nav-btn" data-svc="1">🪪 1. ID / PVC Card (A4)</button>
       <button class="nav-btn" data-svc="2">📸 2. Passport Photo Studio</button>
       <button class="nav-btn" data-svc="3">💍 3. Wedding &amp; Poster Maker</button>
       <button class="nav-btn" data-svc="4">📄 4. PDF Tools (KB/Merge/Del)</button>
       <button class="nav-btn" data-svc="5">🔤 5. PDF/Img/Audio → Text</button>
-      <button class="nav-btn" data-svc="6">💌 6. Wedding Invitation Video</button>
+      <button class="nav-btn" data-svc="6">🎬 6. Wedding Invitation Video</button>
       <button class="nav-btn" data-svc="7">🛍️ 7. Shop Promo &amp; Video Ad</button>
     </aside>
 
@@ -248,7 +280,7 @@
         <div style="display:flex;align-items:center;gap:10px;">
           <button class="mobile-menu-btn" id="menuBtn">☰</button>
           <div>
-            <div style="font-size:16.5px;font-weight:800;">Smart Digital Print — Studio Dashboard (v15)</div>
+            <div style="font-size:16.5px;font-weight:800;">Smart Digital Print — All-in-One Studio Portal (v18)</div>
             <div style="font-size:11.5px;color:var(--muted);">नितीन कृषी केंद्र • बामणपल्ली, भामरागड</div>
           </div>
         </div>
@@ -344,7 +376,15 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const newServices = [
+    const allServices = [
+      { id: 11, name: "Question Paper Builder (A4)", fee: 15, govt: true, desc: "शाळा, कॉलेज व स्पर्धा परीक्षेसाठी इयत्ता, विषय, वेळ, गुण, MCQ (A/B/C/D) व प्रश्नपत्रिका A4 प्रिंट आणि Word (.doc) डाउनलोड." },
+      { id: 12, name: "Bill Book / Cash Memo & पावती", fee: 15, biz: true, desc: "दुकान नाव, परवाना क्र., बिल क्र., तारीख, वस्तू/सेवा दर, नग, आपोआप एकूण रक्कम व A4 पावती प्रिंट." },
+      { id: 13, name: "Logo Maker (Business & Brand)", fee: 20, biz: true, desc: "दुकान, संस्था, YouTube किंवा ब्रँडसाठी मोनोग्राम अक्षरे, चिन्ह, थीम रंग आणि पारदर्शक/HD PNG लोगो डाउनलोड." },
+      { id: 14, name: "पत्रिका मेकर (Invitation Card)", fee: 20, featured: true, desc: "विवाह, साखरपुडा, गृहप्रवेश, नामकरण, वाढदिवस व उद्‍घाटन पत्रिका — A4 प्रिंट व WhatsApp PNG डाउनलोड." },
+      { id: 15, name: "जाहिरात बॅनर (Offer & Shop Ad)", fee: 20, biz: true, desc: "हंगामी ऑफर, सवलत, नवीन स्टॉक किंवा CSC सेवांची आकर्षक जाहिरात पोस्टर/बॅनर PNG व A4 प्रिंट." },
+      { id: 9, name: "Govt Photo/Sign KB & 2-Up/4-Up Doc", fee: 15, govt: true, desc: "शासकीय/परीक्षा अर्जासाठी Photo व Signature KB रिसायझर (20/50/100 KB), High-Contrast Scan आणि A4 वर 2-Up/4-Up डॉक्युमेंट प्रिंट." },
+      { id: 10, name: "Student Resume/Cover & File Convert", fee: 15, govt: true, desc: "विद्यार्थ्यांसाठी Resume/Biodata व Project Cover Page (A4), तसेच PDF/Img/Text → JPG/DOC/TXT कन्व्हर्टर." },
+      { id: 8, name: "AI Photo Studio Pro", fee: 20, featured: true, desc: "वन-क्लिक AI Auto Enhance, Face Smooth, Smart Backdrop, Studio Frame, PNG डाउनलोड आणि A4 मल्टी-कॉपी प्रिंट शीट." },
       { id: 1, name: "ID Card / PVC Card (A4)", fee: 20, desc: "अचूक 85.6×54 mm PVC कार्ड साइज; A4 वर 1-4 कार्डे व Mirror Back पर्यायासह प्रिंट." },
       { id: 2, name: "Passport Photo Studio", fee: 15, desc: "Brightness, Contrast, Clean, Background रंग बदल आणि 1, 2 किंवा 3 जणांचे फोटो." },
       { id: 3, name: "Wedding & Poster AI Maker", fee: 25, desc: "Canva-सारखा कपल फोटो (पाऊस/बोकेह/ग्लो), स्प्लिट पोस्टर बॅनर, ड्रॅग-अँड-ड्रॉप टेक्स्ट व PNG डाउनलोड." },
@@ -491,13 +531,13 @@
     });
 
     function renderServiceCards(filterId = "all") {
-      const list = filterId === "all" ? newServices : newServices.filter((s) => String(s.id) === String(filterId));
+      const list = filterId === "all" ? allServices : allServices.filter((s) => String(s.id) === String(filterId));
       document.getElementById("servicesGrid").innerHTML = list
         .map(
           (s) => `
-          <article class="svc-card">
+          <article class="svc-card ${s.featured ? "featured" : ""} ${s.govt ? "govt-card" : ""} ${s.biz ? "biz-card" : ""}">
             <div>
-              <span class="svc-num">सेवा #${s.id}</span>
+              <span class="svc-num">${s.featured ? "✨ CREATIVE STUDIO" : s.govt ? "🏛️ GOVT / STUDENT" : s.biz ? "🏪 BUSINESS TOOL" : `सेवा #${s.id}`}</span>
               <h3 class="svc-name">${s.name}</h3>
               <p class="svc-desc">${s.desc}</p>
             </div>
@@ -542,7 +582,7 @@
     }
 
     window.openStudio = async function (id) {
-      const svc = newServices.find((x) => x.id === id);
+      const svc = allServices.find((x) => x.id === id);
       if (!svc || !currentUser) return;
       if (currentBalance < svc.fee) {
         return showStatus(dashStatus, `अपुरे बॅलन्स (₹${currentBalance}). '${svc.name}' साठी ₹${svc.fee} हवेत.`, true);
@@ -561,8 +601,962 @@
       document.getElementById("studioTitle").textContent = `${svc.name} (₹${svc.fee})`;
       out.innerHTML = "";
 
-      if (id === 1) {
-        // 1. ID / PVC Card (85.6 x 54 mm, 1-4 cards on A4 + Mirror Back)
+      if (id === 11) {
+        // 11. QUESTION PAPER BUILDER (A4)
+        ctrl.innerHTML = `
+          <div class="studio-grid">
+            <div><label class="st-label">शाळा / संस्था / क्लासचे नाव</label><input type="text" id="qpSchool" class="st-inp" placeholder="शाळा / कॉलेज / अकॅडमी नाव" /></div>
+            <div><label class="st-label">परीक्षा / चाचणी नाव</label><input type="text" id="qpExam" class="st-inp" placeholder="उदा. प्रथम घटक चाचणी / सराव परीक्षा" /></div>
+            <div><label class="st-label">इयत्ता व विषय</label><input type="text" id="qpSub" class="st-inp" placeholder="उदा. इयत्ता १० वी • विषय: विज्ञान" /></div>
+            <div><label class="st-label">वेळ व एकूण गुण</label><input type="text" id="qpMarks" class="st-inp" placeholder="वेळ: १ तास • गुण: २०" /></div>
+            <div><label class="st-label">सूचना (Instructions)</label><input type="text" id="qpNote" class="st-inp" placeholder="सर्व प्रश्न सोडवणे आवश्यक आहे." /></div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-green" id="qpDlDocBtn">📄 Word (.doc) डाउनलोड</button>
+          </div>
+        `;
+        out.innerHTML = `
+          <textarea id="qpQuestions" class="st-area" style="min-height:110px;" placeholder="प्रश्न येथे टाईप किंवा पेस्ट करा (प्रत्येक ओळ नवीन प्रश्न दिसेल)..."></textarea>
+          <div id="qpPreview" class="a4-paper-box"></div>
+        `;
+        const renderQp = () => {
+          const school = document.getElementById("qpSchool").value || "शाळा / कॉलेजचे नाव";
+          const exam = document.getElementById("qpExam").value || "परीक्षा / सराव चाचणी";
+          const sub = document.getElementById("qpSub").value || "इयत्ता व विषय";
+          const marks = document.getElementById("qpMarks").value || "वेळ व एकूण गुण";
+          const note = document.getElementById("qpNote").value || "";
+          const rawQ = document.getElementById("qpQuestions").value.trim();
+          const lines = rawQ ? rawQ.split("\n") : ["प्र. १) रिकाम्या जागा भरा.", "प्र. २) खालील प्रश्नांची एका वाक्यात उत्तरे लिहा.", "प्र. ३) थोडक्यात उत्तरे लिहा."];
+
+          document.getElementById("qpPreview").innerHTML = `
+            <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px;">
+              <div style="font-size:19px;font-weight:800;">${school}</div>
+              <div style="font-size:14px;font-weight:700;color:#1e3a8a;margin-top:2px;">${exam}</div>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-top:8px;">
+                <span>${sub}</span>
+                <span>${marks}</span>
+              </div>
+              ${note ? `<div style="font-size:11.5px;color:#334155;margin-top:4px;text-align:left;">सूचना: ${note}</div>` : ""}
+            </div>
+            <div style="font-size:13px;line-height:1.75;white-space:pre-line;">${lines.join("\n")}</div>
+          `;
+        };
+        ["qpSchool", "qpExam", "qpSub", "qpMarks", "qpNote", "qpQuestions"].forEach((k) => { document.getElementById(k).oninput = renderQp; });
+        document.getElementById("qpDlDocBtn").onclick = () => {
+          const htmlDoc = `<html><head><meta charset="utf-8"></head><body>${document.getElementById("qpPreview").innerHTML}</body></html>`;
+          const b = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(b); a.download = "question-paper.doc"; a.click();
+        };
+        renderQp();
+      } else if (id === 12) {
+        // 12. BILL BOOK / CASH MEMO & RECEIPT
+        let billItems = [{ desc: "", qty: 1, rate: 0 }];
+        ctrl.innerHTML = `
+          <div class="studio-grid">
+            <div><label class="st-label">दुकानाचे नाव</label><input type="text" id="bbShop" class="st-inp" value="नितीन कृषी केंद्र बामणपल्ली" /></div>
+            <div><label class="st-label">पत्ता व संपर्क</label><input type="text" id="bbAddr" class="st-inp" value="मु. बामणपल्ली, ता. भामरागड, जि. गडचिरोली • 9421096548, 9404451722" /></div>
+            <div><label class="st-label">परवाना / नोंदणी तपशील</label><input type="text" id="bbLic" class="st-inp" value="बियाणे: LCSD0420260105GDC | खत: LCFRD0420260108GDC | कीटकनाशक: LCID0420260251GDC" /></div>
+            <div><label class="st-label">ग्राहकाचे नाव व गाव</label><input type="text" id="bbCust" class="st-inp" placeholder="ग्राहकाचे पूर्ण नाव व गाव" /></div>
+            <div><label class="st-label">बिल क्रमांक व तारीख</label><input type="text" id="bbNo" class="st-inp" value="BILL-101 • ${new Date().toLocaleDateString('en-IN')}" /></div>
+            <div><label class="st-label">पेमेंट प्रकार</label>
+              <select id="bbPay" class="st-sel">
+                <option value="Cash (रोख)">Cash (रोख)</option>
+                <option value="UPI / Online">UPI / Online</option>
+                <option value="Credit (उधार)">Credit (उधार)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-green" id="bbAddRowBtn">+ नवीन वस्तू / सेवा ओळ जोडा</button>
+          </div>
+          <div id="bbRowsEditor" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;"></div>
+        `;
+        out.innerHTML = `<div id="bbPreview" class="a4-paper-box"></div>`;
+
+        const renderBill = () => {
+          const shop = document.getElementById("bbShop").value;
+          const addr = document.getElementById("bbAddr").value;
+          const lic = document.getElementById("bbLic").value;
+          const cust = document.getElementById("bbCust").value || "ग्राहक नाव";
+          const no = document.getElementById("bbNo").value;
+          const pay = document.getElementById("bbPay").value;
+
+          let grandTotal = 0;
+          const rowsHtml = billItems.map((it, idx) => {
+            const amt = (Number(it.qty) || 0) * (Number(it.rate) || 0);
+            grandTotal += amt;
+            return `<tr><td>${idx + 1}</td><td>${it.desc || "-"}</td><td>${it.qty}</td><td>₹${it.rate}</td><td><strong>₹${amt.toFixed(2)}</strong></td></tr>`;
+          }).join("");
+
+          document.getElementById("bbPreview").innerHTML = `
+            <div style="border:2px solid #0f172a;padding:10px;">
+              <div style="text-align:center;border-bottom:1.5px solid #0f172a;padding-bottom:6px;">
+                <div style="font-size:10.5px;font-weight:700;color:#334155;">CASH MEMO / सेवा पावती</div>
+                <div style="font-size:20px;font-weight:800;color:#0f172a;">${shop}</div>
+                <div style="font-size:11.5px;color:#1e293b;">${addr}</div>
+                <div style="font-size:10px;color:#475569;margin-top:2px;">${lic}</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin:8px 0;font-weight:700;">
+                <span>ग्राहक: ${cust}</span>
+                <span>${no} | ${pay}</span>
+              </div>
+              <table class="bill-table">
+                <thead><tr><th style="width:45px;">अ.क्र.</th><th>वस्तू / सेवेचा तपशील</th><th style="width:65px;">नग</th><th style="width:85px;">दर (₹)</th><th style="width:95px;">रक्कम (₹)</th></tr></thead>
+                <tbody>${rowsHtml}</tbody>
+                <tfoot>
+                  <tr><td colspan="4" style="text-align:right;font-weight:800;">एकूण रक्कम (Grand Total):</td><td style="font-weight:800;font-size:13.5px;">₹${grandTotal.toFixed(2)}</td></tr>
+                </tfoot>
+              </table>
+              <div style="display:flex;justify-content:space-between;margin-top:26px;font-size:11.5px;font-weight:700;">
+                <span>ग्राहकाची स्वाक्षरी</span>
+                <span>विक्रेता / केंद्र चालक स्वाक्षरी</span>
+              </div>
+            </div>
+          `;
+        };
+
+        const renderEditor = () => {
+          const ed = document.getElementById("bbRowsEditor");
+          ed.innerHTML = billItems.map((it, idx) => `
+            <div class="inline-form-row">
+              <input type="text" class="box-input" placeholder="वस्तू किंवा सेवेचे नाव" value="${it.desc}" oninput="window.updBill(${idx},'desc',this.value)" />
+              <input type="number" class="box-input" style="max-width:85px;" placeholder="नग" value="${it.qty}" oninput="window.updBill(${idx},'qty',this.value)" />
+              <input type="number" class="box-input" style="max-width:105px;" placeholder="दर ₹" value="${it.rate}" oninput="window.updBill(${idx},'rate',this.value)" />
+              <button type="button" class="btn-sec" onclick="window.delBill(${idx})">✕</button>
+            </div>
+          `).join("");
+          renderBill();
+        };
+
+        window.updBill = (i, k, v) => { billItems[i][k] = v; renderBill(); };
+        window.delBill = (i) => { if (billItems.length > 1) { billItems.splice(i, 1); renderEditor(); } };
+        document.getElementById("bbAddRowBtn").onclick = () => { billItems.push({ desc: "", qty: 1, rate: 0 }); renderEditor(); };
+        ["bbShop", "bbAddr", "bbLic", "bbCust", "bbNo", "bbPay"].forEach((k) => { document.getElementById(k).oninput = renderBill; });
+        renderEditor();
+      } else if (id === 13) {
+        // 13. LOGO MAKER (BUSINESS & BRAND)
+        ctrl.innerHTML = `
+          <div class="studio-grid">
+            <div><label class="st-label">मोनोग्राम अक्षरे (2-3 अक्षरे)</label><input type="text" id="lgMono" class="st-inp" maxlength="4" value="NKK" /></div>
+            <div><label class="st-label">दुकान / ब्रँडचे पूर्ण नाव</label><input type="text" id="lgName" class="st-inp" value="नितीन कृषी केंद्र" /></div>
+            <div><label class="st-label">टॅगलाईन / पत्ता</label><input type="text" id="lgTag" class="st-inp" value="बामणपल्ली • डिजिटल व कृषी सेवा" /></div>
+            <div><label class="st-label">आकार (Shape)</label>
+              <select id="lgShape" class="st-sel">
+                <option value="circle" selected>Circle Emblem (गोल)</option>
+                <option value="shield">Royal Shield / Badge</option>
+                <option value="rounded">Modern Rounded Square</option>
+              </select>
+            </div>
+            <div><label class="st-label">रंग थीम</label>
+              <select id="lgTheme" class="st-sel">
+                <option value="green-gold">Agri Green &amp; Gold</option>
+                <option value="royal-blue">Digital Royal Blue &amp; Cyan</option>
+                <option value="maroon-gold">Royal Maroon &amp; Gold</option>
+                <option value="dark-gold">Luxury Black &amp; Gold</option>
+              </select>
+            </div>
+            <div><label class="st-label">प्रतीक चिन्ह (Symbol)</label>
+              <select id="lgSym" class="st-sel">
+                <option value="🌾">🌾 कृषी / पीक</option>
+                <option value="🖨️">🖨️ डिजिटल प्रिंट / CSC</option>
+                <option value="★">★ प्रीमियम स्टार</option>
+                <option value="ॐ">ॐ शुभ चिन्ह</option>
+                <option value="">चिन्ह नको</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:8px;"><button type="button" class="btn-green" id="lgDlBtn">⬇️ HD PNG लोगो डाउनलोड</button></div>
+        `;
+        out.innerHTML = `<canvas id="lgCanvas" width="460" height="460" style="max-width:340px;border-radius:14px;background:#fff;box-shadow:0 10px 24px rgba(15,23,42,0.16);"></canvas>`;
+        const canvas = document.getElementById("lgCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const themes = {
+          "green-gold": ["#064e3b", "#10b981", "#facc15"],
+          "royal-blue": ["#1e1b4b", "#2563eb", "#38bdf8"],
+          "maroon-gold": ["#4c0519", "#be123c", "#fde047"],
+          "dark-gold": ["#0f172a", "#334155", "#f59e0b"]
+        };
+
+        const renderLogo = () => {
+          const mono = document.getElementById("lgMono").value || "SDP";
+          const name = document.getElementById("lgName").value || "";
+          const tag = document.getElementById("lgTag").value || "";
+          const shape = document.getElementById("lgShape").value;
+          const sym = document.getElementById("lgSym").value;
+          const [c1, c2, acc] = themes[document.getElementById("lgTheme").value] || themes["green-gold"];
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const grad = ctx.createLinearGradient(40, 40, 420, 420);
+          grad.addColorStop(0, c1);
+          grad.addColorStop(1, c2);
+
+          ctx.save();
+          ctx.beginPath();
+          if (shape === "circle") {
+            ctx.arc(230, 230, 195, 0, Math.PI * 2);
+          } else if (shape === "shield") {
+            ctx.moveTo(75, 55); ctx.lineTo(385, 55); ctx.lineTo(385, 250);
+            ctx.quadraticCurveTo(385, 365, 230, 420); ctx.quadraticCurveTo(75, 365, 75, 250); ctx.closePath();
+          } else {
+            ctx.roundRect(45, 45, 370, 370, 56);
+          }
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = acc;
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.textAlign = "center";
+          if (sym) {
+            ctx.font = "36px Inter, sans-serif";
+            ctx.fillText(sym, 230, 128);
+          }
+          ctx.fillStyle = acc;
+          ctx.font = "800 72px Inter, sans-serif";
+          ctx.fillText(mono, 230, 225);
+
+          if (name) {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "800 22px Inter, sans-serif";
+            ctx.fillText(name, 230, 282);
+          }
+          if (tag) {
+            ctx.fillStyle = "#e2e8f0";
+            ctx.font = "600 13.5px Inter, sans-serif";
+            ctx.fillText(tag, 230, 314);
+          }
+        };
+
+        ["lgMono", "lgName", "lgTag", "lgShape", "lgTheme", "lgSym"].forEach((k) => { document.getElementById(k).oninput = renderLogo; });
+        document.getElementById("lgDlBtn").onclick = () => {
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = "brand-logo.png"; a.click();
+        };
+        renderLogo();
+      } else if (id === 14) {
+        // 14. पत्रिका मेकर (INVITATION CARD MAKER)
+        let cardPhoto = null;
+        ctrl.innerHTML = `
+          <div class="studio-grid">
+            <div><label class="st-label">पत्रिका प्रकार</label>
+              <select id="ptType" class="st-sel">
+                <option value="॥ श्री गणेशाय नमः ॥ • शुभ विवाह निमंत्रण">शुभ विवाह पत्रिका</option>
+                <option value="॥ श्री गणेशाय नमः ॥ • साखरपुडा निमंत्रण">साखरपुडा पत्रिका</option>
+                <option value="॥ शुभ गृहप्रवेश व वास्तुशांती निमंत्रण ॥">गृहप्रवेश / वास्तुशांती</option>
+                <option value="॥ भव्य उद्‍घाटन सोहळा निमंत्रण ॥">दुकान / संस्था उद्‍घाटन</option>
+                <option value="॥ वाढदिवस व स्नेहभोजन निमंत्रण ॥">वाढदिवस निमंत्रण</option>
+              </select>
+            </div>
+            <div><label class="st-label">मुख्य नावे / शीर्षक</label><input type="text" id="ptNames" class="st-inp" placeholder="उदा. चि. राहुल आणि चि. सौ. कां. पूजा" /></div>
+            <div><label class="st-label">तारीख व मुहूर्त / वेळ</label><input type="text" id="ptDate" class="st-inp" placeholder="उदा. रविवार, दि. २० मे २०२६ • दुपारी १२:३० वा." /></div>
+            <div><label class="st-label">स्थळ व पत्ता</label><input type="text" id="ptVenue" class="st-inp" placeholder="मंगल कार्यालय / गावाचा पत्ता" /></div>
+            <div><label class="st-label">निमंत्रक व संपर्क</label><input type="text" id="ptHost" class="st-inp" placeholder="समस्त परिवार व आप्तेष्ट • मोबाईल नं." /></div>
+            <div><label class="st-label">फोटो / शुभचिन्ह (पर्यायी)</label><input type="file" id="ptPhoto" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">रंग थीम</label>
+              <select id="ptTheme" class="st-sel">
+                <option value="maroon">Royal Maroon &amp; Gold</option>
+                <option value="saffron">Festive Saffron &amp; Cream</option>
+                <option value="emerald">Emerald Green &amp; Gold</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:8px;"><button type="button" class="btn-green" id="ptDlBtn">⬇️ पत्रिका PNG डाउनलोड</button></div>
+        `;
+        out.innerHTML = `<canvas id="ptCanvas" width="620" height="820" style="max-width:100%;max-height:480px;border-radius:12px;box-shadow:0 12px 26px rgba(15,23,42,0.2);"></canvas>`;
+        const canvas = document.getElementById("ptCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const renderPatrika = () => {
+          const head = document.getElementById("ptType").value;
+          const names = document.getElementById("ptNames").value || "मुख्य नावे येथे लिहा";
+          const dt = document.getElementById("ptDate").value || "तारीख व शुभ वेळ";
+          const venue = document.getElementById("ptVenue").value || "विवाह / कार्यक्रम स्थळ";
+          const host = document.getElementById("ptHost").value || "निमंत्रक परिवार";
+          const th = document.getElementById("ptTheme").value;
+
+          const bgMap = {
+            maroon: ["#4c0519", "#881337", "#facc15", "#ffffff"],
+            saffron: ["#fff7ed", "#ffedd5", "#ea580c", "#7c2d12"],
+            emerald: ["#064e3b", "#047857", "#fde047", "#ffffff"]
+          };
+          const [b1, b2, acc, txtCol] = bgMap[th] || bgMap.maroon;
+
+          const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+          g.addColorStop(0, b1); g.addColorStop(1, b2);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.strokeStyle = acc;
+          ctx.lineWidth = 6;
+          ctx.strokeRect(22, 22, canvas.width - 44, canvas.height - 44);
+          ctx.lineWidth = 2;
+          ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = acc;
+          ctx.font = "bold 20px Inter, sans-serif";
+          ctx.fillText(head, canvas.width / 2, 86);
+
+          let yCur = 135;
+          if (cardPhoto) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2, 210, 82, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(cardPhoto, canvas.width / 2 - 82, 128, 164, 164);
+            ctx.restore();
+            ctx.strokeStyle = acc;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2, 210, 84, 0, Math.PI * 2);
+            ctx.stroke();
+            yCur = 345;
+          } else {
+            yCur = 220;
+          }
+
+          ctx.fillStyle = txtCol;
+          ctx.font = "800 30px Inter, sans-serif";
+          ctx.fillText(names, canvas.width / 2, yCur);
+
+          ctx.fillStyle = acc;
+          ctx.font = "bold 19px Inter, sans-serif";
+          ctx.fillText("सस्नेह निमंत्रण", canvas.width / 2, yCur + 56);
+
+          ctx.fillStyle = txtCol;
+          ctx.font = "600 18px Inter, sans-serif";
+          ctx.fillText(`दिनांक व वेळ: ${dt}`, canvas.width / 2, yCur + 112);
+          ctx.fillText(`स्थळ: ${venue}`, canvas.width / 2, yCur + 156);
+
+          ctx.fillStyle = acc;
+          ctx.font = "bold 17px Inter, sans-serif";
+          ctx.fillText(`निमंत्रक: ${host}`, canvas.width / 2, canvas.height - 68);
+        };
+
+        document.getElementById("ptPhoto").onchange = (e) => readImg(e.target.files[0], (u) => {
+          const im = new Image(); im.onload = () => { cardPhoto = im; renderPatrika(); }; im.src = u;
+        });
+        ["ptType", "ptNames", "ptDate", "ptVenue", "ptHost", "ptTheme"].forEach((k) => { document.getElementById(k).oninput = renderPatrika; });
+        document.getElementById("ptDlBtn").onclick = () => {
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png"); a.download = "invitation-patrika.png"; a.click();
+        };
+        renderPatrika();
+      } else if (id === 15) {
+        // 15. जाहिरात बॅनर (OFFER & SHOP AD POSTER)
+        let adImg = null;
+        ctrl.innerHTML = `
+          <div class="studio-grid">
+            <div><label class="st-label">दुकान / संस्थेचे नाव</label><input type="text" id="adShop" class="st-inp" value="नितीन कृषी केंद्र व डिजिटल सेवा" /></div>
+            <div><label class="st-label">ठळक ऑफर / हेडलाईन</label><input type="text" id="adHead" class="st-inp" placeholder="उदा. खरीप हंगाम महा-ऑफर / सर्व ऑनलाइन कामे सुरू" /></div>
+            <div><label class="st-label">मुख्य सेवा / उत्पादने तपशील</label><input type="text" id="adBody" class="st-inp" placeholder="उदा. बियाणे, खते, कीटकनाशके व PAN, Farmer ID, अर्ज" /></div>
+            <div><label class="st-label">सवलत / हायलाईट बॅज</label><input type="text" id="adBadge" class="st-inp" value="खास सवलत!" /></div>
+            <div><label class="st-label">पत्ता व संपर्क क्रमांक</label><input type="text" id="adFoot" class="st-inp" value="मु. बामणपल्ली, ता. भामरागड • 9421096548, 9404451722" /></div>
+            <div><label class="st-label">प्रोडक्ट / दुकान फोटो</label><input type="file" id="adImg" accept="image/*" class="st-inp" /></div>
+          </div>
+          <div style="margin-top:8px;"><button type="button" class="btn-green" id="adDlBtn">⬇️ जाहिरात PNG डाउनलोड</button></div>
+        `;
+        out.innerHTML = `<canvas id="adCanvas" width="760" height="540" style="width:100%;max-width:740px;border-radius:12px;box-shadow:0 12px 26px rgba(15,23,42,0.2);"></canvas>`;
+        const canvas = document.getElementById("adCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const renderAd = () => {
+          const shop = document.getElementById("adShop").value || "दुकान नाव";
+          const head = document.getElementById("adHead").value || "भव्य ऑफर / नवीन सेवा";
+          const body = document.getElementById("adBody").value || "उत्पादने व सेवांचा तपशील";
+          const badge = document.getElementById("adBadge").value || "विशेष!";
+          const foot = document.getElementById("adFoot").value || "पत्ता व मोबाईल नंबर";
+
+          const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          g.addColorStop(0, "#1e1b4b"); g.addColorStop(0.55, "#4c1d95"); g.addColorStop(1, "#be123c");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = "#facc15";
+          ctx.fillRect(0, 0, canvas.width, 58);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "800 24px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(shop, canvas.width / 2, 38);
+
+          if (adImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(440, 85, 290, 355, 16);
+            ctx.clip();
+            ctx.drawImage(adImg, 440, 85, 290, 355);
+            ctx.restore();
+          }
+
+          ctx.beginPath();
+          ctx.arc(365, 130, 52, 0, Math.PI * 2);
+          ctx.fillStyle = "#ef4444";
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 15px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(badge, 365, 135);
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#fde047";
+          ctx.font = "800 32px Inter, sans-serif";
+          ctx.fillText(head, 32, 225, 390);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "600 18px Inter, sans-serif";
+          ctx.fillText(body, 32, 285, 390);
+
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(0, canvas.height - 52, canvas.width, 52);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 16px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(foot, canvas.width / 2, canvas.height - 20);
+        };
+
+        document.getElementById("adImg").onchange = (e) => readImg(e.target.files[0], (u) => {
+          const im = new Image(); im.onload = () => { adImg = im; renderAd(); }; im.src = u;
+        });
+        ["adShop", "adHead", "adBody", "adBadge", "adFoot"].forEach((k) => { document.getElementById(k).oninput = renderAd; });
+        document.getElementById("adDlBtn").onclick = () => {
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png"); a.download = "shop-offer-banner.png"; a.click();
+        };
+        renderAd();
+      } else if (id === 9) {
+        // 9. GOVT PHOTO/SIGN KB RESIZER + HIGH-CONTRAST SCAN + 2-UP / 4-UP A4 DOCUMENT SHEET
+        let targetImg = null;
+        const docPages = ["", "", "", ""];
+
+        ctrl.innerHTML = `
+          <div class="studio-grid">
+            <div><label class="st-label">फोटो / सही / डॉक्युमेंट (KB Resize)</label><input type="file" id="g9ImgInp" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">लक्ष्य KB साइज</label>
+              <select id="g9KbSel" class="st-sel">
+                <option value="20">~20 KB (Signature / Exam)</option>
+                <option value="50" selected>~50 KB (Photo / Govt Form)</option>
+                <option value="100">~100 KB (Document Upload)</option>
+                <option value="200">~200 KB (High Clarity Doc)</option>
+              </select>
+            </div>
+            <div><label class="st-label">स्कॅन / कॉन्ट्रास्ट मोड</label>
+              <select id="g9ScanMode" class="st-sel">
+                <option value="normal">Normal Color</option>
+                <option value="bw-scan">B&amp;W High-Contrast Scan</option>
+                <option value="bright-clean">Bright &amp; Clean White</option>
+              </select>
+            </div>
+            <div><label class="st-label">A4 डॉक्युमेंट शीट लेआउट</label>
+              <select id="g9SheetMode" class="st-sel">
+                <option value="none">फक्त KB Resizer Preview</option>
+                <option value="2up">A4 वर 2-Up Docs (2 पाने)</option>
+                <option value="4up">A4 वर 4-Up Docs (4 पाने)</option>
+              </select>
+            </div>
+            <div><label class="st-label">Sheet Doc #1</label><input type="file" id="g9Doc1" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">Sheet Doc #2</label><input type="file" id="g9Doc2" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">Sheet Doc #3</label><input type="file" id="g9Doc3" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">Sheet Doc #4</label><input type="file" id="g9Doc4" accept="image/*" class="st-inp" /></div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn-green" id="g9DlKbBtn">⬇️ KB JPG डाउनलोड</button>
+            <span id="g9KbStatus" style="font-size:12px;font-weight:700;color:#065f46;"></span>
+          </div>
+        `;
+
+        out.innerHTML = `
+          <canvas id="g9Canvas" width="360" height="440" style="max-width:100%;max-height:300px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;"></canvas>
+          <div id="g9SheetArea" style="width:100%;display:flex;justify-content:center;"></div>
+        `;
+
+        const c = document.getElementById("g9Canvas");
+        const ctx = c.getContext("2d");
+
+        const renderG9 = () => {
+          const mode = document.getElementById("g9ScanMode").value;
+          const sheetMode = document.getElementById("g9SheetMode").value;
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, c.width, c.height);
+
+          if (targetImg) {
+            ctx.save();
+            if (mode === "bw-scan") ctx.filter = "grayscale(100%) contrast(155%) brightness(112%)";
+            else if (mode === "bright-clean") ctx.filter = "contrast(115%) brightness(115%)";
+            const sc = Math.min(c.width / targetImg.width, c.height / targetImg.height);
+            const dw = targetImg.width * sc, dh = targetImg.height * sc;
+            ctx.drawImage(targetImg, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = "#64748b";
+            ctx.font = "bold 14px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("Photo / Sign / Doc निवडा", c.width / 2, c.height / 2);
+          }
+
+          const sheetArea = document.getElementById("g9SheetArea");
+          if (sheetMode === "2up" || sheetMode === "4up") {
+            const count = sheetMode === "2up" ? 2 : 4;
+            const cls = sheetMode === "2up" ? "doc-sheet-2up" : "doc-sheet-4up";
+            const filterCss = mode === "bw-scan" ? "grayscale(100%) contrast(155%) brightness(112%)" : mode === "bright-clean" ? "contrast(115%) brightness(115%)" : "none";
+            sheetArea.innerHTML = `<div class="${cls}">` + Array.from({ length: count }).map((_, idx) => `
+              <div class="doc-slot">${docPages[idx] ? `<img src="${docPages[idx]}" style="filter:${filterCss};"/>` : `Doc Slot #${idx + 1}`}</div>
+            `).join("") + `</div>`;
+          } else {
+            sheetArea.innerHTML = "";
+          }
+        };
+
+        document.getElementById("g9ImgInp").onchange = (e) => {
+          readImg(e.target.files[0], (u) => {
+            const im = new Image();
+            im.onload = () => { targetImg = im; renderG9(); };
+            im.src = u;
+          });
+        };
+
+        ["g9ScanMode", "g9SheetMode"].forEach((idSel) => { document.getElementById(idSel).onchange = renderG9; });
+        ["g9Doc1", "g9Doc2", "g9Doc3", "g9Doc4"].forEach((idD, i) => {
+          document.getElementById(idD).onchange = (e) => readImg(e.target.files[0], (u) => { docPages[i] = u; renderG9(); });
+        });
+
+        document.getElementById("g9DlKbBtn").onclick = () => {
+          if (!targetImg) return alert("कृपया फोटो किंवा सही निवडा.");
+          const targetKb = Number(document.getElementById("g9KbSel").value);
+          const scaleFactor = targetKb <= 20 ? 0.55 : targetKb <= 50 ? 0.8 : 1.0;
+          const outC = document.createElement("canvas");
+          outC.width = Math.max(120, Math.round(c.width * scaleFactor));
+          outC.height = Math.max(120, Math.round(c.height * scaleFactor));
+          outC.getContext("2d").drawImage(c, 0, 0, outC.width, outC.height);
+
+          let q = targetKb <= 20 ? 0.5 : targetKb <= 50 ? 0.72 : 0.84;
+          let dataUrl = outC.toDataURL("image/jpeg", q);
+          let approxKb = Math.round((dataUrl.length * 3) / 4 / 1024);
+          while (approxKb > targetKb && q > 0.2) {
+            q -= 0.08;
+            dataUrl = outC.toDataURL("image/jpeg", q);
+            approxKb = Math.round((dataUrl.length * 3) / 4 / 1024);
+          }
+
+          const a = document.createElement("a");
+          a.href = dataUrl;
+          a.download = `govt-${approxKb}kb.jpg`;
+          a.click();
+          document.getElementById("g9KbStatus").textContent = `तयार साइज: ~${approxKb} KB (Target ~${targetKb} KB)`;
+        };
+
+        renderG9();
+      } else if (id === 10) {
+        // 10. STUDENT RESUME / PROJECT COVER PAGE + FILE CONVERTER
+        let stuPhoto = "";
+        ctrl.innerHTML = `
+          <div class="studio-grid">
+            <div><label class="st-label">मोड निवडा</label>
+              <select id="s10Mode" class="st-sel">
+                <option value="resume" selected>Student Resume / Biodata (A4)</option>
+                <option value="cover">Project / Assignment Cover Page</option>
+                <option value="converter">File Converter (PDF/Img/Text → JPG/DOC/TXT)</option>
+              </select>
+            </div>
+            <div><label class="st-label">विद्यार्थी फोटो (पर्यायी)</label><input type="file" id="s10Photo" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">नाव / विषय (Title)</label><input type="text" id="s10Name" class="st-inp" placeholder="विद्यार्थ्याचे नाव किंवा विषय" /></div>
+            <div><label class="st-label">शिक्षण / वर्ग / शाळा-कॉलेज</label><input type="text" id="s10Edu" class="st-inp" placeholder="उदा. B.Sc / 12th / College नाव" /></div>
+            <div><label class="st-label">संपर्क / रोल क्र. / मार्गदर्शन</label><input type="text" id="s10Extra" class="st-inp" placeholder="मोबाईल, रोल नंबर किंवा मार्गदर्शक" /></div>
+            <div><label class="st-label">PDF / Image / Text फाइल (Convert)</label><input type="file" id="s10File" accept=".pdf,image/*,.txt" class="st-inp" /></div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-green" id="s10DlDocBtn">📄 Word (.doc) डाउनलोड</button>
+            <button type="button" class="btn-purple" id="s10DlTxtBtn">📝 Text (.txt) डाउनलोड</button>
+            <button type="button" class="btn-blue" id="s10DlJpgBtn">🖼️ JPG डाउनलोड</button>
+          </div>
+        `;
+
+        out.innerHTML = `
+          <textarea id="s10Notes" class="st-area" placeholder="कौशल्ये / प्रकल्प माहिती / कन्व्हर्ट केलेला मजकूर येथे लिहा किंवा संपादित करा..."></textarea>
+          <div id="s10Preview" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;"></div>
+        `;
+
+        const renderS10 = () => {
+          const mode = document.getElementById("s10Mode").value;
+          const name = document.getElementById("s10Name").value || "विद्यार्थी नाव";
+          const edu = document.getElementById("s10Edu").value || "शिक्षण / वर्ग / संस्था";
+          const extra = document.getElementById("s10Extra").value || "संपर्क / रोल नं.";
+          const notes = document.getElementById("s10Notes").value || "";
+          const prev = document.getElementById("s10Preview");
+
+          if (mode === "cover") {
+            prev.innerHTML = `
+              <div class="a4-cover-paper">
+                <div>
+                  <div style="font-size:16px;font-weight:800;color:#1e3a8a;">PROJECT / ASSIGNMENT FILE</div>
+                  <div style="font-size:13px;color:#475569;margin-top:6px;">${edu}</div>
+                </div>
+                <div>
+                  <div style="font-size:26px;font-weight:800;color:#0f172a;margin-bottom:10px;">${name}</div>
+                  <div style="font-size:14px;color:#334155;white-space:pre-line;">${notes}</div>
+                </div>
+                <div style="font-size:13.5px;font-weight:700;color:#1e293b;border-top:1px solid #cbd5e1;padding-top:10px;">${extra}</div>
+              </div>
+            `;
+          } else if (mode === "converter") {
+            prev.innerHTML = `<div class="panel-card" style="width:100%;max-width:740px;"><div style="font-size:13px;font-weight:700;color:#0f172a;">फाईल कन्व्हर्टर तयार आहे: वरील फाइल निवडा आणि DOC, TXT किंवा JPG डाउनलोड करा.</div></div>`;
+          } else {
+            prev.innerHTML = `
+              <div class="a4-paper-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1e3a8a;padding-bottom:10px;margin-bottom:12px;">
+                  <div>
+                    <div style="font-size:22px;font-weight:800;color:#0f172a;">${name}</div>
+                    <div style="font-size:13.5px;color:#1e3a8a;font-weight:700;margin-top:4px;">${edu}</div>
+                    <div style="font-size:12.5px;color:#475569;margin-top:2px;">${extra}</div>
+                  </div>
+                  ${stuPhoto ? `<img src="${stuPhoto}" style="width:76px;height:92px;object-fit:cover;border:1px solid #94a3b8;border-radius:6px;" />` : ""}
+                </div>
+                <div style="font-size:13px;line-height:1.65;color:#1e293b;white-space:pre-line;">${notes || "शिक्षण, अनुभव, कौशल्ये आणि वैयक्तिक माहिती येथे दिसेल."}</div>
+              </div>
+            `;
+          }
+        };
+
+        document.getElementById("s10Photo").onchange = (e) => readImg(e.target.files[0], (u) => { stuPhoto = u; renderS10(); });
+        ["s10Mode", "s10Name", "s10Edu", "s10Extra", "s10Notes"].forEach((k) => { document.getElementById(k).oninput = renderS10; });
+
+        document.getElementById("s10File").onchange = async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const notesEl = document.getElementById("s10Notes");
+          if (f.type === "application/pdf" && window.pdfjsLib) {
+            notesEl.value = "PDF मधून मजकूर काढत आहे...";
+            const bytes = await f.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+            let full = "";
+            for (let p = 1; p <= pdf.numPages; p++) {
+              const page = await pdf.getPage(p);
+              const tc = await page.getTextContent();
+              full += `--- Page ${p} ---\n` + tc.items.map((it) => it.str).join(" ") + "\n\n";
+            }
+            notesEl.value = full.trim() || "या PDF मध्ये स्कॅन इमेज आहे; OCR साठी सेवा #5 वापरा.";
+          } else if (f.type.startsWith("image/")) {
+            notesEl.value = "Image OCR वाचत आहे...";
+            const { data: { text } } = await Tesseract.recognize(f, "eng+mar");
+            notesEl.value = text.trim();
+          } else {
+            notesEl.value = await f.text();
+          }
+          renderS10();
+        };
+
+        document.getElementById("s10DlTxtBtn").onclick = () => {
+          const txt = `${document.getElementById("s10Name").value}\n${document.getElementById("s10Edu").value}\n${document.getElementById("s10Extra").value}\n\n${document.getElementById("s10Notes").value}`;
+          const b = new Blob([txt], { type: "text/plain;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(b); a.download = "student-document.txt"; a.click();
+        };
+
+        document.getElementById("s10DlDocBtn").onclick = () => {
+          const bodyHtml = document.getElementById("s10Preview").innerHTML || `<pre>${document.getElementById("s10Notes").value}</pre>`;
+          const htmlDoc = `<html><head><meta charset="utf-8"></head><body>${bodyHtml}</body></html>`;
+          const b = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(b); a.download = "student-document.doc"; a.click();
+        };
+
+        document.getElementById("s10DlJpgBtn").onclick = () => {
+          const txt = document.getElementById("s10Notes").value || document.getElementById("s10Name").value || "Smart Digital Print";
+          const jc = document.createElement("canvas");
+          jc.width = 780; jc.height = 520;
+          const jctx = jc.getContext("2d");
+          jctx.fillStyle = "#ffffff";
+          jctx.fillRect(0, 0, jc.width, jc.height);
+          jctx.fillStyle = "#0f172a";
+          jctx.font = "bold 22px Inter, sans-serif";
+          jctx.fillText(document.getElementById("s10Name").value || "Converted Page", 32, 48);
+          jctx.font = "16px Inter, sans-serif";
+          const lines = txt.split("\n").slice(0, 16);
+          lines.forEach((ln, idx) => jctx.fillText(ln.slice(0, 72), 32, 92 + idx * 24));
+          const a = document.createElement("a");
+          a.href = jc.toDataURL("image/jpeg", 0.9);
+          a.download = "converted-page.jpg"; a.click();
+        };
+
+        renderS10();
+      } else if (id === 8) {
+        // 8. AI PHOTO STUDIO PRO
+        let rawPhoto = null;
+        let bgPhoto = null;
+        let offsetX = 0, offsetY = 0;
+        let isDragging = false, startX = 0, startY = 0;
+        let sheetMode = false;
+
+        ctrl.innerHTML = `
+          <div class="preset-bar">
+            <button type="button" class="preset-pill" id="aiPreNatural">✨ AI Auto Studio Glow</button>
+            <button type="button" class="preset-pill" id="aiPrePassport">🪪 Passport Clean White</button>
+            <button type="button" class="preset-pill" id="aiPreRoyal">👑 Royal Portrait Warm</button>
+            <button type="button" class="preset-pill" id="aiPreBw">🎞️ Classic Studio B&amp;W</button>
+          </div>
+          <div class="studio-grid">
+            <div><label class="st-label">मुख्य फोटो निवडा</label><input type="file" id="aiMainImg" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">कस्टम बॅकग्राउंड फोटो (पर्यायी)</label><input type="file" id="aiBgImg" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">स्टुडिओ बॅकग्राउंड थीम</label>
+              <select id="aiBackdrop" class="st-sel">
+                <option value="studio-blue">Studio Royal Blue Gradient</option>
+                <option value="studio-white">Pure Passport White</option>
+                <option value="studio-sky">Soft Sky Blue</option>
+                <option value="studio-gold">Warm Golden Bokeh</option>
+                <option value="studio-crimson">Royal Crimson &amp; Gold</option>
+              </select>
+            </div>
+            <div><label class="st-label">आउटपुट आकार (Ratio)</label>
+              <select id="aiRatio" class="st-sel">
+                <option value="portrait">Portrait 4:5 (600×750)</option>
+                <option value="passport">Passport 35×45 mm (560×720)</option>
+                <option value="square">Square 1:1 (680×680)</option>
+                <option value="postcard">Postcard 4×6 (780×520)</option>
+              </select>
+            </div>
+            <div><label class="st-label">AI Brightness (%)</label><input type="range" id="aiBr" min="80" max="140" value="110" class="st-inp" /></div>
+            <div><label class="st-label">AI Contrast (%)</label><input type="range" id="aiCt" min="85" max="140" value="108" class="st-inp" /></div>
+            <div><label class="st-label">AI Color / Glow (%)</label><input type="range" id="aiSat" min="0" max="150" value="114" class="st-inp" /></div>
+            <div><label class="st-label">Skin Smooth / Retouch</label><input type="range" id="aiSmooth" min="0" max="2.5" step="0.5" value="0.5" class="st-inp" /></div>
+            <div><label class="st-label">फोटो झूम (Zoom)</label><input type="range" id="aiZoom" min="0.5" max="2.5" step="0.05" value="1.05" class="st-inp" /></div>
+            <div><label class="st-label">फ्रेम बॉर्डर</label>
+              <select id="aiBorder" class="st-sel">
+                <option value="none">No Border</option>
+                <option value="white">Classic White Border</option>
+                <option value="gold">Royal Gold Frame</option>
+                <option value="dark">Studio Dark Frame</option>
+              </select>
+            </div>
+            <div><label class="st-label">फोटोवर नाव / तारीख (पर्यायी)</label><input type="text" id="aiCaption" class="st-inp" placeholder="उदा. नाव किंवा तारीख" /></div>
+            <div><label class="st-label">A4 प्रिंट कॉपी संख्या</label>
+              <select id="aiCopies" class="st-sel">
+                <option value="4">4 Copies (4×6 / Large)</option>
+                <option value="8" selected>8 Copies (A4 Sheet)</option>
+                <option value="12">12 Copies (A4 Sheet)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-sec" id="aiResetBtn">Reset पोझिशन</button>
+            <button type="button" class="btn-purple" id="aiToggleSheetBtn">📄 A4 Multi-Copy Sheet पहा / लपवा</button>
+            <button type="button" class="btn-green" id="aiDlPngBtn">⬇️ HD PNG डाउनलोड</button>
+          </div>
+        `;
+
+        out.innerHTML = `
+          <div style="font-size:11.5px;color:#334155;font-weight:700;">✨ AI Photo Studio: फोटो कॅनव्हासवर ओढून (Drag) अचूक सेंटर करा.</div>
+          <canvas id="aiStudioCanvas" width="600" height="750" style="max-width:100%;max-height:460px;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,0.2);cursor:grab;background:#e2e8f0;"></canvas>
+          <div id="aiSheetPreview" style="display:none;width:100%;"></div>
+        `;
+
+        const canvas = document.getElementById("aiStudioCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const dims = {
+          portrait: [600, 750],
+          passport: [560, 720],
+          square: [680, 680],
+          postcard: [780, 520]
+        };
+
+        const renderAiPhoto = () => {
+          const ratioKey = document.getElementById("aiRatio").value;
+          const [cw, ch] = dims[ratioKey] || [600, 750];
+          if (canvas.width !== cw || canvas.height !== ch) {
+            canvas.width = cw;
+            canvas.height = ch;
+          }
+
+          const backdrop = document.getElementById("aiBackdrop").value;
+          const br = Number(document.getElementById("aiBr").value);
+          const ct = Number(document.getElementById("aiCt").value);
+          const sat = Number(document.getElementById("aiSat").value);
+          const smooth = Number(document.getElementById("aiSmooth").value);
+          const zoom = Number(document.getElementById("aiZoom").value);
+          const border = document.getElementById("aiBorder").value;
+          const caption = document.getElementById("aiCaption").value.trim();
+
+          if (bgPhoto) {
+            ctx.drawImage(bgPhoto, 0, 0, cw, ch);
+          } else if (backdrop === "studio-white") {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, cw, ch);
+          } else if (backdrop === "studio-sky") {
+            const g = ctx.createLinearGradient(0, 0, 0, ch);
+            g.addColorStop(0, "#bae6fd");
+            g.addColorStop(1, "#e0f2fe");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, cw, ch);
+          } else if (backdrop === "studio-gold") {
+            const g = ctx.createRadialGradient(cw * 0.5, ch * 0.35, 30, cw * 0.5, ch * 0.5, cw * 0.8);
+            g.addColorStop(0, "#fef3c7");
+            g.addColorStop(0.6, "#f59e0b");
+            g.addColorStop(1, "#78350f");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, cw, ch);
+          } else if (backdrop === "studio-crimson") {
+            const g = ctx.createLinearGradient(0, 0, cw, ch);
+            g.addColorStop(0, "#881337");
+            g.addColorStop(1, "#4c0519");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, cw, ch);
+          } else {
+            const g = ctx.createRadialGradient(cw * 0.5, ch * 0.35, 30, cw * 0.5, ch * 0.5, cw * 0.85);
+            g.addColorStop(0, "#60a5fa");
+            g.addColorStop(0.65, "#1d4ed8");
+            g.addColorStop(1, "#1e1b4b");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, cw, ch);
+          }
+
+          if (rawPhoto) {
+            ctx.save();
+            ctx.filter = `brightness(${br}%) contrast(${ct}%) saturate(${sat}%) blur(${smooth}px)`;
+            const sc = Math.max(cw / rawPhoto.width, ch / rawPhoto.height) * zoom;
+            const dw = rawPhoto.width * sc;
+            const dh = rawPhoto.height * sc;
+            ctx.drawImage(rawPhoto, (cw - dw) / 2 + offsetX, (ch - dh) / 2 + offsetY, dw, dh);
+            ctx.filter = "none";
+            ctx.restore();
+
+            const vig = ctx.createRadialGradient(cw / 2, ch / 2, cw * 0.35, cw / 2, ch / 2, cw * 0.78);
+            vig.addColorStop(0, "rgba(0,0,0,0)");
+            vig.addColorStop(1, "rgba(15,23,42,0.22)");
+            ctx.fillStyle = vig;
+            ctx.fillRect(0, 0, cw, ch);
+          } else {
+            ctx.fillStyle = backdrop === "studio-white" ? "#475569" : "#f8fafc";
+            ctx.font = "bold 20px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("✨ येथे फोटो अपलोड करा", cw / 2, ch / 2);
+          }
+
+          if (caption) {
+            ctx.fillStyle = "rgba(255,255,255,0.92)";
+            ctx.fillRect(24, ch - 56, cw - 48, 36);
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 16px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(caption, cw / 2, ch - 32);
+          }
+
+          if (border !== "none") {
+            ctx.lineWidth = 18;
+            ctx.strokeStyle = border === "gold" ? "#f59e0b" : border === "dark" ? "#0f172a" : "#ffffff";
+            ctx.strokeRect(9, 9, cw - 18, ch - 18);
+          }
+
+          if (sheetMode) buildA4Sheet();
+        };
+
+        const buildA4Sheet = () => {
+          const copies = Number(document.getElementById("aiCopies").value);
+          const dataUrl = canvas.toDataURL("image/png");
+          const sheetDiv = document.getElementById("aiSheetPreview");
+          sheetDiv.innerHTML = `<div class="pass-sheet">` + Array.from({ length: copies }).map(() => `
+            <div class="pass-slot" style="width:42mm;height:52mm;"><img src="${dataUrl}" /></div>
+          `).join("") + `</div>`;
+        };
+
+        document.getElementById("aiMainImg").onchange = (e) => {
+          readImg(e.target.files[0], (u) => {
+            const im = new Image();
+            im.onload = () => { rawPhoto = im; offsetX = 0; offsetY = 0; renderAiPhoto(); };
+            im.src = u;
+          });
+        };
+
+        document.getElementById("aiBgImg").onchange = (e) => {
+          readImg(e.target.files[0], (u) => {
+            const im = new Image();
+            im.onload = () => { bgPhoto = im; renderAiPhoto(); };
+            im.src = u;
+          });
+        };
+
+        ["aiBackdrop", "aiRatio", "aiBr", "aiCt", "aiSat", "aiSmooth", "aiZoom", "aiBorder", "aiCaption", "aiCopies"].forEach((elId) => {
+          document.getElementById(elId).oninput = renderAiPhoto;
+        });
+
+        document.getElementById("aiPreNatural").onclick = () => {
+          document.getElementById("aiBr").value = 112;
+          document.getElementById("aiCt").value = 108;
+          document.getElementById("aiSat").value = 115;
+          document.getElementById("aiSmooth").value = 0.5;
+          document.getElementById("aiBackdrop").value = "studio-blue";
+          renderAiPhoto();
+        };
+        document.getElementById("aiPrePassport").onclick = () => {
+          document.getElementById("aiBr").value = 110;
+          document.getElementById("aiCt").value = 106;
+          document.getElementById("aiSat").value = 105;
+          document.getElementById("aiSmooth").value = 0.5;
+          document.getElementById("aiBackdrop").value = "studio-white";
+          document.getElementById("aiRatio").value = "passport";
+          renderAiPhoto();
+        };
+        document.getElementById("aiPreRoyal").onclick = () => {
+          document.getElementById("aiBr").value = 114;
+          document.getElementById("aiCt").value = 112;
+          document.getElementById("aiSat").value = 122;
+          document.getElementById("aiSmooth").value = 1.0;
+          document.getElementById("aiBackdrop").value = "studio-gold";
+          document.getElementById("aiBorder").value = "gold";
+          renderAiPhoto();
+        };
+        document.getElementById("aiPreBw").onclick = () => {
+          document.getElementById("aiBr").value = 108;
+          document.getElementById("aiCt").value = 124;
+          document.getElementById("aiSat").value = 0;
+          document.getElementById("aiSmooth").value = 0;
+          document.getElementById("aiBorder").value = "white";
+          renderAiPhoto();
+        };
+
+        document.getElementById("aiResetBtn").onclick = () => {
+          offsetX = 0; offsetY = 0;
+          document.getElementById("aiZoom").value = 1.05;
+          renderAiPhoto();
+        };
+
+        document.getElementById("aiToggleSheetBtn").onclick = () => {
+          sheetMode = !sheetMode;
+          const sheetDiv = document.getElementById("aiSheetPreview");
+          sheetDiv.style.display = sheetMode ? "block" : "none";
+          canvas.style.display = sheetMode ? "none" : "block";
+          if (sheetMode) buildA4Sheet();
+        };
+
+        document.getElementById("aiDlPngBtn").onclick = () => {
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = "ai-studio-photo.png";
+          a.click();
+        };
+
+        canvas.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          startX = e.clientX - offsetX;
+          startY = e.clientY - offsetY;
+          canvas.style.cursor = "grabbing";
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          offsetX = e.clientX - startX;
+          offsetY = e.clientY - startY;
+          renderAiPhoto();
+        });
+        window.addEventListener("pointerup", () => {
+          isDragging = false;
+          canvas.style.cursor = "grab";
+        });
+
+        renderAiPhoto();
+      } else if (id === 1) {
         let fUrl = "", bUrl = "";
         ctrl.innerHTML = `
           <div class="studio-grid">
@@ -603,7 +1597,6 @@
         document.getElementById("pvcFlip").onchange = draw;
         draw();
       } else if (id === 2) {
-        // 2. Passport Photo Studio (1,2,3 people + brightness/contrast/clean/bg)
         const people = ["", "", ""];
         ctrl.innerHTML = `
           <div class="studio-grid">
@@ -645,7 +1638,6 @@
         ["phBr", "phCt", "phCl", "phBg"].forEach((idC) => { document.getElementById(idC).oninput = draw; });
         draw();
       } else if (id === 3) {
-        // 3. Canva-Style Wedding/Couple Photo (Rain & Bokeh) + Split Poster/Campaign Banner Maker
         let cpImg = null;
         let photoX = 0, photoY = 0;
         let activeDrag = null;
@@ -908,7 +1900,6 @@
 
         renderW3();
       } else if (id === 4) {
-        // 4. PDF Tools (Actual KB Size Control via JPEG Page Render + Merge + Remove Page)
         ctrl.innerHTML = `
           <div class="studio-grid">
             <div><label class="st-label">PDF निवडा (1 किंवा जास्त)</label><input type="file" id="pdfFiles" accept="application/pdf" multiple class="st-inp" /></div>
@@ -967,7 +1958,6 @@
           document.getElementById("pdfInfo").innerHTML = `PDF तयार झाली! Pages: <strong>${outPdf.getPageCount()}</strong> | तयार साइज: <strong>~${actualKb} KB</strong> (Target ~${targetKb} KB)`;
         };
       } else if (id === 5) {
-        // 5. PDF / Image / Audio to Text + TXT Download
         ctrl.innerHTML = `
           <div class="studio-grid">
             <div><label class="st-label">Image (OCR Text)</label><input type="file" id="ocrImg" accept="image/*" class="st-inp" /></div>
@@ -1004,7 +1994,6 @@
           a.href = URL.createObjectURL(b); a.download = "converted-text.txt"; a.click();
         };
       } else if (id === 6) {
-        // 6. Multi-Slide Wedding Invitation Card & Video Maker
         const invSlides = [
           { img: null, head: "॥ श्री गणेशाय नमः ॥", sub: "सस्नेह निमंत्रण • शुभ विवाह सोहळा" },
           { img: null, head: "वर परिचय", sub: "" },
@@ -1137,7 +2126,6 @@
 
         drawInvSlide(0);
       } else if (id === 7) {
-        // 7. Shop Product Promo & Presenter/Slide Video Ad Maker
         let presenterImg = null;
         let bgFieldImg = null;
         let logoImg = null;
