@@ -89,7 +89,7 @@
     .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); display: none; place-items: center; z-index: 60; padding: 8px; }
     .modal-bg.open { display: grid; }
     .modal-box {
-      background: #fff; color: #0f172a; border-radius: 12px; width: 100%; max-width: 1020px;
+      background: #fff; color: #0f172a; border-radius: 12px; width: 100%; max-width: 1040px;
       padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 95vh; overflow-y: auto; overflow-x: hidden;
     }
     .free-banner {
@@ -129,7 +129,6 @@
     .bill-table th, .bill-table td { border: 1px solid #64748b; padding: 5px 7px; text-align: left; }
     .bill-table th { background: #f1f5f9; font-weight: 800; }
 
-    /* Resume Sample Templates — Distinct visual styles */
     .res-classic { border: 2px solid #0f172a; padding: 10mm; background: #ffffff; color: #0f172a; }
     .res-modern { border-left: 8px solid #1d4ed8; border-top: 2px solid #1d4ed8; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 10mm; background: #f8fafc; color: #0f172a; }
     .res-formal { border: 3px double #065f46; padding: 10mm; background: #fffef7; color: #0f172a; }
@@ -275,25 +274,25 @@
       { id: 3, cat: "other", name: "Wedding & Poster AI Maker", fee: 25, desc: "अनेक नवीन Wedding व Poster डिझाइन्स (Rain/Bokeh, Royal Gold, Split Poster) व PNG." },
       { id: 4, cat: "other", name: "PDF Tools (KB / Merge / Remove)", fee: 5, desc: "PDF साइज (~100/200/350 KB) कमी करा, PDF Merge करा आणि पेज काढून टाका." },
       { id: 5, cat: "other", name: "PDF / Image / Audio to Text", fee: 15, desc: "Image मधून Text (OCR), Voice-to-Text, Text-to-Speech आणि TXT डाउनलोड." },
-      { id: 6, cat: "other", name: "Wedding Invitation Card & Video", fee: 25, desc: "दोन फोटो, स्लाईड्स, निमंत्रण मजकूर, ऑडिओ/आवाज आणि व्हिडिओ (.webm)." },
-      { id: 7, cat: "other", name: "Shop Promo & Video Ad (4 नवीन डिझाइन्स)", fee: 25, desc: "4 वेगवेगळ्या व्हिडिओ डिझाइन्स (Dark Gold, Agri Green, Crimson Fest, Split Promo) व व्हिडिओ (.webm)." }
+      { id: 6, cat: "other", name: "Wedding Invitation Card & Video", fee: 25, desc: "वधू-वर नावे, दोन फोटो, MP3 ऑडिओ Choose, पत्रिका प्रिंट आणि व्हिडिओ (.webm) तयार करा." },
+      { id: 7, cat: "other", name: "Shop Promo & Video Ad (4 नवीन डिझाइन्स)", fee: 25, desc: "4 व्हिडिओ डिझाइन्स, दोन फोटो, MP3 ऑडिओ Choose, स्लोगन आणि व्हिडिओ (.webm) तयार करा." }
     ];
 
-    let walletBalance = Number(localStorage.getItem("sdp_wallet_v20")) || 0;
-    let transactions = JSON.parse(localStorage.getItem("sdp_txns_v20")) || [];
+    let walletBalance = Number(localStorage.getItem("sdp_wallet_v21")) || 0;
+    let transactions = JSON.parse(localStorage.getItem("sdp_txns_v21")) || [];
     let currentSvc = null;
     let paidForCurrentOpen = false;
     let generateActionFn = null;
 
     function updateWalletUI() {
       document.getElementById("walletDisplay").textContent = `₹${walletBalance.toFixed(2)}`;
-      localStorage.setItem("sdp_wallet_v20", String(walletBalance));
+      localStorage.setItem("sdp_wallet_v21", String(walletBalance));
     }
 
     function addTxn(label, amtStr) {
       const time = new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" });
       transactions.unshift({ label, amtStr, time });
-      localStorage.setItem("sdp_txns_v20", JSON.stringify(transactions));
+      localStorage.setItem("sdp_txns_v21", JSON.stringify(transactions));
       renderTxns();
     }
 
@@ -418,7 +417,7 @@
       addTxn(`${currentSvc.name} जनरेट`, `- ₹${currentSvc.fee}`);
 
       document.getElementById("genStatusBadge").style.display = "inline-block";
-      document.getElementById("mainGenerateBtn").textContent = "✓ पुन्हा जनरेट / डाउनलोड करा";
+      document.getElementById("mainGenerateBtn").textContent = "✓ पुन्हा जनरेट / व्हिडिओ डाउनलोड करा";
       document.getElementById("mainPrintBtn").style.display = "inline-block";
       setStatus(`✅ <b>'${currentSvc.name}'</b> जनरेट झाले आणि वॉलेटमधून <b>₹${currentSvc.fee}</b> वजा झाले. आता प्रिंट बटण वापरू शकता. शिल्लक: <b>₹${walletBalance.toFixed(2)}</b>`);
     };
@@ -477,7 +476,59 @@
         if (!el) return;
         el.oninput = fn;
         el.onchange = fn;
-        el.onclick = fn;
+      });
+    }
+
+    function buildVideoWithAudio({ canvas, drawFrame, audioFile, downloadName, spokenText, statusEl }) {
+      return new Promise((resolve) => {
+        statusEl.textContent = "व्हिडिओ तयार होत आहे...";
+        const stream = canvas.captureStream(18);
+        let audioCtx = null, audioEl = null;
+
+        if (audioFile) {
+          audioEl = new Audio(URL.createObjectURL(audioFile));
+          audioEl.loop = true;
+          try {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+            const src = audioCtx.createMediaElementSource(audioEl);
+            const dest = audioCtx.createMediaStreamDestination();
+            src.connect(dest);
+            src.connect(audioCtx.destination);
+            dest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+            audioEl.play().catch(() => {});
+          } catch (_) {
+            audioEl.play().catch(() => {});
+          }
+        } else if (spokenText) {
+          speakMarathi(spokenText);
+        }
+
+        const rec = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm" });
+        const chunks = [];
+        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+        rec.onstop = () => {
+          if (audioEl) { audioEl.pause(); }
+          if (audioCtx && audioCtx.close) { audioCtx.close().catch(() => {}); }
+          const blob = new Blob(chunks, { type: "video/webm" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = downloadName;
+          a.click();
+          statusEl.textContent = `✅ व्हिडिओ (${downloadName}) तयार व डाउनलोड सुरू आहे!`;
+          resolve(true);
+        };
+
+        let step = 0;
+        rec.start();
+        const iv = setInterval(() => {
+          step++;
+          drawFrame(Math.floor(step / 20));
+          if (step >= 90) {
+            clearInterval(iv);
+            rec.stop();
+          }
+        }, 55);
       });
     }
 
@@ -502,176 +553,124 @@
       ctrl.innerHTML = "";
       out.innerHTML = "";
 
-      // 10: Student Resume (First options always selectable & distinct) + Cover + Converter
-      if (id === 10) {
-        let stuPhoto = "";
+      // 6: Wedding Invitation Card & Video (वधूचे नाव, वराचे नाव, 2 फोटो, MP3 Audio Choose, Video Maker)
+      if (id === 6) {
+        let brideImg = null, groomImg = null, mp3File = null;
         ctrl.innerHTML = `
           <div class="studio-grid">
-            <div><label class="st-label">मोड निवडा (1st Option = Resume)</label>
-              <select id="s10Mode" class="st-sel">
-                <option value="resume" selected>1. Resume (3 नमुना डिझाइन्स)</option>
-                <option value="cover">2. Project Cover Page</option>
-                <option value="converter">3. File Converter (→ DOC)</option>
+            <div><label class="st-label">वधूचे नाव</label><input type="text" id="wBride" class="st-inp" placeholder="वधूचे पूर्ण नाव" /></div>
+            <div><label class="st-label">वराचे नाव</label><input type="text" id="wGroom" class="st-inp" placeholder="वराचे पूर्ण नाव" /></div>
+            <div><label class="st-label">विवाह दिनांक व वेळ</label><input type="text" id="wDate" class="st-inp" placeholder="तारीख व शुभ वेळ" /></div>
+            <div><label class="st-label">स्थळ</label><input type="text" id="wVenue" class="st-inp" placeholder="विवाह स्थळ" /></div>
+            <div><label class="st-label">निमंत्रक</label><input type="text" id="wHost" class="st-inp" placeholder="निमंत्रक परिवार" /></div>
+            <div><label class="st-label">डिझाइन थीम</label>
+              <select id="wTheme" class="st-sel">
+                <option value="maroon-gold" selected>Royal Maroon &amp; Gold</option>
+                <option value="emerald-gold">Emerald &amp; Gold</option>
+                <option value="royal-blue">Royal Navy &amp; Gold</option>
               </select>
             </div>
-            <div><label class="st-label">Resume नमुना (1st Option = नमुना 1)</label>
-              <select id="s10Tpl" class="st-sel">
-                <option value="res-classic" selected>1. नमुना 1: Classic Border</option>
-                <option value="res-modern">2. नमुना 2: Modern Blue</option>
-                <option value="res-formal">3. नमुना 3: Formal Double</option>
-              </select>
-            </div>
-            <div><label class="st-label">फोटो निवडा</label><input type="file" id="s10Photo" accept="image/*" class="st-inp" /></div>
-            <div><label class="st-label">NAME (पूर्ण नाव)</label><input type="text" id="s10Name" class="st-inp" placeholder="उदा. कोमल समय्या नेरला" /></div>
-            <div><label class="st-label">MOBILE NO.</label><input type="text" id="s10Mob" class="st-inp" placeholder="मोबाईल नंबर" /></div>
-            <div><label class="st-label">ADHAR CARD NO.</label><input type="text" id="s10Adhar" class="st-inp" placeholder="आधार क्रमांक" /></div>
-            <div><label class="st-label">FATHER NAME</label><input type="text" id="s10Father" class="st-inp" placeholder="वडिलांचे नाव" /></div>
-            <div><label class="st-label">MOTHER NAME</label><input type="text" id="s10Mother" class="st-inp" placeholder="आईचे नाव" /></div>
-            <div><label class="st-label">CATEGORY / RELIGION</label><input type="text" id="s10CatRel" class="st-inp" placeholder="उदा. NT(B) / Hindu" /></div>
-            <div><label class="st-label">DATE OF BIRTH</label><input type="text" id="s10Dob" class="st-inp" placeholder="DD/MM/YYYY" /></div>
-            <div><label class="st-label">GENDER / MARITAL</label><input type="text" id="s10GenMar" class="st-inp" placeholder="Female / Unmarried" /></div>
-            <div><label class="st-label">LANGUAGES KNOWN</label><input type="text" id="s10Lang" class="st-inp" placeholder="Marathi, Hindi, English" /></div>
-            <div><label class="st-label">ADDRESS</label><input type="text" id="s10Addr" class="st-inp" placeholder="पत्ता, ता., जिल्हा" /></div>
-            <div><label class="st-label">E-MAIL ID</label><input type="text" id="s10Email" class="st-inp" placeholder="email@example.com" /></div>
-            <div><label class="st-label">EXPERIENCE</label><input type="text" id="s10Exp" class="st-inp" placeholder="अनुभव" /></div>
-            <div><label class="st-label">PDF / Image / Text फाइल</label><input type="file" id="s10File" accept=".pdf,image/*,.txt" class="st-inp" /></div>
+            <div><label class="st-label">फोटो 1 (वधू / जोडी)</label><input type="file" id="wImg1" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">फोटो 2 (वर / जोडी)</label><input type="file" id="wImg2" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">MP3 / Audio Choose</label><input type="file" id="wAudio" accept="audio/*,.mp3" class="st-inp" /></div>
+          </div>
+          <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <audio id="wAudioPlayer" controls style="height:30px;max-width:280px;"></audio>
+            <button type="button" class="btn-purple" id="wSpeakBtn">🔊 मराठीत वाचा</button>
           </div>
         `;
         out.innerHTML = `
-          <textarea id="s10Notes" class="st-area no-print" style="min-height:46px;" placeholder="QUALIFICATION / अतिरिक्त माहिती येथे लिहा..."></textarea>
-          <div id="s10Preview" style="width:100%;display:flex;flex-direction:column;align-items:center;"></div>
+          <canvas id="wVidCanvas" width="700" height="420" style="width:100%;max-width:680px;border-radius:12px;"></canvas>
+          <div id="wVidStatus" style="font-size:12px;font-weight:700;color:#065f46;"></div>
         `;
+        const canvas = document.getElementById("wVidCanvas");
+        const ctx = canvas.getContext("2d");
+        const wThemeSel = document.getElementById("wTheme");
+        wThemeSel.selectedIndex = 0;
 
-        const renderS10 = () => {
-          const modeEl = document.getElementById("s10Mode");
-          const tplEl = document.getElementById("s10Tpl");
-          const mode = modeEl ? modeEl.value : "resume";
-          const tpl = tplEl ? tplEl.value : "res-classic";
-          const name = document.getElementById("s10Name").value || "........................";
-          const mob = document.getElementById("s10Mob").value || "........................";
-          const adhar = document.getElementById("s10Adhar").value || "........................";
-          const father = document.getElementById("s10Father").value || "........................";
-          const mother = document.getElementById("s10Mother").value || "........................";
-          const catRel = document.getElementById("s10CatRel").value || "........................";
-          const dob = document.getElementById("s10Dob").value || "........................";
-          const genMar = document.getElementById("s10GenMar").value || "........................";
-          const lang = document.getElementById("s10Lang").value || "........................";
-          const addr = document.getElementById("s10Addr").value || "........................";
-          const email = document.getElementById("s10Email").value || "........................";
-          const exp = document.getElementById("s10Exp").value || "";
-          const notes = document.getElementById("s10Notes").value || "";
-          const prev = document.getElementById("s10Preview");
+        const drawWedding = (slideIdx = 0) => {
+          const bride = document.getElementById("wBride").value || "वधूचे नाव";
+          const groom = document.getElementById("wGroom").value || "वराचे नाव";
+          const dt = document.getElementById("wDate").value || "दिनांक व शुभ वेळ";
+          const venue = document.getElementById("wVenue").value || "विवाह स्थळ";
+          const host = document.getElementById("wHost").value || "निमंत्रक परिवार";
+          const th = wThemeSel.value;
 
-          if (mode === "cover") {
-            prev.innerHTML = `
-              <div class="a4-paper-box ${tpl}" style="text-align:center;min-height:210mm;display:flex;flex-direction:column;justify-content:space-between;">
-                <div style="background:#1e3a8a;color:#fff;padding:10px;font-weight:800;">PROJECT / ASSIGNMENT COVER PAGE</div>
-                <div>
-                  <div style="font-size:13px;color:#334155;">${addr}</div>
-                  <h2 style="font-size:25px;margin:12px 0;color:#0f172a;">${name}</h2>
-                  <div style="font-size:13px;font-weight:700;">${catRel} • ${mob}</div>
-                </div>
-                <div style="border-top:1px solid #94a3b8;padding-top:8px;font-weight:700;">${email}</div>
-              </div>
-            `;
-          } else if (mode === "converter") {
-            prev.innerHTML = `
-              <div class="a4-paper-box ${tpl}">
-                <div style="background:#0f172a;color:#fde047;padding:8px 12px;font-weight:800;margin-bottom:8px;">DOCUMENT / FILE CONVERTER PREVIEW</div>
-                <pre style="white-space:pre-wrap;font-size:12px;">${notes || "PDF / Image / Text फाइल निवडा किंवा मजकूर लिहा."}</pre>
-              </div>
-            `;
-          } else {
-            const headerBanner = tpl === "res-modern"
-              ? `<div style="background:#1d4ed8;color:#fff;padding:8px 12px;font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;">RESUME • MODERN PROFILE</div>`
-              : tpl === "res-formal"
-              ? `<div style="background:#065f46;color:#fde047;padding:8px 12px;font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;">CURRICULUM VITAE / RESUME</div>`
-              : `<div style="text-align:center;font-size:18px;font-weight:800;text-decoration:underline;margin-bottom:10px;">RESUME</div>`;
+          const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          if (th === "emerald-gold") { grad.addColorStop(0, "#064e3b"); grad.addColorStop(1, "#047857"); }
+          else if (th === "royal-blue") { grad.addColorStop(0, "#0f172a"); grad.addColorStop(1, "#1e3a8a"); }
+          else { grad.addColorStop(0, "#4c0519"); grad.addColorStop(1, "#881337"); }
 
-            prev.innerHTML = `
-              <div class="a4-paper-box ${tpl}">
-                ${headerBanner}
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-                  <div style="flex:1;">
-                    <div class="res-row"><span class="res-lbl">NAME :-</span><span><strong>${name}</strong></span></div>
-                    <div class="res-row"><span class="res-lbl">MOBILE NO. :-</span><span>${mob}</span></div>
-                    <div class="res-row"><span class="res-lbl">ADHAR CARD NO. :-</span><span>${adhar}</span></div>
-                  </div>
-                  ${stuPhoto ? `<img src="${stuPhoto}" style="width:78px;height:94px;object-fit:cover;border:2px solid #0f172a;" />` : `<div style="width:78px;height:94px;border:1px dashed #64748b;display:flex;align-items:center;justify-content:center;font-size:10px;">PHOTO</div>`}
-                </div>
-                <div style="font-weight:800;text-decoration:underline;margin:8px 0 4px;font-size:12.5px;">PERSONAL PROFILE :-</div>
-                <div class="res-row"><span class="res-lbl">NAME :-</span><span>${name}</span></div>
-                <div class="res-row"><span class="res-lbl">FATHER NAME :-</span><span>${father}</span></div>
-                <div class="res-row"><span class="res-lbl">MOTHER NAME :-</span><span>${mother}</span></div>
-                <div class="res-row"><span class="res-lbl">CATEGORY / RELIGION :-</span><span>${catRel}</span></div>
-                <div class="res-row"><span class="res-lbl">DATE OF BIRTH :-</span><span>${dob}</span></div>
-                <div class="res-row"><span class="res-lbl">GENDER / STATUS :-</span><span>${genMar}</span></div>
-                <div class="res-row"><span class="res-lbl">LANGUAGE KNOWN :-</span><span>${lang}</span></div>
-                <div class="res-row"><span class="res-lbl">ADDRESS :-</span><span>${addr}</span></div>
-                <div class="res-row"><span class="res-lbl">E-MAIL ID :-</span><span>${email}</span></div>
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 6;
+          ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
 
-                <div style="font-weight:800;text-decoration:underline;margin:10px 0 4px;font-size:12.5px;">QUALIFICATION :-</div>
-                <table class="bill-table">
-                  <thead><tr><th>Sr. No</th><th>Exam Name</th><th>Name of Board / University</th><th>Passing Year</th><th>Total &amp; Marks</th><th>Percentage</th></tr></thead>
-                  <tbody>
-                    <tr><td>1</td><td>SSC</td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td>2</td><td>HSC</td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td>3</td><td>Graduation / Degree</td><td></td><td></td><td></td><td></td></tr>
-                  </tbody>
-                </table>
-                ${notes ? `<div style="margin-top:8px;font-size:12px;white-space:pre-line;">${notes}</div>` : ""}
-                <div style="margin-top:10px;font-size:12.5px;"><strong>Experience:</strong> ${exp}</div>
-                <div style="margin-top:20px;text-align:right;font-size:12.5px;"><div>Your Faithfully,</div><div style="font-weight:800;margin-top:4px;">${name}</div></div>
-              </div>
-            `;
+          const activePhoto = slideIdx % 2 === 0 ? (brideImg || groomImg) : (groomImg || brideImg);
+          if (activePhoto) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(135, 210, 92, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(activePhoto, 43, 118, 184, 184);
+            ctx.restore();
           }
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#fde047";
+          ctx.font = "800 18px Inter, sans-serif";
+          ctx.fillText("॥ श्री गणेशाय नमः ॥ शुभ विवाह निमंत्रण", 445, 76, 420);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 28px Inter, sans-serif";
+          ctx.fillText(`${bride}  ❤  ${groom}`, 445, 145, 430);
+
+          ctx.fillStyle = "#fde047";
+          ctx.font = "700 17px Inter, sans-serif";
+          ctx.fillText(`दिनांक व वेळ: ${dt}`, 445, 205, 430);
+
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "600 16px Inter, sans-serif";
+          ctx.fillText(`स्थळ: ${venue}`, 445, 250, 430);
+
+          ctx.fillStyle = "#fde047";
+          ctx.font = "700 16px Inter, sans-serif";
+          ctx.fillText(`निमंत्रक: ${host}`, 445, 345, 430);
         };
 
-        const modeSel = document.getElementById("s10Mode");
-        const tplSel = document.getElementById("s10Tpl");
-        modeSel.selectedIndex = 0;
-        tplSel.selectedIndex = 0;
+        document.getElementById("wImg1").onchange = (e) => readImg(e.target.files[0], (u) => { const im = new Image(); im.onload = () => { brideImg = im; drawWedding(0); }; im.src = u; });
+        document.getElementById("wImg2").onchange = (e) => readImg(e.target.files[0], (u) => { const im = new Image(); im.onload = () => { groomImg = im; drawWedding(1); }; im.src = u; });
+        document.getElementById("wAudio").onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          mp3File = f;
+          const player = document.getElementById("wAudioPlayer");
+          player.src = URL.createObjectURL(f);
+          document.getElementById("wVidStatus").textContent = `🎵 MP3 निवडली: ${f.name}`;
+        };
+        document.getElementById("wSpeakBtn").onclick = () => {
+          speakMarathi(`${document.getElementById("wBride").value || "वधू"} व ${document.getElementById("wGroom").value || "वर"} यांचा शुभ विवाह ${document.getElementById("wDate").value || ""} रोजी ${document.getElementById("wVenue").value || ""} येथे आहे.`);
+        };
+        bindLive(["wBride", "wGroom", "wDate", "wVenue", "wHost", "wTheme"], () => drawWedding(0));
+        drawWedding(0);
 
-        document.getElementById("s10Photo").onchange = (e) => readImg(e.target.files[0], (u) => { stuPhoto = u; renderS10(); });
-        bindLive(["s10Mode", "s10Tpl", "s10Name", "s10Mob", "s10Adhar", "s10Father", "s10Mother", "s10CatRel", "s10Dob", "s10GenMar", "s10Lang", "s10Addr", "s10Email", "s10Exp", "s10Notes"], renderS10);
-        document.getElementById("s10File").onchange = async (e) => {
-          const f = e.target.files[0]; if (!f) return;
-          const notesEl = document.getElementById("s10Notes");
-          if (f.type === "application/pdf" && window.pdfjsLib) {
-            const bytes = await f.arrayBuffer();
-            const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
-            let full = "";
-            for (let p = 1; p <= pdf.numPages; p++) {
-              const page = await pdf.getPage(p);
-              const tc = await page.getTextContent();
-              full += tc.items.map((it) => it.str).join(" ") + "\n";
-            }
-            notesEl.value = full.trim();
-          } else if (f.type.startsWith("image/")) {
-            notesEl.value = "OCR वाचत आहे...";
-            const { data: { text } } = await Tesseract.recognize(f, "eng+mar");
-            notesEl.value = text.trim();
-          } else {
-            notesEl.value = await f.text();
-          }
-          renderS10();
-        };
-        renderS10();
-        generateActionFn = () => {
-          renderS10();
-          const htmlDoc = `<html><head><meta charset="utf-8"></head><body>${document.getElementById("s10Preview").innerHTML}</body></html>`;
-          const b = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
-          const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "resume.doc"; a.click();
-          return true;
-        };
+        generateActionFn = () => buildVideoWithAudio({
+          canvas,
+          drawFrame: drawWedding,
+          audioFile: mp3File,
+          downloadName: "wedding-invitation-video.webm",
+          spokenText: `${document.getElementById("wBride").value || ""} व ${document.getElementById("wGroom").value || ""} यांचा शुभ विवाह ${document.getElementById("wDate").value || ""}`,
+          statusEl: document.getElementById("wVidStatus")
+        });
       }
 
-      // 7: Shop Promo & Video Ad — 4 clearly distinct designs
+      // 7: Shop Promo & Video Ad (4 designs + MP3 Audio Choose + Video Maker)
       else if (id === 7) {
-        let img1 = null, img2 = null;
+        let img1 = null, img2 = null, mp3File = null;
         ctrl.innerHTML = `
           <div class="studio-grid">
-            <div><label class="st-label">व्हिडिओ डिझाइन (1st Option = Dark Gold)</label>
+            <div><label class="st-label">व्हिडिओ डिझाइन</label>
               <select id="vTheme" class="st-sel">
                 <option value="dark-gold" selected>1. Royal Dark &amp; Gold</option>
                 <option value="agri-green">2. Agri Green Offer</option>
@@ -681,9 +680,11 @@
             </div>
             <div><label class="st-label">फोटो 1</label><input type="file" id="vImg1" accept="image/*" class="st-inp" /></div>
             <div><label class="st-label">फोटो 2</label><input type="file" id="vImg2" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">MP3 / Audio Choose</label><input type="file" id="vAudio" accept="audio/*,.mp3" class="st-inp" /></div>
             <div><label class="st-label">शीर्षक / स्लोगन</label><input type="text" id="vTitle" class="st-inp" placeholder="मुख्य मजकूर" /></div>
             <div><label class="st-label">तपशील</label><input type="text" id="vSub" class="st-inp" placeholder="तपशील" /></div>
           </div>
+          <div style="margin-top:6px;"><audio id="vAudioPlayer" controls style="height:30px;max-width:280px;"></audio></div>
         `;
         out.innerHTML = `<canvas id="vidCanvas" width="660" height="390" style="width:100%;max-width:640px;border-radius:12px;"></canvas><div id="vStatus" style="font-size:12px;font-weight:700;color:#065f46;"></div>`;
         const canvas = document.getElementById("vidCanvas"); const ctx = canvas.getContext("2d");
@@ -729,128 +730,177 @@
 
         document.getElementById("vImg1").onchange = (e) => readImg(e.target.files[0], (u) => { const im = new Image(); im.onload = () => { img1 = im; drawFrame(0); }; im.src = u; });
         document.getElementById("vImg2").onchange = (e) => readImg(e.target.files[0], (u) => { const im = new Image(); im.onload = () => { img2 = im; drawFrame(1); }; im.src = u; });
+        document.getElementById("vAudio").onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          mp3File = f;
+          document.getElementById("vAudioPlayer").src = URL.createObjectURL(f);
+          document.getElementById("vStatus").textContent = `🎵 MP3 निवडली: ${f.name}`;
+        };
         bindLive(["vTheme", "vTitle", "vSub"], () => drawFrame(0));
         drawFrame(0);
 
-        generateActionFn = () => new Promise((resolve) => {
-          document.getElementById("vStatus").textContent = "व्हिडिओ तयार होत आहे...";
-          speakMarathi(`${document.getElementById("vTitle").value} ${document.getElementById("vSub").value}`);
-          const stream = canvas.captureStream(18);
-          const rec = new MediaRecorder(stream, { mimeType: "video/webm" });
-          const chunks = [];
-          rec.ondataavailable = (ev) => { if (ev.data.size) chunks.push(ev.data); };
-          rec.onstop = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" })); a.download = "promo-ad.webm"; a.click(); document.getElementById("vStatus").textContent = "व्हिडिओ डाउनलोड सुरू आहे!"; resolve(true); };
-          let step = 0; rec.start();
-          const iv = setInterval(() => { step++; drawFrame(Math.floor(step / 20)); if (step >= 80) { clearInterval(iv); rec.stop(); } }, 50);
+        generateActionFn = () => buildVideoWithAudio({
+          canvas,
+          drawFrame,
+          audioFile: mp3File,
+          downloadName: "promo-ad.webm",
+          spokenText: `${document.getElementById("vTitle").value || ""} ${document.getElementById("vSub").value || ""}`,
+          statusEl: document.getElementById("vStatus")
         });
       }
 
-      // Other tools
-      else if (id === 11) {
+      // 10: Student Resume (3 templates + cover + converter)
+      else if (id === 10) {
+        let stuPhoto = "";
         ctrl.innerHTML = `
           <div class="studio-grid">
-            <div><label class="st-label">शाळा नाव</label><input type="text" id="qpSchool" class="st-inp" value="आदर्श विद्यालय, बामणपल्ली" /></div>
-            <div><label class="st-label">परीक्षा</label><input type="text" id="qpExam" class="st-inp" value="घटक चाचणी परीक्षा (नमुना)" /></div>
-            <div><label class="st-label">इयत्ता व विषय</label><input type="text" id="qpSub" class="st-inp" value="इयत्ता १० वी • विज्ञान" /></div>
-            <div><label class="st-label">वेळ व गुण</label><input type="text" id="qpMarks" class="st-inp" value="वेळ: १ तास • गुण: २०" /></div>
-            <div><label class="st-label">Font Size</label><select id="qpFont" class="st-sel"><option value="12">12px</option><option value="13" selected>13px</option><option value="14.5">14.5px</option></select></div>
-            <div><label class="st-label">Page Border</label><select id="qpPageStyle" class="st-sel"><option value="border:2px solid #0f172a;padding:10mm;" selected>Standard</option><option value="border:4px double #1e3a8a;padding:12mm;">Double Border</option></select></div>
-            <div><label class="st-label">Answer Key</label><select id="qpShowAns" class="st-sel"><option value="yes" selected>दाखवा</option><option value="no">लपवा</option></select></div>
+            <div><label class="st-label">मोड निवडा</label>
+              <select id="s10Mode" class="st-sel">
+                <option value="resume" selected>1. Resume (3 नमुना डिझाइन्स)</option>
+                <option value="cover">2. Project Cover Page</option>
+                <option value="converter">3. File Converter (→ DOC)</option>
+              </select>
+            </div>
+            <div><label class="st-label">Resume नमुना</label>
+              <select id="s10Tpl" class="st-sel">
+                <option value="res-classic" selected>1. नमुना 1: Classic Border</option>
+                <option value="res-modern">2. नमुना 2: Modern Blue</option>
+                <option value="res-formal">3. नमुना 3: Formal Double</option>
+              </select>
+            </div>
+            <div><label class="st-label">फोटो निवडा</label><input type="file" id="s10Photo" accept="image/*" class="st-inp" /></div>
+            <div><label class="st-label">NAME (पूर्ण नाव)</label><input type="text" id="s10Name" class="st-inp" placeholder="उदा. कोमल समय्या नेरला" /></div>
+            <div><label class="st-label">MOBILE NO.</label><input type="text" id="s10Mob" class="st-inp" placeholder="मोबाईल नंबर" /></div>
+            <div><label class="st-label">ADHAR CARD NO.</label><input type="text" id="s10Adhar" class="st-inp" placeholder="आधार क्रमांक" /></div>
+            <div><label class="st-label">FATHER NAME</label><input type="text" id="s10Father" class="st-inp" placeholder="वडिलांचे नाव" /></div>
+            <div><label class="st-label">MOTHER NAME</label><input type="text" id="s10Mother" class="st-inp" placeholder="आईचे नाव" /></div>
+            <div><label class="st-label">CATEGORY / RELIGION</label><input type="text" id="s10CatRel" class="st-inp" placeholder="उदा. NT(B) / Hindu" /></div>
+            <div><label class="st-label">DATE OF BIRTH</label><input type="text" id="s10Dob" class="st-inp" placeholder="DD/MM/YYYY" /></div>
+            <div><label class="st-label">GENDER / MARITAL</label><input type="text" id="s10GenMar" class="st-inp" placeholder="Female / Unmarried" /></div>
+            <div><label class="st-label">LANGUAGES KNOWN</label><input type="text" id="s10Lang" class="st-inp" placeholder="Marathi, Hindi, English" /></div>
+            <div><label class="st-label">ADDRESS</label><input type="text" id="s10Addr" class="st-inp" placeholder="पत्ता, ता., जिल्हा" /></div>
+            <div><label class="st-label">E-MAIL ID</label><input type="text" id="s10Email" class="st-inp" placeholder="email@example.com" /></div>
+            <div><label class="st-label">EXPERIENCE</label><input type="text" id="s10Exp" class="st-inp" placeholder="अनुभव" /></div>
+            <div><label class="st-label">PDF / Image / Text फाइल</label><input type="file" id="s10File" accept=".pdf,image/*,.txt" class="st-inp" /></div>
           </div>
         `;
         out.innerHTML = `
-          <textarea id="qpQuestions" class="st-area no-print">1. प्रकाशसंश्लेषण क्रियेसाठी कोणता वायू आवश्यक असतो? (अ) ऑक्सिजन (ब) कार्बन डायऑक्साइड\n2. पाण्याचा रासायनिक सूत्र कोणता आहे? (अ) CO2 (ब) H2O\n3. गुरुत्वाकर्षणाचा शोध कोणी लावला?</textarea>
-          <textarea id="qpAnsKey" class="st-area no-print" style="min-height:44px;">1. (ब) कार्बन डायऑक्साइड | 2. (ब) H2O | 3. सर आयझॅक न्यूटन</textarea>
-          <div id="qpPreview" class="a4-paper-box"></div>
+          <textarea id="s10Notes" class="st-area no-print" style="min-height:46px;" placeholder="QUALIFICATION / अतिरिक्त माहिती येथे लिहा..."></textarea>
+          <div id="s10Preview" style="width:100%;display:flex;flex-direction:column;align-items:center;"></div>
         `;
-        const renderQp = () => {
-          document.getElementById("qpPreview").innerHTML = `
-            <div style="${document.getElementById("qpPageStyle").value}">
-              <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:8px;">
-                <div style="font-size:18px;font-weight:800;">${document.getElementById("qpSchool").value}</div>
-                <div style="font-size:13px;font-weight:700;color:#1e3a8a;">${document.getElementById("qpExam").value}</div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:6px;"><span>${document.getElementById("qpSub").value}</span><span>${document.getElementById("qpMarks").value}</span></div>
+        const modeSel = document.getElementById("s10Mode");
+        const tplSel = document.getElementById("s10Tpl");
+        modeSel.selectedIndex = 0;
+        tplSel.selectedIndex = 0;
+
+        const renderS10 = () => {
+          const mode = modeSel.value;
+          const tpl = tplSel.value;
+          const name = document.getElementById("s10Name").value || "........................";
+          const mob = document.getElementById("s10Mob").value || "........................";
+          const adhar = document.getElementById("s10Adhar").value || "........................";
+          const father = document.getElementById("s10Father").value || "........................";
+          const mother = document.getElementById("s10Mother").value || "........................";
+          const catRel = document.getElementById("s10CatRel").value || "........................";
+          const dob = document.getElementById("s10Dob").value || "........................";
+          const genMar = document.getElementById("s10GenMar").value || "........................";
+          const lang = document.getElementById("s10Lang").value || "........................";
+          const addr = document.getElementById("s10Addr").value || "........................";
+          const email = document.getElementById("s10Email").value || "........................";
+          const exp = document.getElementById("s10Exp").value || "";
+          const notes = document.getElementById("s10Notes").value || "";
+          const prev = document.getElementById("s10Preview");
+
+          if (mode === "cover") {
+            prev.innerHTML = `<div class="a4-paper-box ${tpl}" style="text-align:center;min-height:210mm;display:flex;flex-direction:column;justify-content:space-between;"><div style="background:#1e3a8a;color:#fff;padding:10px;font-weight:800;">PROJECT / ASSIGNMENT COVER PAGE</div><div><div style="font-size:13px;">${addr}</div><h2 style="font-size:25px;margin:12px 0;">${name}</h2><div style="font-size:13px;font-weight:700;">${catRel} • ${mob}</div></div><div style="border-top:1px solid #94a3b8;padding-top:8px;font-weight:700;">${email}</div></div>`;
+          } else if (mode === "converter") {
+            prev.innerHTML = `<div class="a4-paper-box ${tpl}"><div style="background:#0f172a;color:#fde047;padding:8px 12px;font-weight:800;margin-bottom:8px;">DOCUMENT CONVERTER PREVIEW</div><pre style="white-space:pre-wrap;font-size:12px;">${notes || "फाइल निवडा किंवा मजकूर लिहा."}</pre></div>`;
+          } else {
+            const headerBanner = tpl === "res-modern"
+              ? `<div style="background:#1d4ed8;color:#fff;padding:8px 12px;font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;">RESUME • MODERN PROFILE</div>`
+              : tpl === "res-formal"
+              ? `<div style="background:#065f46;color:#fde047;padding:8px 12px;font-size:18px;font-weight:800;text-align:center;margin-bottom:10px;">CURRICULUM VITAE / RESUME</div>`
+              : `<div style="text-align:center;font-size:18px;font-weight:800;text-decoration:underline;margin-bottom:10px;">RESUME</div>`;
+            prev.innerHTML = `
+              <div class="a4-paper-box ${tpl}">
+                ${headerBanner}
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                  <div style="flex:1;">
+                    <div class="res-row"><span class="res-lbl">NAME :-</span><span><strong>${name}</strong></span></div>
+                    <div class="res-row"><span class="res-lbl">MOBILE NO. :-</span><span>${mob}</span></div>
+                    <div class="res-row"><span class="res-lbl">ADHAR CARD NO. :-</span><span>${adhar}</span></div>
+                  </div>
+                  ${stuPhoto ? `<img src="${stuPhoto}" style="width:78px;height:94px;object-fit:cover;border:2px solid #0f172a;" />` : `<div style="width:78px;height:94px;border:1px dashed #64748b;display:flex;align-items:center;justify-content:center;font-size:10px;">PHOTO</div>`}
+                </div>
+                <div style="font-weight:800;text-decoration:underline;margin:8px 0 4px;font-size:12.5px;">PERSONAL PROFILE :-</div>
+                <div class="res-row"><span class="res-lbl">NAME :-</span><span>${name}</span></div>
+                <div class="res-row"><span class="res-lbl">FATHER NAME :-</span><span>${father}</span></div>
+                <div class="res-row"><span class="res-lbl">MOTHER NAME :-</span><span>${mother}</span></div>
+                <div class="res-row"><span class="res-lbl">CATEGORY / RELIGION :-</span><span>${catRel}</span></div>
+                <div class="res-row"><span class="res-lbl">DATE OF BIRTH :-</span><span>${dob}</span></div>
+                <div class="res-row"><span class="res-lbl">GENDER / STATUS :-</span><span>${genMar}</span></div>
+                <div class="res-row"><span class="res-lbl">LANGUAGE KNOWN :-</span><span>${lang}</span></div>
+                <div class="res-row"><span class="res-lbl">ADDRESS :-</span><span>${addr}</span></div>
+                <div class="res-row"><span class="res-lbl">E-MAIL ID :-</span><span>${email}</span></div>
+                <div style="font-weight:800;text-decoration:underline;margin:10px 0 4px;font-size:12.5px;">QUALIFICATION :-</div>
+                <table class="bill-table"><thead><tr><th>Sr. No</th><th>Exam Name</th><th>Name of Board / University</th><th>Passing Year</th><th>Total &amp; Marks</th><th>Percentage</th></tr></thead><tbody><tr><td>1</td><td>SSC</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td>HSC</td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td>Graduation / Degree</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+                ${notes ? `<div style="margin-top:8px;font-size:12px;white-space:pre-line;">${notes}</div>` : ""}
+                <div style="margin-top:10px;font-size:12.5px;"><strong>Experience:</strong> ${exp}</div>
+                <div style="margin-top:20px;text-align:right;font-size:12.5px;"><div>Your Faithfully,</div><div style="font-weight:800;margin-top:4px;">${name}</div></div>
               </div>
-              <div style="font-size:${document.getElementById("qpFont").value}px;line-height:1.7;white-space:pre-line;">${document.getElementById("qpQuestions").value}</div>
-              ${document.getElementById("qpShowAns").value === "yes" ? `<div style="margin-top:12px;border-top:1px dashed #334155;padding-top:6px;font-size:12px;"><strong>Answer Key:</strong><div style="white-space:pre-line;">${document.getElementById("qpAnsKey").value}</div></div>` : ""}
-            </div>
-          `;
+            `;
+          }
         };
-        bindLive(["qpSchool", "qpExam", "qpSub", "qpMarks", "qpFont", "qpPageStyle", "qpShowAns", "qpQuestions", "qpAnsKey"], renderQp);
-        renderQp();
-        generateActionFn = () => { renderQp(); const b = new Blob(["\ufeff", `<html><body>${document.getElementById("qpPreview").innerHTML}</body></html>`], { type: "application/msword" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "question-paper.doc"; a.click(); return true; };
+        document.getElementById("s10Photo").onchange = (e) => readImg(e.target.files[0], (u) => { stuPhoto = u; renderS10(); });
+        bindLive(["s10Mode", "s10Tpl", "s10Name", "s10Mob", "s10Adhar", "s10Father", "s10Mother", "s10CatRel", "s10Dob", "s10GenMar", "s10Lang", "s10Addr", "s10Email", "s10Exp", "s10Notes"], renderS10);
+        document.getElementById("s10File").onchange = async (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          const notesEl = document.getElementById("s10Notes");
+          if (f.type === "application/pdf" && window.pdfjsLib) {
+            const bytes = await f.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+            let full = "";
+            for (let p = 1; p <= pdf.numPages; p++) { const page = await pdf.getPage(p); const tc = await page.getTextContent(); full += tc.items.map((it) => it.str).join(" ") + "\n"; }
+            notesEl.value = full.trim();
+          } else if (f.type.startsWith("image/")) {
+            notesEl.value = "OCR वाचत आहे...";
+            const { data: { text } } = await Tesseract.recognize(f, "eng+mar");
+            notesEl.value = text.trim();
+          } else {
+            notesEl.value = await f.text();
+          }
+          renderS10();
+        };
+        renderS10();
+        generateActionFn = () => { renderS10(); const b = new Blob(["\ufeff", `<html><body>${document.getElementById("s10Preview").innerHTML}</body></html>`], { type: "application/msword" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "resume.doc"; a.click(); return true; };
+      }
+
+      // Remaining tools
+      else if (id === 11) {
+        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">शाळा</label><input type="text" id="qpSchool" class="st-inp" value="आदर्श विद्यालय, बामणपल्ली"/></div><div><label class="st-label">परीक्षा</label><input type="text" id="qpExam" class="st-inp" value="घटक चाचणी परीक्षा"/></div><div><label class="st-label">विषय</label><input type="text" id="qpSub" class="st-inp" value="विज्ञान"/></div><div><label class="st-label">Answer Key</label><select id="qpShowAns" class="st-sel"><option value="yes" selected>दाखवा</option><option value="no">लपवा</option></select></div></div>`;
+        out.innerHTML = `<textarea id="qpQuestions" class="st-area no-print">1. प्रकाशसंश्लेषण म्हणजे काय?\n2. पाण्याचे रासायनिक सूत्र लिहा.</textarea><textarea id="qpAnsKey" class="st-area no-print" style="min-height:42px;">1. सूर्यप्रकाशात अन्न तयार करण्याची प्रक्रिया | 2. H2O</textarea><div id="qpPreview" class="a4-paper-box" style="padding:10mm;"></div>`;
+        const rQp = () => { document.getElementById("qpPreview").innerHTML = `<h3 style="text-align:center;">${document.getElementById("qpSchool").value}</h3><div style="text-align:center;font-weight:700;">${document.getElementById("qpExam").value} • ${document.getElementById("qpSub").value}</div><div style="white-space:pre-line;margin-top:10px;font-size:13px;">${document.getElementById("qpQuestions").value}</div>${document.getElementById("qpShowAns").value === "yes" ? `<div style="margin-top:12px;border-top:1px dashed #334155;padding-top:6px;"><strong>Answer Key:</strong><div style="white-space:pre-line;">${document.getElementById("qpAnsKey").value}</div></div>` : ""}`; };
+        bindLive(["qpSchool", "qpExam", "qpSub", "qpShowAns", "qpQuestions", "qpAnsKey"], rQp); rQp();
+        generateActionFn = () => { rQp(); return true; };
       } else if (id === 1) {
         let fUrl = "", bUrl = "";
-        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">Front (PDF/Img)</label><input type="file" id="pvcF" accept="image/*,application/pdf" class="st-inp" /></div><div><label class="st-label">Back (PDF/Img)</label><input type="file" id="pvcB" accept="image/*,application/pdf" class="st-inp" /></div><div><label class="st-label">संख्या</label><select id="pvcCnt" class="st-sel"><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option></select></div></div>`;
-        const draw = () => { const n = Number(document.getElementById("pvcCnt").value); out.innerHTML = `<div class="a4-pvc-grid">` + Array.from({ length: n }).map((_, idx) => `<div class="pvc-item-box"><div class="pvc-sides"><div class="pvc-side">${fUrl ? `<img src="${fUrl}"/>` : "FRONT"}</div><div class="pvc-side">${bUrl ? `<img src="${bUrl}"/>` : "BACK"}</div></div></div>`).join("") + `</div>`; };
+        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">Front (PDF/Img)</label><input type="file" id="pvcF" accept="image/*,application/pdf" class="st-inp"/></div><div><label class="st-label">Back (PDF/Img)</label><input type="file" id="pvcB" accept="image/*,application/pdf" class="st-inp"/></div><div><label class="st-label">संख्या</label><select id="pvcCnt" class="st-sel"><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option></select></div></div>`;
+        const draw = () => { const n = Number(document.getElementById("pvcCnt").value); out.innerHTML = `<div class="a4-pvc-grid">` + Array.from({ length: n }).map(() => `<div class="pvc-item-box"><div class="pvc-sides"><div class="pvc-side">${fUrl ? `<img src="${fUrl}"/>` : "FRONT"}</div><div class="pvc-side">${bUrl ? `<img src="${bUrl}"/>` : "BACK"}</div></div></div>`).join("") + `</div>`; };
         document.getElementById("pvcF").onchange = (e) => readPdfOrImgToDataUrl(e.target.files[0], (u) => { fUrl = u; draw(); });
         document.getElementById("pvcB").onchange = (e) => readPdfOrImgToDataUrl(e.target.files[0], (u) => { bUrl = u; draw(); });
         bindLive(["pvcCnt"], draw); draw();
         generateActionFn = () => { draw(); return true; };
-      } else if (id === 13) {
-        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">मोनोग्राम</label><input type="text" id="lgMono" class="st-inp" value="NKK" /></div><div><label class="st-label">ब्रँड नाव</label><input type="text" id="lgName" class="st-inp" value="नितीन कृषी केंद्र" /></div><div><label class="st-label">डिझाइन</label><select id="lgDesign" class="st-sel"><option value="circle" selected>Circle</option><option value="shield">Shield</option><option value="diamond">Diamond</option></select></div></div>`;
-        out.innerHTML = `<canvas id="lgCanvas" width="420" height="420" style="max-width:300px;border-radius:12px;"></canvas>`;
-        const c = document.getElementById("lgCanvas"); const ctx = c.getContext("2d");
-        const rLogo = () => {
-          ctx.fillStyle = "#064e3b"; ctx.fillRect(0, 0, c.width, c.height);
-          ctx.strokeStyle = "#facc15"; ctx.lineWidth = 7;
-          if (document.getElementById("lgDesign").value === "diamond") { ctx.beginPath(); ctx.moveTo(210,25); ctx.lineTo(395,210); ctx.lineTo(210,395); ctx.lineTo(25,210); ctx.closePath(); ctx.stroke(); }
-          else if (document.getElementById("lgDesign").value === "shield") { ctx.strokeRect(45,45,330,330); }
-          else { ctx.beginPath(); ctx.arc(210,210,175,0,Math.PI*2); ctx.stroke(); }
-          ctx.fillStyle = "#fde047"; ctx.font = "800 62px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText(document.getElementById("lgMono").value || "SDP", 210, 195);
-          ctx.fillStyle = "#fff"; ctx.font = "800 20px Inter, sans-serif"; ctx.fillText(document.getElementById("lgName").value || "", 210, 255);
-        };
-        bindLive(["lgMono", "lgName", "lgDesign"], rLogo); rLogo();
-        generateActionFn = () => { rLogo(); const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "logo.png"; a.click(); return true; };
-      } else if (id === 14) {
-        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">थीम</label><select id="ptTheme" class="st-sel"><option value="#4c0519" selected>Royal Maroon</option><option value="#064e3b">Emerald Green</option><option value="#1e1b4b">Royal Navy</option></select></div><div><label class="st-label">मुख्य नावे</label><input type="text" id="ptNames" class="st-inp" placeholder="मुख्य नावे" /></div><div><label class="st-label">तारीख व स्थळ</label><input type="text" id="ptVenue" class="st-inp" placeholder="तारीख व स्थळ" /></div></div>`;
-        out.innerHTML = `<canvas id="ptCanvas" width="540" height="700" style="max-height:410px;border-radius:10px;"></canvas>`;
-        const c = document.getElementById("ptCanvas"); const ctx = c.getContext("2d");
-        const rPt = () => {
-          ctx.fillStyle = document.getElementById("ptTheme").value; ctx.fillRect(0, 0, c.width, c.height);
-          ctx.strokeStyle = "#facc15"; ctx.lineWidth = 5; ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
-          ctx.fillStyle = "#fde047"; ctx.font = "800 26px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText(document.getElementById("ptNames").value || "शुभ निमंत्रण", 270, 280);
-          ctx.fillStyle = "#fff"; ctx.font = "600 18px Inter, sans-serif"; ctx.fillText(document.getElementById("ptVenue").value || "तारीख व स्थळ", 270, 380);
-        };
-        bindLive(["ptTheme", "ptNames", "ptVenue"], rPt); rPt();
-        generateActionFn = () => { rPt(); const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "patrika.png"; a.click(); return true; };
-      } else if (id === 15) {
-        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">डिझाइन</label><select id="adTheme" class="st-sel"><option value="#1e1b4b" selected>Royal Violet</option><option value="#064e3b">Agri Green</option><option value="#7f1d1d">Festive Red</option></select></div><div><label class="st-label">ऑफर</label><input type="text" id="adHead" class="st-inp" placeholder="ठळक ऑफर" /></div><div><label class="st-label">संपर्क</label><input type="text" id="adFoot" class="st-inp" value="मु. बामणपल्ली • 9421096548" /></div></div>`;
-        out.innerHTML = `<canvas id="adCanvas" width="680" height="420" style="width:100%;max-width:640px;border-radius:10px;"></canvas>`;
-        const c = document.getElementById("adCanvas"); const ctx = c.getContext("2d");
-        const rAd = () => {
-          ctx.fillStyle = document.getElementById("adTheme").value; ctx.fillRect(0, 0, c.width, c.height);
-          ctx.fillStyle = "#fde047"; ctx.font = "800 30px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText(document.getElementById("adHead").value || "विशेष ऑफर", 340, 190);
-          ctx.fillStyle = "#fff"; ctx.font = "bold 17px Inter, sans-serif"; ctx.fillText(document.getElementById("adFoot").value, 340, 360);
-        };
-        bindLive(["adTheme", "adHead", "adFoot"], rAd); rAd();
-        generateActionFn = () => { rAd(); const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "banner.png"; a.click(); return true; };
       } else if (id === 12) {
         let billItems = [{ desc: "", qty: 1, rate: 0 }];
-        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">दुकान</label><input type="text" id="bbShop" class="st-inp" value="नितीन कृषी केंद्र बामणपल्ली" /></div><div><label class="st-label">ग्राहक</label><input type="text" id="bbCust" class="st-inp" placeholder="ग्राहक नाव" /></div></div><div style="margin-top:6px;"><button type="button" class="btn-green" id="bbAddRowBtn">+ ओळ</button></div><div id="bbRowsEditor" style="margin-top:6px;"></div>`;
+        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">दुकान</label><input type="text" id="bbShop" class="st-inp" value="नितीन कृषी केंद्र बामणपल्ली"/></div><div><label class="st-label">ग्राहक</label><input type="text" id="bbCust" class="st-inp" placeholder="ग्राहक नाव"/></div></div><div style="margin-top:6px;"><button type="button" class="btn-green" id="bbAddRowBtn">+ ओळ</button></div><div id="bbRowsEditor" style="margin-top:6px;"></div>`;
         out.innerHTML = `<div id="bbPreview" class="a4-paper-box" style="padding:10mm;"></div>`;
-        const rBill = () => {
-          let tot = 0;
-          const rows = billItems.map((it, i) => { const a = (Number(it.qty)||0)*(Number(it.rate)||0); tot += a; return `<tr><td>${i+1}</td><td>${it.desc||"-"}</td><td>${it.qty}</td><td>₹${it.rate}</td><td>₹${a.toFixed(2)}</td></tr>`; }).join("");
-          document.getElementById("bbPreview").innerHTML = `<h3 style="text-align:center;">${document.getElementById("bbShop").value}</h3><p>ग्राहक: ${document.getElementById("bbCust").value || "-"}</p><table class="bill-table"><thead><tr><th>अ.क्र.</th><th>तपशील</th><th>नग</th><th>दर</th><th>रक्कम</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4" style="text-align:right;font-weight:800;">एकूण:</td><td><strong>₹${tot.toFixed(2)}</strong></td></tr></tfoot></table>`;
-        };
-        const rEd = () => {
-          document.getElementById("bbRowsEditor").innerHTML = billItems.map((it, idx) => `<div class="inline-form-row"><input type="text" class="box-input" value="${it.desc}" oninput="updB(${idx},'desc',this.value)"/><input type="number" class="box-input" style="max-width:80px;" value="${it.qty}" oninput="updB(${idx},'qty',this.value)"/><input type="number" class="box-input" style="max-width:100px;" value="${it.rate}" oninput="updB(${idx},'rate',this.value)"/></div>`).join("");
-          rBill();
-        };
+        const rBill = () => { let tot = 0; const rows = billItems.map((it, i) => { const a = (Number(it.qty)||0)*(Number(it.rate)||0); tot += a; return `<tr><td>${i+1}</td><td>${it.desc||"-"}</td><td>${it.qty}</td><td>₹${it.rate}</td><td>₹${a.toFixed(2)}</td></tr>`; }).join(""); document.getElementById("bbPreview").innerHTML = `<h3 style="text-align:center;">${document.getElementById("bbShop").value}</h3><p>ग्राहक: ${document.getElementById("bbCust").value || "-"}</p><table class="bill-table"><thead><tr><th>अ.क्र.</th><th>तपशील</th><th>नग</th><th>दर</th><th>रक्कम</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4" style="text-align:right;font-weight:800;">एकूण:</td><td><strong>₹${tot.toFixed(2)}</strong></td></tr></tfoot></table>`; };
+        const rEd = () => { document.getElementById("bbRowsEditor").innerHTML = billItems.map((it, idx) => `<div class="inline-form-row"><input type="text" class="box-input" value="${it.desc}" oninput="updB(${idx},'desc',this.value)"/><input type="number" class="box-input" style="max-width:80px;" value="${it.qty}" oninput="updB(${idx},'qty',this.value)"/><input type="number" class="box-input" style="max-width:100px;" value="${it.rate}" oninput="updB(${idx},'rate',this.value)"/></div>`).join(""); rBill(); };
         window.updB = (i, k, v) => { billItems[i][k] = v; rBill(); };
         document.getElementById("bbAddRowBtn").onclick = () => { billItems.push({ desc: "", qty: 1, rate: 0 }); rEd(); };
         bindLive(["bbShop", "bbCust"], rBill); rEd();
         generateActionFn = () => { rBill(); return true; };
-      } else if (id === 9) {
-        let imObj = null;
-        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">फोटो/सही</label><input type="file" id="g9I" accept="image/*" class="st-inp"/></div><div><label class="st-label">KB</label><select id="g9K" class="st-sel"><option value="20">~20 KB</option><option value="50" selected>~50 KB</option></select></div></div>`;
-        out.innerHTML = `<canvas id="g9C" width="300" height="360" style="max-height:240px;background:#fff;"></canvas>`;
-        const c = document.getElementById("g9C"); const ctx = c.getContext("2d");
-        const d9 = () => { ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height); if (imObj) ctx.drawImage(imObj, 10, 10, c.width-20, c.height-20); };
-        document.getElementById("g9I").onchange = (e) => readImg(e.target.files[0], (u) => { const im = new Image(); im.onload = () => { imObj = im; d9(); }; im.src = u; });
-        d9();
-        generateActionFn = () => { d9(); if (imObj) { const a = document.createElement("a"); a.href = c.toDataURL("image/jpeg", 0.65); a.download = "govt-kb.jpg"; a.click(); } return true; };
       } else if (id === 4) {
         ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">PDF निवडा</label><input type="file" id="p4F" accept="application/pdf" multiple class="st-inp"/></div></div>`;
         out.innerHTML = `<div id="p4M">PDF निवडून 'जनरेट करा' दाबा.</div>`;
