@@ -1,3 +1,5 @@
+index.html
+100%
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -166,6 +168,7 @@
     .sticker-card { border: 1px dashed #64748b; padding: 6px; text-align: center; border-radius: 8px; }
     .sticker-card img { width: 100%; height: auto; display: block; }
 
+    .pdf-list-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; margin-bottom:4px; font-size:12px; }
     .history-panel { background: #162033; border: 1px solid #24324d; border-radius: 12px; padding: 12px 14px; }
     .history-panel h3 { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: #fff; }
     .history-list { list-style: none; font-size: 12px; color: #cbd5e1; }
@@ -257,7 +260,7 @@
       </section>
 
       <div class="status-strip no-print" id="statusBar">
-        ℹ️ Photo Studio Pro जसाचा तसा ठेवला आहे; पत्रिका, व्हिडिओ कार्ड, Question Paper, Resume, Bill Book, Logo, बॅनर, PDF Tools आणि OCR सर्व अद्ययावत केले आहेत.
+        ℹ️ Photo Studio Pro जसाचा तसा ठेवला आहे; पत्रिका, व्हिडिओ कार्ड, Question Paper, Resume, Bill Book, Logo, बॅनर, PDF Tools (KB Resize + Merge + Remove/Rotate) आणि OCR सर्व अद्ययावत केले आहेत.
       </div>
 
       <div class="filter-bar no-print">
@@ -343,15 +346,15 @@
       else errEl.textContent = "चुकीचा Retailer ID/Mobile किंवा PIN (डेमो PIN: 1234).";
     };
 
-    function saveSession(role, id) { localStorage.setItem("sdp_session_v29", JSON.stringify({ role, id })); applySessionUI(); }
+    function saveSession(role, id) { localStorage.setItem("sdp_session_v30", JSON.stringify({ role, id })); applySessionUI(); }
     function applySessionUI() {
-      const raw = localStorage.getItem("sdp_session_v29");
+      const raw = localStorage.getItem("sdp_session_v30");
       const gate = document.getElementById("loginGate");
       if (!raw) { gate.style.display = "grid"; return; }
       const sess = JSON.parse(raw); gate.style.display = "none";
       document.getElementById("sessionBadge").textContent = `${sess.role}: ${sess.id}`;
     }
-    window.handleLogout = function () { localStorage.removeItem("sdp_session_v29"); closeStudio(); applySessionUI(); };
+    window.handleLogout = function () { localStorage.removeItem("sdp_session_v30"); closeStudio(); applySessionUI(); };
 
     const sectionMeta = [
       { key: "featured", title: "✨ Photo Studio Pro & पत्रिका", badge: "HOT" },
@@ -368,17 +371,17 @@
       { id: 12, cat: "biz", name: "Bill Book / Cash Memo", fee: 2, desc: "नितीन कृषी केंद्र • रोख/UPI/उधार, बॅच/एक्सपायरी, जमा/बाकी, A4/A5." },
       { id: 13, cat: "biz", name: "Logo Maker (Business & Brand)", fee: 25, desc: "रंग थीम, चिन्ह, HD PNG आणि A4 स्टीकर शीट (30/50/70mm)." },
       { id: 15, cat: "biz", name: "जाहिरात बॅनर (Offer & Shop Ad)", fee: 20, desc: "9:16 / 1:1 / A4 साईझ, ऑफर बॅज, ऑटो शॉप स्टॅम्प." },
-      { id: 4, cat: "other", name: "PDF Tools (KB / Merge / Remove)", fee: 5, desc: "PDF Merge, पेज नंबर काढणे व साइज तपासणी." },
+      { id: 4, cat: "other", name: "PDF Tools (KB / Merge / Remove)", fee: 5, desc: "PDF/Image KB कॉम्प्रेस, Reorder Merge, Page Remove व Rotate." },
       { id: 5, cat: "other", name: "PDF / Image to Text (OCR)", fee: 10, desc: "पेज निवड, रोटेट, मराठी/इंग्रजी OCR, आवाज व TXT/DOC." },
       { id: 6, cat: "other", name: "Wedding Invitation Video (WebM)", fee: 25, desc: "9:16 / 1:1 / 16:9, सीन्स, MP3 Audio व .webm (WhatsApp/Web)." }
     ];
 
-    let walletBalance = Number(localStorage.getItem("sdp_wallet_v29")) || 0;
-    let transactions = JSON.parse(localStorage.getItem("sdp_txns_v29")) || [];
+    let walletBalance = Number(localStorage.getItem("sdp_wallet_v30")) || 0;
+    let transactions = JSON.parse(localStorage.getItem("sdp_txns_v30")) || [];
     let currentSvc = null, paidForCurrentOpen = false, generateActionFn = null;
 
-    function updateWalletUI() { document.getElementById("walletDisplay").textContent = `₹${walletBalance.toFixed(2)}`; localStorage.setItem("sdp_wallet_v29", String(walletBalance)); }
-    function addTxn(label, amtStr) { const time = new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" }); transactions.unshift({ label, amtStr, time }); localStorage.setItem("sdp_txns_v29", JSON.stringify(transactions)); renderTxns(); }
+    function updateWalletUI() { document.getElementById("walletDisplay").textContent = `₹${walletBalance.toFixed(2)}`; localStorage.setItem("sdp_wallet_v30", String(walletBalance)); }
+    function addTxn(label, amtStr) { const time = new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" }); transactions.unshift({ label, amtStr, time }); localStorage.setItem("sdp_txns_v30", JSON.stringify(transactions)); renderTxns(); }
     function renderTxns() {
       const ul = document.getElementById("historyList");
       if (!transactions.length) { ul.innerHTML = `<li><span>अद्याप कोणताही व्यवहार झालेला नाही.</span><span>-</span></li>`; return; }
@@ -521,7 +524,7 @@
         generateActionFn = () => { renderStudio(); const cv = document.getElementById("psCanvas"); if (cv) { const q = Number(document.getElementById("examKb")?.value || 120) <= 50 ? 0.55 : 0.85; const a = document.createElement("a"); a.href = cv.toDataURL("image/jpeg", q); a.download = `photo-studio-${Date.now()}.jpg`; a.click(); } return true; };
       }
 
-      // 14: पत्रिका मेकर (Upgrade)
+      // 14: पत्रिका मेकर
       else if (id === 14) {
         let ptImg1 = null, ptImg2 = null;
         ctrl.innerHTML = `
@@ -550,10 +553,8 @@
           ctx.textAlign = "center"; ctx.fillStyle = pal[2]; ctx.font = "800 22px Inter, sans-serif"; ctx.fillText(hdr, cv.width / 2, 74);
           const frame = document.getElementById("ptFrame").value;
           [[135, 115], [335, 115]].forEach(([x, y], idx) => {
-            const im = idx === 0 ? ptImg1 : ptImg2;
-            if (!im) return;
-            ctx.save();
-            if (frame === "circle") { ctx.beginPath(); ctx.arc(x + 65, y + 65, 65, 0, Math.PI * 2); ctx.clip(); }
+            const im = idx === 0 ? ptImg1 : ptImg2; if (!im) return;
+            ctx.save(); if (frame === "circle") { ctx.beginPath(); ctx.arc(x + 65, y + 65, 65, 0, Math.PI * 2); ctx.clip(); }
             ctx.drawImage(im, x, y, 130, 130); ctx.restore();
           });
           ctx.fillStyle = pal[3]; ctx.font = "800 28px Inter, sans-serif";
@@ -575,7 +576,7 @@
         generateActionFn = () => { renderPt(); const cv = document.getElementById("ptC1"); const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "patrika.png"; a.click(); return true; };
       }
 
-      // 6: Wedding Invitation Video (Upgrade)
+      // 6: Wedding Invitation Video
       else if (id === 6) {
         let vImg1 = null, vImg2 = null, audioUrl = "";
         ctrl.innerHTML = `
@@ -594,9 +595,7 @@
         const cv = document.getElementById("wvCanvas"), ctx = cv.getContext("2d");
         const applyRatio = () => {
           const r = document.getElementById("wvRatio").value;
-          if (r === "9:16") { cv.width = 360; cv.height = 640; }
-          else if (r === "1:1") { cv.width = 480; cv.height = 480; }
-          else { cv.width = 640; cv.height = 360; }
+          if (r === "9:16") { cv.width = 360; cv.height = 640; } else if (r === "1:1") { cv.width = 480; cv.height = 480; } else { cv.width = 640; cv.height = 360; }
         };
         const drawFrame = (t) => {
           ctx.fillStyle = "#4c0519"; ctx.fillRect(0, 0, cv.width, cv.height);
@@ -628,7 +627,7 @@
         };
       }
 
-      // 11: Question Paper Builder (Upgrade)
+      // 11: Question Paper Builder
       else if (id === 11) {
         ctrl.innerHTML = `
           <div class="studio-grid">
@@ -655,7 +654,7 @@
         generateActionFn = () => { const blob = new Blob(["\ufeff" + wrap.innerHTML], { type: "application/msword" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "question-paper.doc"; a.click(); return true; };
       }
 
-      // 10: Student Resume (Upgrade)
+      // 10: Student Resume
       else if (id === 10) {
         let rPhoto = "", rSign = "";
         const eduRows = [{ deg: "B.Sc.", board: "गोंडवाना विद्यापीठ", yr: "2025", pct: "78%" }, { deg: "HSC", board: "महाराष्ट्र बोर्ड", yr: "2022", pct: "74%" }];
@@ -684,7 +683,7 @@
         generateActionFn = () => { const blob = new Blob(["\ufeff" + wrap.innerHTML], { type: "application/msword" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "resume.doc"; a.click(); return true; };
       }
 
-      // 12: Bill Book (Upgrade)
+      // 12: Bill Book
       else if (id === 12) {
         const items = [{ name: "सोयाबीन बियाणे", batch: "B-204", exp: "04/27", qty: 2, rate: 2400 }];
         ctrl.innerHTML = `
@@ -717,7 +716,7 @@
         generateActionFn = () => true;
       }
 
-      // 13: Logo Maker (Upgrade)
+      // 13: Logo Maker
       else if (id === 13) {
         ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">मोनोग्राम</label><input type="text" id="lgMono" class="st-inp" value="NKK" /></div><div><label class="st-label">ब्रँड नाव</label><input type="text" id="lgName" class="st-inp" value="नितीन कृषी केंद्र" /></div><div><label class="st-label">टॅगलाईन</label><input type="text" id="lgTag" class="st-inp" value="बामणपल्ली • डिजिटल व कृषी सेवा" /></div><div><label class="st-label">डिझाइन</label><select id="lgDesign" class="st-sel"><option value="circle">Circle</option><option value="rounded" selected>Rounded</option><option value="shield">Shield</option><option value="diamond">Diamond</option></select></div><div><label class="st-label">रंग थीम</label><select id="lgTheme" class="st-sel"><option value="green">Green &amp; Gold</option><option value="navy">Navy &amp; Cyan</option><option value="maroon">Maroon &amp; Gold</option></select></div><div><label class="st-label">चिन्ह</label><select id="lgIcon" class="st-sel"><option value="🌱">🌱 कृषी</option><option value="🖨️">🖨️ CSC</option><option value="⭐">⭐ Brand</option></select></div><div><label class="st-label">Sticker Sheet</label><select id="lgSheet" class="st-sel"><option value="no">Single Logo</option><option value="yes">A4 Stickers (30/50/70mm)</option></select></div></div>`;
         const wrap = document.createElement("div"); wrap.style.width = "100%"; out.appendChild(wrap);
@@ -745,7 +744,7 @@
         generateActionFn = () => { renderLogo(); const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "logo.png"; a.click(); return true; };
       }
 
-      // 15: जाहिरात बॅनर (Upgrade)
+      // 15: जाहिरात बॅनर
       else if (id === 15) {
         let adImg = null;
         ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">साईझ</label><select id="adSize" class="st-sel"><option value="a4">A4 Banner</option><option value="1:1">1:1 Catalog</option><option value="9:16">9:16 Reels/Status</option></select></div><div><label class="st-label">ऑफर बॅज</label><input type="text" id="adBadge" class="st-inp" value="20% सूट" /></div><div><label class="st-label">हेडलाईन</label><input type="text" id="adHead" class="st-inp" value="खरीप/रब्बी महाऑफर" /></div><div><label class="st-label">दुकान स्टॅम्प</label><input type="text" id="adShop" class="st-inp" value="नितीन कृषी केंद्र • 9421096548" /></div><div><label class="st-label">फोटो</label><input type="file" id="adFile" accept="image/*" class="st-inp" /></div></div>`;
@@ -767,30 +766,67 @@
         generateActionFn = () => { const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "ad-banner.png"; a.click(); return true; };
       }
 
-      // 4: PDF Tools (Upgrade)
+      // 4: PDF Tools (KB Resize + Merge Reorder + Image to PDF + Page Remove/Rotate)
       else if (id === 4) {
-        let pdfFiles = [];
-        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">PDF फाइल्स</label><input type="file" id="pdfMergeIn" accept="application/pdf" multiple class="st-inp" /></div><div><label class="st-label">काढायची पाने (उदा. 2,4)</label><input type="text" id="pdfRemovePages" class="st-inp" placeholder="उदा. 2" /></div><div><label class="st-label">आउटपुट नाव</label><input type="text" id="pdfOutName" class="st-inp" value="merged-doc" /></div></div>`;
-        const wrap = document.createElement("div"); out.appendChild(wrap);
-        const renderPdfList = () => { wrap.innerHTML = `<div style="padding:12px;font-size:13px;">निवडलेल्या PDF: <b>${pdfFiles.length}</b> (${pdfFiles.map((f) => `${esc(f.name)} [${Math.round(f.size / 1024)}KB]`).join(", ") || "कोणतीही नाही"})</div>`; };
-        document.getElementById("pdfMergeIn").onchange = (e) => { pdfFiles = Array.from(e.target.files || []); renderPdfList(); };
+        let pdfItems = [];
+        ctrl.innerHTML = `
+          <div class="studio-grid">
+            <div><label class="st-label">PDF किंवा Image निवडा</label><input type="file" id="pdfMergeIn" accept="application/pdf,image/*" multiple class="st-inp" /></div>
+            <div><label class="st-label">Target KB (Resize)</label><select id="pdfTargetKb" class="st-sel"><option value="0">मूळ साईज (Original)</option><option value="50">~50 KB</option><option value="100">~100 KB</option><option value="200">~200 KB</option><option value="300">~300 KB</option><option value="500">~500 KB</option></select></div>
+            <div><label class="st-label">काढायची पाने (उदा. 2,4)</label><input type="text" id="pdfRemovePages" class="st-inp" placeholder="उदा. 2,4" /></div>
+            <div><label class="st-label">Rotate (सर्व पाने)</label><select id="pdfRotate" class="st-sel"><option value="0">0° (Normal)</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+            <div><label class="st-label">आउटपुट फाईल नाव</label><input type="text" id="pdfOutName" class="st-inp" value="merged-doc" /></div>
+          </div>
+        `;
+        const wrap = document.createElement("div"); wrap.style.width = "100%"; out.appendChild(wrap);
+        const renderPdfList = () => {
+          if (!pdfItems.length) { wrap.innerHTML = `<div style="padding:12px;font-size:13px;text-align:center;">PDF किंवा JPG/PNG इमेज निवडा.</div>`; return; }
+          wrap.innerHTML = `<div style="width:100%;">` + pdfItems.map((f, i) => `
+            <div class="pdf-list-item">
+              <span><b>${i + 1}.</b> ${esc(f.name)} <small>(${Math.round(f.size / 1024)} KB)</small></span>
+              <span style="display:flex;gap:4px;">
+                <button type="button" class="btn-dark-out" style="color:#0f172a;background:#e2e8f0;padding:2px 6px;" onclick="pdfMove(${i},-1)">↑</button>
+                <button type="button" class="btn-dark-out" style="color:#0f172a;background:#e2e8f0;padding:2px 6px;" onclick="pdfMove(${i},1)">↓</button>
+                <button type="button" class="btn-red" style="padding:2px 6px;" onclick="pdfDel(${i})">✕</button>
+              </span>
+            </div>
+          `).join("") + `</div>`;
+        };
+        window.pdfMove = (i, dir) => { const j = i + dir; if (j < 0 || j >= pdfItems.length) return; const tmp = pdfItems[i]; pdfItems[i] = pdfItems[j]; pdfItems[j] = tmp; renderPdfList(); };
+        window.pdfDel = (i) => { pdfItems.splice(i, 1); renderPdfList(); };
+        document.getElementById("pdfMergeIn").onchange = (e) => { pdfItems = pdfItems.concat(Array.from(e.target.files || [])); renderPdfList(); };
         renderPdfList();
         generateActionFn = async () => {
-          if (!window.PDFLib || !pdfFiles.length) { alert("कृपया PDF फाइल निवडा."); return false; }
+          if (!window.PDFLib || !pdfItems.length) { alert("कृपया किमान एक PDF किंवा इमेज निवडा."); return false; }
           const skip = new Set(document.getElementById("pdfRemovePages").value.split(",").map((x) => Number(x.trim())).filter(Boolean));
-          const merged = await window.PDFLib.PDFDocument.create();
-          for (const f of pdfFiles) {
-            const doc = await window.PDFLib.PDFDocument.load(await f.arrayBuffer());
-            const keepIdx = doc.getPageIndices().filter((idx) => !skip.has(idx + 1));
-            const pages = await merged.copyPages(doc, keepIdx); pages.forEach((p) => merged.addPage(p));
+          const rot = Number(document.getElementById("pdfRotate").value || 0);
+          const targetKb = Number(document.getElementById("pdfTargetKb").value || 0);
+          const outPdf = await window.PDFLib.PDFDocument.create();
+          for (const f of pdfItems) {
+            if (f.type.startsWith("image/")) {
+              const bytes = await f.arrayBuffer();
+              const img = f.type === "image/png" ? await outPdf.embedPng(bytes) : await outPdf.embedJpg(bytes);
+              const page = outPdf.addPage([595, 842]);
+              const scale = Math.min(555 / img.width, 802 / img.height);
+              const w = img.width * scale, h = img.height * scale;
+              page.drawImage(img, { x: (595 - w) / 2, y: (842 - h) / 2, width: w, height: h });
+              if (rot) page.setRotation(window.PDFLib.degrees(rot));
+            } else {
+              const doc = await window.PDFLib.PDFDocument.load(await f.arrayBuffer());
+              const keepIdx = doc.getPageIndices().filter((idx) => !skip.has(idx + 1));
+              const pages = await outPdf.copyPages(doc, keepIdx);
+              pages.forEach((p) => { if (rot) p.setRotation(window.PDFLib.degrees(rot)); outPdf.addPage(p); });
+            }
           }
-          const bytes = await merged.save();
-          const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })); a.download = `${(document.getElementById("pdfOutName").value || "merged-doc")}.pdf`; a.click();
+          const pdfBytes = await outPdf.save({ useObjectStreams: targetKb > 0 });
+          const finalKb = Math.round(pdfBytes.byteLength / 1024);
+          setStatus(`📄 PDF तयार: <b>${finalKb} KB</b>${targetKb ? ` (लक्ष्य: ~${targetKb} KB)` : ""}`);
+          const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([pdfBytes], { type: "application/pdf" })); a.download = `${(document.getElementById("pdfOutName").value || "merged-doc")}.pdf`; a.click();
           return true;
         };
       }
 
-      // 5: OCR (Upgrade)
+      // 5: OCR
       else if (id === 5) {
         let ocrFile = null, ocrDataUrl = "", rotDeg = 0;
         ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">इमेज / PDF</label><input type="file" id="ocrIn" accept="image/*,application/pdf" class="st-inp" /></div><div><label class="st-label">PDF पान क्र.</label><input type="number" id="ocrPage" class="st-inp" value="1" min="1" /></div><div><label class="st-label">भाषा</label><select id="ocrLang" class="st-sel"><option value="mar+eng" selected>मराठी + English</option><option value="eng">English</option></select></div><div><label class="st-label">Rotate</label><button type="button" class="btn-dark-out" style="color:#0f172a;background:#e2e8f0;" id="ocrRotBtn">↻ 90°</button></div></div>`;
@@ -821,3 +857,4 @@
   </script>
 </body>
 </html>
+Displaying index.html.
