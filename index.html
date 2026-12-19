@@ -1,5 +1,3 @@
-index.html
-100%
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -13,8 +11,16 @@ index.html
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
-    body { background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; overflow-x: hidden; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    body { display: flex; }
 
     /* Login Gate */
     .login-shell {
@@ -58,11 +64,11 @@ index.html
     .new-pill { background: #2563eb; color: #fff; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
 
     /* Main Shell */
-    .main-shell { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #111827; }
+    .main-shell { flex: 1; min-width: 0; max-width: 100%; display: flex; flex-direction: column; background: #111827; overflow-x: hidden; }
     .top-header {
       background: #131c31; border-bottom: 1px solid #1f2937; padding: 10px 16px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      position: sticky; top: 0; z-index: 20;
+      position: sticky; top: 0; z-index: 20; width: 100%;
     }
     .page-title { font-size: 17px; font-weight: 800; color: #fff; }
     .user-chip { background: #0f172a; border: 1px solid #3b82f6; color: #93c5fd; padding: 4px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 700; }
@@ -76,27 +82,27 @@ index.html
     .btn-red { background: #b91c1c; color: #fff; border: none; padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-dark-out { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .body-pad { padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 12px; }
+    .body-pad { padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 100%; min-width: 0; }
     .refer-box {
       background: linear-gradient(135deg, #1e293b, #172554); border: 1px solid #3b82f6;
       border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 8px;
+      align-items: center; flex-wrap: wrap; gap: 8px; width: 100%;
     }
     .refer-box h3 { font-size: 14px; font-weight: 800; color: #fde047; }
     .refer-box p { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
     .refer-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .ref-code-tag { background: #0f172a; border: 1px dashed #facc15; color: #fde047; padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 800; }
 
-    .status-strip { background: #0f2942; border-left: 4px solid #38bdf8; color: #e0f2fe; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; }
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .status-strip { background: #0f2942; border-left: 4px solid #38bdf8; color: #e0f2fe; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; width: 100%; overflow-wrap: anywhere; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
     .search-box { flex: 1; min-width: 200px; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 8px 11px; border-radius: 8px; font-size: 12.5px; }
     .select-box { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 8px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; }
 
-    .cat-section { background: #162033; border: 1px solid #24324d; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .cat-section { background: #162033; border: 1px solid #24324d; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 100%; min-width: 0; }
     .cat-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #24324d; padding-bottom: 7px; flex-wrap: wrap; gap: 6px; }
     .cat-header-left { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; color: #fff; }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; }
-    .dark-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; width: 100%; max-width: 100%; min-width: 0; }
+    .dark-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
     .dark-card:hover { border-color: #60a5fa; }
     .card-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
     .card-title { font-size: 13.5px; font-weight: 800; color: #fff; }
@@ -119,7 +125,7 @@ index.html
     }
     .gen-badge-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
 
-    .studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px; width: 100%; }
+    .studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; width: 100%; }
     .st-label { font-size: 11px; font-weight: 700; display: block; margin-bottom: 3px; color: #334155; }
     .st-inp, .st-sel, .st-area, .box-input {
       width: 100%; max-width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid #cbd5e1;
@@ -164,15 +170,18 @@ index.html
     .resume-box { width: 100%; max-width: 780px; background: #fff; border: 1px solid #cbd5e1; padding: 18px; color: #0f172a; }
     .resume-hdr { display: flex; justify-content: space-between; gap: 12px; border-bottom: 2px solid #1d4ed8; padding-bottom: 10px; }
     .resume-photo { width: 84px; height: 100px; object-fit: cover; border: 1px solid #64748b; }
-    .sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; background: #fff; padding: 10px; border: 1px solid #cbd5e1; }
+    .sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; background: #fff; padding: 10px; border: 1px solid #cbd5e1; width: 100%; }
     .sticker-card { border: 1px dashed #64748b; padding: 6px; text-align: center; border-radius: 8px; }
     .sticker-card img { width: 100%; height: auto; display: block; }
 
     .pdf-list-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; margin-bottom:4px; font-size:12px; }
-    .history-panel { background: #162033; border: 1px solid #24324d; border-radius: 12px; padding: 12px 14px; }
+    .history-panel { background: #162033; border: 1px solid #24324d; border-radius: 12px; padding: 12px 14px; width: 100%; }
     .history-panel h3 { font-size: 14px; font-weight: 800; margin-bottom: 6px; color: #fff; }
     .history-list { list-style: none; font-size: 12px; color: #cbd5e1; }
     .history-list li { padding: 5px 0; border-bottom: 1px solid #24324d; display: flex; justify-content: space-between; gap: 10px; }
+
+    /* Hide any accidental floating zoom/file badges */
+    .file-indicator, .debug-badge { display: none !important; }
 
     @media (max-width: 900px) {
       body { flex-direction: column; }
@@ -260,7 +269,7 @@ index.html
       </section>
 
       <div class="status-strip no-print" id="statusBar">
-        ℹ️ Photo Studio Pro जसाचा तसा ठेवला आहे; पत्रिका, व्हिडिओ कार्ड, Question Paper, Resume, Bill Book, Logo, बॅनर, PDF Tools (KB Resize + Merge + Remove/Rotate) आणि OCR सर्व अद्ययावत केले आहेत.
+        ℹ️ Photo Studio Pro जसाचा तसा आहे; Logo Maker मध्ये नवीन डिझाईन्स व रंग थीम जोडल्या आहेत आणि आडवा स्क्रोल (horizontal scroll) पूर्ण बंद केला आहे.
       </div>
 
       <div class="filter-bar no-print">
@@ -369,7 +378,7 @@ index.html
       { id: 11, cat: "govt", name: "Question Paper Builder (A4)", fee: 15, desc: "विभाग अ/ब/क, MCQ, गुण, गणिती चिन्हे, Answer Key व Word (.doc)." },
       { id: 10, cat: "govt", name: "Student Resume (4 नमूने) / Biodata", fee: 15, desc: "ऑटो करिअर ऑब्जेक्टिव्ह, डायनॅमिक शिक्षण तक्ता, फोटो व सही." },
       { id: 12, cat: "biz", name: "Bill Book / Cash Memo", fee: 2, desc: "नितीन कृषी केंद्र • रोख/UPI/उधार, बॅच/एक्सपायरी, जमा/बाकी, A4/A5." },
-      { id: 13, cat: "biz", name: "Logo Maker (Business & Brand)", fee: 25, desc: "रंग थीम, चिन्ह, HD PNG आणि A4 स्टीकर शीट (30/50/70mm)." },
+      { id: 13, cat: "biz", name: "Logo Maker (8 डिझाईन • 8 रंग थीम)", fee: 25, desc: "Circle, Rounded, Shield, Diamond, Hexagon, Star, Badge, Ribbon • 8 रंग थीम + कस्टम कलर + A4 स्टीकर शीट (30/50/70mm)." },
       { id: 15, cat: "biz", name: "जाहिरात बॅनर (Offer & Shop Ad)", fee: 20, desc: "9:16 / 1:1 / A4 साईझ, ऑफर बॅज, ऑटो शॉप स्टॅम्प." },
       { id: 4, cat: "other", name: "PDF Tools (KB / Merge / Remove)", fee: 5, desc: "PDF/Image KB कॉम्प्रेस, Reorder Merge, Page Remove व Rotate." },
       { id: 5, cat: "other", name: "PDF / Image to Text (OCR)", fee: 10, desc: "पेज निवड, रोटेट, मराठी/इंग्रजी OCR, आवाज व TXT/DOC." },
@@ -463,7 +472,7 @@ index.html
       ctrl.innerHTML = "";
       out.innerHTML = `<div class="watermark-overlay"><span>WATERMARK PREVIEW</span></div>`;
 
-      // 8: Photo Studio Pro (जसाचा तसा ठेवला आहे)
+      // 8: Photo Studio Pro (जसाचा तसा)
       if (id === 8) {
         let p1 = "", p2 = "", pvcF = "", pvcB = "", eraseMode = false;
         let img1Obj = null, img2Obj = null;
@@ -716,31 +725,98 @@ index.html
         generateActionFn = () => true;
       }
 
-      // 13: Logo Maker
+      // 13: Logo Maker (अधिक डिझाईन व रंग थीमसह)
       else if (id === 13) {
-        ctrl.innerHTML = `<div class="studio-grid"><div><label class="st-label">मोनोग्राम</label><input type="text" id="lgMono" class="st-inp" value="NKK" /></div><div><label class="st-label">ब्रँड नाव</label><input type="text" id="lgName" class="st-inp" value="नितीन कृषी केंद्र" /></div><div><label class="st-label">टॅगलाईन</label><input type="text" id="lgTag" class="st-inp" value="बामणपल्ली • डिजिटल व कृषी सेवा" /></div><div><label class="st-label">डिझाइन</label><select id="lgDesign" class="st-sel"><option value="circle">Circle</option><option value="rounded" selected>Rounded</option><option value="shield">Shield</option><option value="diamond">Diamond</option></select></div><div><label class="st-label">रंग थीम</label><select id="lgTheme" class="st-sel"><option value="green">Green &amp; Gold</option><option value="navy">Navy &amp; Cyan</option><option value="maroon">Maroon &amp; Gold</option></select></div><div><label class="st-label">चिन्ह</label><select id="lgIcon" class="st-sel"><option value="🌱">🌱 कृषी</option><option value="🖨️">🖨️ CSC</option><option value="⭐">⭐ Brand</option></select></div><div><label class="st-label">Sticker Sheet</label><select id="lgSheet" class="st-sel"><option value="no">Single Logo</option><option value="yes">A4 Stickers (30/50/70mm)</option></select></div></div>`;
+        ctrl.innerHTML = `
+          <div class="studio-grid">
+            <div><label class="st-label">मोनोग्राम</label><input type="text" id="lgMono" class="st-inp" value="NKK" /></div>
+            <div><label class="st-label">ब्रँड नाव</label><input type="text" id="lgName" class="st-inp" value="नितीन कृषी केंद्र" /></div>
+            <div><label class="st-label">टॅगलाईन</label><input type="text" id="lgTag" class="st-inp" value="बामणपल्ली • डिजिटल व कृषी सेवा" /></div>
+            <div><label class="st-label">डिझाइन (8 प्रकार)</label><select id="lgDesign" class="st-sel">
+              <option value="circle">1. Circle (गोलाकार)</option>
+              <option value="rounded" selected>2. Rounded (चौकोन)</option>
+              <option value="shield">3. Shield (ढाल)</option>
+              <option value="diamond">4. Diamond (डायमंड)</option>
+              <option value="hexagon">5. Hexagon (षटकोनी)</option>
+              <option value="star">6. Star Emblem (स्टार)</option>
+              <option value="badge">7. Royal Badge (बॅज)</option>
+              <option value="ribbon">8. Ribbon Crest (रिबन)</option>
+            </select></div>
+            <div><label class="st-label">रंग थीम (8 प्रकार)</label><select id="lgTheme" class="st-sel">
+              <option value="green">Green &amp; Gold</option>
+              <option value="navy">Navy &amp; Cyan</option>
+              <option value="maroon">Maroon &amp; Gold</option>
+              <option value="purple">Royal Purple &amp; Pink</option>
+              <option value="sunset">Saffron &amp; Red</option>
+              <option value="teal">Teal &amp; Lime</option>
+              <option value="darkgold">Obsidian &amp; Gold</option>
+              <option value="custom">Custom Color (खाली निवडा)</option>
+            </select></div>
+            <div><label class="st-label">कस्टम रंग 1 / 2 / बॉर्डर</label>
+              <div style="display:flex;gap:4px;">
+                <input type="color" id="lgC1" value="#064e3b" style="flex:1;height:30px;" />
+                <input type="color" id="lgC2" value="#10b981" style="flex:1;height:30px;" />
+                <input type="color" id="lgC3" value="#facc15" style="flex:1;height:30px;" />
+              </div>
+            </div>
+            <div><label class="st-label">चिन्ह</label><select id="lgIcon" class="st-sel">
+              <option value="🌱">🌱 कृषी</option>
+              <option value="🌾">🌾 पीक / धान</option>
+              <option value="🖨️">🖨️ CSC / Print</option>
+              <option value="💻">💻 Digital Seva</option>
+              <option value="⭐">⭐ Premium</option>
+              <option value="🏆">🏆 Quality</option>
+              <option value="ॐ">ॐ शुभ</option>
+            </select></div>
+            <div><label class="st-label">बॉर्डर जाडी / स्टीकर</label><div style="display:flex;gap:4px;">
+              <select id="lgBorder" class="st-sel"><option value="6">Medium</option><option value="12" selected>Thick</option><option value="18">Bold</option></select>
+              <select id="lgSheet" class="st-sel"><option value="no">Single</option><option value="yes">A4 Sheet</option></select>
+            </div></div>
+          </div>
+        `;
         const wrap = document.createElement("div"); wrap.style.width = "100%"; out.appendChild(wrap);
-        const cv = document.createElement("canvas"); cv.width = 460; cv.height = 460; const ctx = cv.getContext("2d");
+        const cv = document.createElement("canvas"); cv.width = 480; cv.height = 480; const ctx = cv.getContext("2d");
+        const drawShape = (d) => {
+          ctx.beginPath();
+          if (d === "circle") { ctx.arc(240, 240, 198, 0, Math.PI * 2); }
+          else if (d === "shield") { ctx.moveTo(75, 55); ctx.lineTo(405, 55); ctx.lineTo(405, 260); ctx.quadraticCurveTo(405, 380, 240, 440); ctx.quadraticCurveTo(75, 380, 75, 260); ctx.closePath(); }
+          else if (d === "diamond") { ctx.moveTo(240, 28); ctx.lineTo(450, 240); ctx.lineTo(240, 452); ctx.lineTo(30, 240); ctx.closePath(); }
+          else if (d === "hexagon") { for (let i = 0; i < 6; i++) { const a = (Math.PI / 3) * i - Math.PI / 6; const x = 240 + 202 * Math.cos(a), y = 240 + 202 * Math.sin(a); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); }
+          else if (d === "star") { for (let i = 0; i < 16; i++) { const r = i % 2 === 0 ? 210 : 172; const a = (Math.PI / 8) * i; const x = 240 + r * Math.cos(a), y = 240 + r * Math.sin(a); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); }
+          else if (d === "badge") { ctx.arc(240, 230, 182, 0, Math.PI * 2); }
+          else if (d === "ribbon") { ctx.roundRect(50, 65, 380, 310, 42); }
+          else { ctx.roundRect(45, 45, 390, 390, 56); }
+        };
         const renderLogo = () => {
           ctx.clearRect(0, 0, cv.width, cv.height);
-          const pal = { green: ["#064e3b", "#10b981", "#facc15"], navy: ["#0f172a", "#2563eb", "#38bdf8"], maroon: ["#4c0519", "#be123c", "#fde047"] }[document.getElementById("lgTheme").value];
-          const g = ctx.createLinearGradient(40, 40, 420, 420); g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
-          ctx.save(); ctx.beginPath(); const d = document.getElementById("lgDesign").value;
-          if (d === "circle") ctx.arc(230, 230, 195, 0, Math.PI * 2);
-          else if (d === "shield") { ctx.moveTo(75, 55); ctx.lineTo(385, 55); ctx.lineTo(385, 250); ctx.quadraticCurveTo(385, 365, 230, 420); ctx.quadraticCurveTo(75, 365, 75, 250); ctx.closePath(); }
-          else if (d === "diamond") { ctx.moveTo(230, 30); ctx.lineTo(430, 230); ctx.lineTo(230, 430); ctx.lineTo(30, 230); ctx.closePath(); }
-          else ctx.roundRect(45, 45, 370, 370, 56);
-          ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = pal[2]; ctx.stroke(); ctx.restore();
-          ctx.textAlign = "center"; ctx.fillStyle = pal[2]; ctx.font = "800 34px Inter, sans-serif"; ctx.fillText(document.getElementById("lgIcon").value, 230, 130);
-          ctx.font = "800 62px Inter, sans-serif"; ctx.fillText(document.getElementById("lgMono").value || "NKK", 230, 215);
-          ctx.fillStyle = "#fff"; ctx.font = "800 21px Inter, sans-serif"; ctx.fillText(document.getElementById("lgName").value || "", 230, 278);
-          ctx.fillStyle = "#e2e8f0"; ctx.font = "600 13px Inter, sans-serif"; ctx.fillText(document.getElementById("lgTag").value || "", 230, 312);
+          const th = document.getElementById("lgTheme").value;
+          const presets = {
+            green: ["#064e3b", "#10b981", "#facc15"],
+            navy: ["#0f172a", "#2563eb", "#38bdf8"],
+            maroon: ["#4c0519", "#be123c", "#fde047"],
+            purple: ["#3b0764", "#9333ea", "#f9a8d4"],
+            sunset: ["#7c2d12", "#ea580c", "#fde047"],
+            teal: ["#134e4a", "#0d9488", "#bef264"],
+            darkgold: ["#09090b", "#27272a", "#eab308"]
+          };
+          const pal = th === "custom" ? [document.getElementById("lgC1").value, document.getElementById("lgC2").value, document.getElementById("lgC3").value] : presets[th];
+          const g = ctx.createLinearGradient(40, 40, 440, 440); g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
+          const d = document.getElementById("lgDesign").value;
+          const bw = Number(document.getElementById("lgBorder").value || 10);
+          ctx.save(); drawShape(d); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = bw; ctx.strokeStyle = pal[2]; ctx.stroke(); ctx.restore();
+          if (d === "badge") { ctx.fillStyle = pal[2]; ctx.fillRect(62, 342, 356, 48); ctx.fillStyle = pal[0]; ctx.font = "800 18px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText("EST. 2026 • OFFICIAL", 240, 372); }
+          if (d === "ribbon") { ctx.fillStyle = pal[2]; ctx.fillRect(36, 360, 408, 52); ctx.fillStyle = pal[0]; ctx.font = "800 20px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText(document.getElementById("lgName").value || "", 240, 394); }
+          ctx.textAlign = "center"; ctx.fillStyle = pal[2]; ctx.font = "800 38px Inter, sans-serif"; ctx.fillText(document.getElementById("lgIcon").value, 240, 140);
+          ctx.font = "800 64px Inter, sans-serif"; ctx.fillText(document.getElementById("lgMono").value || "NKK", 240, 228);
+          if (d !== "ribbon") { ctx.fillStyle = "#fff"; ctx.font = "800 22px Inter, sans-serif"; ctx.fillText(document.getElementById("lgName").value || "", 240, 286); }
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "600 13px Inter, sans-serif"; ctx.fillText(document.getElementById("lgTag").value || "", 240, 320);
           const url = cv.toDataURL("image/png");
           wrap.innerHTML = document.getElementById("lgSheet").value === "yes"
             ? `<div class="sticker-grid">${Array.from({ length: 12 }, (_, i) => `<div class="sticker-card"><img src="${url}" /><small>${[30, 50, 70][i % 3]}mm</small></div>`).join("")}</div>`
             : `<div style="display:flex;justify-content:center;"><img src="${url}" style="max-width:300px;border-radius:14px;" /></div>`;
         };
-        bindLive(["lgMono", "lgName", "lgTag", "lgDesign", "lgTheme", "lgIcon", "lgSheet"], renderLogo); renderLogo();
+        bindLive(["lgMono", "lgName", "lgTag", "lgDesign", "lgTheme", "lgC1", "lgC2", "lgC3", "lgIcon", "lgBorder", "lgSheet"], renderLogo);
+        renderLogo();
         generateActionFn = () => { renderLogo(); const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "logo.png"; a.click(); return true; };
       }
 
@@ -766,7 +842,7 @@ index.html
         generateActionFn = () => { const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "ad-banner.png"; a.click(); return true; };
       }
 
-      // 4: PDF Tools (KB Resize + Merge Reorder + Image to PDF + Page Remove/Rotate)
+      // 4: PDF Tools
       else if (id === 4) {
         let pdfItems = [];
         ctrl.innerHTML = `
@@ -857,4 +933,3 @@ index.html
   </script>
 </body>
 </html>
-Displaying index.html.
